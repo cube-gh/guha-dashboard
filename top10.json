@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "source": "Tranco (tranco-list.eu) · 주요 웹사이트 후보 중 순위",
   "sites": [
     {
@@ -46,14 +46,14 @@
     },
     {
       "rank": 8,
-      "domain": "office.com",
-      "name": "Microsoft 365",
-      "tranco": 25
+      "domain": "amazon.com",
+      "name": "Amazon",
+      "tranco": 26
     },
     {
       "rank": 9,
-      "domain": "amazon.com",
-      "name": "Amazon",
+      "domain": "office.com",
+      "name": "Microsoft 365",
       "tranco": 27
     },
     {
