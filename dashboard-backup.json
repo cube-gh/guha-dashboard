@@ -1,9 +1,26 @@
 {
-  "engine": "google",
+  "engine": "cmw211k4t",
   "cats": [
     {
       "name": "종합",
-      "sites": []
+      "sites": [
+        {
+          "name": "통계",
+          "url": "https://ko.tradingeconomics.com/indicators"
+        },
+        {
+          "name": "가비아",
+          "url": "https://www.gabia.com/"
+        },
+        {
+          "name": "아빠의 보물",
+          "url": "https://smartstore.naver.com/fafastore"
+        },
+        {
+          "name": "우드카빙",
+          "url": "https://woodworker.co.kr/"
+        }
+      ]
     },
     {
       "name": "도자기·도예",
@@ -36,7 +53,51 @@
     },
     {
       "name": "서예·한자",
-      "sites": []
+      "sites": [
+        {
+          "name": "사이버 서원",
+          "url": "https://hm.cyberseodang.or.kr/"
+        },
+        {
+          "name": "서당",
+          "url": "https://www.cyberseodang.or.kr/"
+        },
+        {
+          "name": "동양고전",
+          "url": "https://db.cyberseodang.or.kr/front/main/mainmenu.do"
+        },
+        {
+          "name": "서법사전",
+          "url": "https://www.shufazidian.com/"
+        },
+        {
+          "sep": true
+        },
+        {
+          "name": "청림서예",
+          "url": "https://www.youtube.com/channel/UC-L5Q33-Np-000VChQQSgEg"
+        },
+        {
+          "name": "경희서당",
+          "url": "https://www.youtube.com/channel/UCuwWbwg7WvYmuTo5JuJlPGw"
+        },
+        {
+          "name": "다음한자",
+          "url": "https://dic.daum.net/index.do?dic=hanja"
+        },
+        {
+          "name": "네이버 한자",
+          "url": "https://hanja.dict.naver.com/#/main"
+        },
+        {
+          "name": "전서체 검색",
+          "url": "https://hanziyuan.net/"
+        },
+        {
+          "name": "설문해자 검색",
+          "url": "https://szsw.bnu.edu.cn/#/"
+        }
+      ]
     },
     {
       "name": "제주·여행",
@@ -123,15 +184,24 @@
         {
           "name": "NME",
           "url": "https://www.nme.com/home"
+        },
+        {
+          "name": "키노라이츠",
+          "url": "https://kinolights.com/"
         }
       ]
     },
     {
       "name": "목공·공예",
-      "sites": []
+      "sites": [
+        {
+          "name": "아이베란다",
+          "url": "https://www.iveranda.com/"
+        }
+      ]
     },
     {
-      "name": "목공",
+      "name": "캘리그라피",
       "sites": []
     },
     {
@@ -194,6 +264,10 @@
         {
           "name": "예측보드",
           "url": "https://claude.ai/artifact/NKz9eDCZJxkLDmMZCzEYD1"
+        },
+        {
+          "name": "번호추출",
+          "url": "https://cube-gh.github.io/lotto27/"
         }
       ]
     },
@@ -211,6 +285,10 @@
         {
           "name": "주역기초 해설 ppt",
           "url": "https://cube-gh.github.io/juyeok/"
+        },
+        {
+          "name": "번호추출",
+          "url": "https://cube-gh.github.io/lotto27/"
         },
         {
           "sep": true
@@ -347,6 +425,10 @@
         "url": "https://github.com"
       },
       {
+        "name": "제미나이",
+        "url": "https://gemini.google.com/app"
+      },
+      {
         "sep": true
       },
       {
@@ -463,6 +545,14 @@
     {
       "e": "youtube",
       "q": "도예"
+    },
+    {
+      "e": "youtube",
+      "q": "이상준쇼"
+    },
+    {
+      "e": "youtube",
+      "q": "목공"
     }
   ],
   "customEngines": [
@@ -489,7 +579,7 @@
     "scholar",
     "riss"
   ],
-  "rev": 1795588870762,
+  "rev": 1796870428530,
   "engineEdits": {},
   "hiddenFav": [
     {
@@ -519,6 +609,10 @@
     {
       "name": "예측 보드",
       "url": "https://claude.ai/artifact/NKz9eDCZJxkLDmMZCzEYD1"
+    },
+    {
+      "name": "번호 추출기",
+      "url": "https://cube-gh.github.io/lotto27/"
     }
   ]
 }
