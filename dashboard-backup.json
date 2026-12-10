@@ -239,7 +239,24 @@
     },
     {
       "name": "쇼핑몰",
-      "sites": []
+      "sites": [
+        {
+          "name": "커리리브레",
+          "url": "https://coffeelibre.kr/"
+        },
+        {
+          "name": "커피뮤제오",
+          "url": "https://www.caffemuseo.co.kr/"
+        },
+        {
+          "name": "블루보틀",
+          "url": "https://kr.bluebottlecoffee.com/"
+        },
+        {
+          "name": "아이허브",
+          "url": "https://kr.iherb.com/"
+        }
+      ]
     },
     {
       "name": "개인·기타",
@@ -579,7 +596,7 @@
     "scholar",
     "riss"
   ],
-  "rev": 1796870428530,
+  "rev": 1796871445677,
   "engineEdits": {},
   "hiddenFav": [
     {
