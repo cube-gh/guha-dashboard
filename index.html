@@ -357,6 +357,17 @@ body,.card,.search,.btn,.chip{transition:background-color .3s,color .3s,border-c
 .btn.unsaved::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:#e0555a;box-shadow:0 0 0 2px var(--card)}
 .savebar{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 16px}
 .savebar .btn{padding:5px 12px;font-size:12px}
+/* 제주시·서귀포시 실시간 날씨 */
+.wx{display:flex;align-items:center;gap:6px;margin-right:12px}
+.wx a{display:flex;align-items:center;gap:7px;padding:5px 12px 5px 9px;border-radius:999px;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid var(--line);transition:border-color .25s}
+.wx a:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.wx .ico{font-size:20px;line-height:1}
+.wx .tx{display:flex;flex-direction:column;line-height:1.15}
+.wx .city{font-size:10.5px;color:var(--sub);letter-spacing:.2px}
+.wx .tp{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--accent-strong)}
+.wx .cond{font-size:11px;color:var(--sub);font-weight:400;margin-left:4px}
+@media (max-width:900px){.wx .cond{display:none}}
+@media (max-width:600px){.wx{margin-right:2px;gap:4px}.wx a{padding:3px 8px 3px 6px;gap:4px}.wx .ico{font-size:15px}.wx .tp{font-size:12.5px}.wx .city{font-size:9px}}
 </style>
 </head>
 <body class="locked">
@@ -389,6 +400,7 @@ body,.card,.search,.btn,.chip{transition:background-color .3s,color .3s,border-c
       <svg class="logo" viewBox="0 0 222 72" role="img" aria-label="GUHA dashboard"><use href="#guhaLogo"/></svg>
     </a>
     <div class="toolbar">
+      <div class="wx" id="wx" aria-label="제주시·서귀포시 날씨"></div>
       <div class="when"><div class="clock" id="clock">--:--</div><div class="date" id="date"></div></div>
       <button class="btn edit-only" id="pickBtn" type="button" title="저장할 파일을 다시 골라요">저장 위치</button>
       <button class="btn" id="editBtn">편집</button>
@@ -1303,6 +1315,46 @@ function swipeToClose(panel, dir, close){
 }
 swipeToClose($('sp'), 1, () => openSaved(false));
 swipeToClose($('hp'), -1, () => openHidden(false));
+/* 제주시·서귀포시 실시간 날씨 (Open-Meteo, 10분마다 갱신) */
+const WX_CITIES = [
+  { name:'제주시', lat:33.4996, lon:126.5312, link:'https://search.naver.com/search.naver?query=' + encodeURIComponent('제주시 날씨') },
+  { name:'서귀포시', lat:33.2541, lon:126.5600, link:'https://search.naver.com/search.naver?query=' + encodeURIComponent('서귀포시 날씨') }
+];
+function wxInfo(code, day){
+  const c = +code;
+  if (c === 0) return [day ? '☀️' : '🌙', '맑음'];
+  if (c === 1) return [day ? '🌤️' : '🌙', '대체로 맑음'];
+  if (c === 2) return ['⛅', '구름 조금'];
+  if (c === 3) return ['☁️', '흐림'];
+  if (c === 45 || c === 48) return ['🌫️', '안개'];
+  if (c >= 51 && c <= 57) return ['🌦️', '이슬비'];
+  if (c >= 61 && c <= 67) return ['🌧️', '비'];
+  if (c >= 71 && c <= 77) return ['🌨️', '눈'];
+  if (c >= 80 && c <= 82) return ['🌦️', '소나기'];
+  if (c === 85 || c === 86) return ['🌨️', '눈 소나기'];
+  if (c >= 95) return ['⛈️', '뇌우'];
+  return ['🌡️', ''];
+}
+async function loadWeather(){
+  try{
+    const u = 'https://api.open-meteo.com/v1/forecast?latitude=' + WX_CITIES.map(c => c.lat).join(',') + '&longitude=' + WX_CITIES.map(c => c.lon).join(',') +
+              '&current=temperature_2m,weather_code,is_day&timezone=Asia%2FSeoul';
+    let j = await (await tfetch(u, 8000)).json(); if (!Array.isArray(j)) j = [j];
+    const box = $('wx'); box.innerHTML = '';
+    WX_CITIES.forEach((c, i) => {
+      const cur = j[i] && j[i].current; if (!cur) return;
+      const [ico, txt] = wxInfo(cur.weather_code, cur.is_day);
+      const a = el('a'); a.href = c.link; a.target = '_blank'; a.rel = 'noopener';
+      a.title = `${c.name} ${txt} ${cur.temperature_2m}°C · ${cur.time.slice(11)} 기준 (누르면 자세한 날씨)`;
+      const tx = el('span', 'tx'), tp = el('span', 'tp', Math.round(cur.temperature_2m) + '°');
+      tp.append(el('span', 'cond', txt));
+      tx.append(el('span', 'city', c.name), tp);
+      a.append(el('span', 'ico', ico), tx); box.append(a);
+    });
+  }catch(e){}
+}
+loadWeather(); setInterval(loadWeather, 10 * 60000);
+
 syncFromServer();
 SO.eng = mkSort($('engines'), { draggable:'.eng', filter:'.del', preventOnFilter:false, onEnd(){ S.engineOrder = [...$('engines').querySelectorAll('.eng')].map(c => c.dataset.id); save(); } });
 SO.cats = mkSort($('cats'), { draggable:'.cat', handle:'h3', filter:'.ib', preventOnFilter:false, onEnd(){
