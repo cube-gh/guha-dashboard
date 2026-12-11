@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "source": "Tranco (tranco-list.eu) · 주요 웹사이트 후보 중 순위",
   "sites": [
     {
@@ -12,7 +12,7 @@
       "rank": 2,
       "domain": "facebook.com",
       "name": "Facebook",
-      "tranco": 4
+      "tranco": 5
     },
     {
       "rank": 3,
@@ -36,7 +36,7 @@
       "rank": 6,
       "domain": "x.com",
       "name": "X",
-      "tranco": 18
+      "tranco": 19
     },
     {
       "rank": 7,
@@ -60,7 +60,7 @@
       "rank": 10,
       "domain": "github.com",
       "name": "GitHub",
-      "tranco": 34
+      "tranco": 33
     }
   ]
 }
