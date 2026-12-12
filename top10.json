@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "source": "Tranco (tranco-list.eu) · 주요 웹사이트 후보 중 순위",
   "sites": [
     {
@@ -54,13 +54,13 @@
       "rank": 9,
       "domain": "office.com",
       "name": "Microsoft 365",
-      "tranco": 29
+      "tranco": 30
     },
     {
       "rank": 10,
       "domain": "github.com",
       "name": "GitHub",
-      "tranco": 33
+      "tranco": 34
     }
   ]
 }
