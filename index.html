@@ -368,12 +368,17 @@ body,.card,.search,.btn,.chip{transition:background-color .3s,color .3s,border-c
 .wx .cond{font-size:11px;color:var(--sub);font-weight:400;margin-left:4px}
 @media (max-width:900px){.wx .cond{display:none}}
 @media (max-width:600px){.wx{margin-right:2px;gap:4px}.wx a{padding:3px 8px 3px 6px;gap:4px}.wx .ico{font-size:15px}.wx .tp{font-size:12.5px}.wx .city{font-size:9px}}
-/* 사이트 이름 배경색 */
-:root{--hl-yellow:#fff1a8;--hl-pink:#ffd9e2;--hl-green:#d8f2d0;--hl-sky:#d6ebff;--hl-lavender:#e6defb;--hl-peach:#ffe1cc;--hl-gray:#e9e6e3}
-:root[data-theme="dark"]{--hl-yellow:#5a5020;--hl-pink:#5a2f3b;--hl-green:#2f4a2c;--hl-sky:#24405a;--hl-lavender:#3d3560;--hl-peach:#5a3a26;--hl-gray:#3a3840}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hl-yellow:#5a5020;--hl-pink:#5a2f3b;--hl-green:#2f4a2c;--hl-sky:#24405a;--hl-lavender:#3d3560;--hl-peach:#5a3a26;--hl-gray:#3a3840}}
-.hl-yellow{--hlc:var(--hl-yellow)}.hl-pink{--hlc:var(--hl-pink)}.hl-green{--hlc:var(--hl-green)}.hl-sky{--hlc:var(--hl-sky)}.hl-lavender{--hlc:var(--hl-lavender)}.hl-peach{--hlc:var(--hl-peach)}.hl-gray{--hlc:var(--hl-gray)}
-.site span.hl{background:var(--hlc);border-radius:5px;padding:1px 6px;margin-left:-2px;flex:0 1 auto}
+/* 사이트 이름 글자색·굵게 */
+:root{--tc-red:#c93c3c;--tc-orange:#c4620a;--tc-gold:#9a7400;--tc-green:#2a8a52;--tc-blue:#2f66c9;--tc-purple:#6c5ca6;--tc-pink:#c23d74;--tc-gray:#7a7480}
+:root[data-theme="dark"]{--tc-red:#ff8a8a;--tc-orange:#ffad66;--tc-gold:#f0cf5a;--tc-green:#7fdca4;--tc-blue:#8db8ff;--tc-purple:#c9bdea;--tc-pink:#ff8fbd;--tc-gray:#b6b0bd}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tc-red:#ff8a8a;--tc-orange:#ffad66;--tc-gold:#f0cf5a;--tc-green:#7fdca4;--tc-blue:#8db8ff;--tc-purple:#c9bdea;--tc-pink:#ff8fbd;--tc-gray:#b6b0bd}}
+.tc-red{--tcc:var(--tc-red)}.tc-orange{--tcc:var(--tc-orange)}.tc-gold{--tcc:var(--tc-gold)}.tc-green{--tcc:var(--tc-green)}.tc-blue{--tcc:var(--tc-blue)}.tc-purple{--tcc:var(--tc-purple)}.tc-pink{--tcc:var(--tc-pink)}.tc-gray{--tcc:var(--tc-gray)}
+.site span.tc{color:var(--tcc)}
+.site span.tb{font-weight:700}
+.hlsw.tcs{background:var(--tcc,var(--card));border-color:transparent}
+.hlsw.none{background:var(--card);border-color:var(--line)}
+.boldrow{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:13px;color:var(--ink);cursor:pointer}
+.boldrow input{width:auto!important;margin:0}
 .hlnote{font-size:11px;color:var(--sub)}
 .hlpick{display:flex;gap:7px;flex-wrap:wrap}
 .hlsw{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--hlc,var(--card));cursor:pointer;padding:0;font-size:11px;color:var(--sub)}
@@ -499,8 +504,9 @@ body,.card,.search,.btn,.chip{transition:background-color .3s,color .3s,border-c
     <input id="fUrl" placeholder="예: naver.com" required>
     <label>이름 (비우면 주소로 자동)</label>
     <input id="fName" placeholder="예: 네이버">
-    <label>이름 배경색 <span class="hlnote">(카테고리 안 사이트에만 보여요)</span></label>
+    <label>이름 글자색 <span class="hlnote">(카테고리 안 사이트에만 보여요)</span></label>
     <div class="hlpick" id="hlPick"></div>
+    <label class="boldrow"><input type="checkbox" id="fBold"> 글자 굵게</label>
     <label>넣을 곳</label>
     <select id="fCat"></select>
     <label>아이콘</label>
@@ -579,7 +585,7 @@ const DEFAULT = {
     [s('카카오맵','https://map.kakao.com'), s('파파고','https://papago.naver.com'), s('기상청 날씨','https://www.weather.go.kr'), s('비짓제주','https://www.visitjeju.net'), s('한국사DB','https://db.history.go.kr'), s('RISS 논문','https://www.riss.kr')]
   ]
 };
-function fill(v){ const c = x => JSON.parse(JSON.stringify(x)); v.topics ||= c(DEFAULT.topics); v.topics2 ||= c(DEFAULT.topics2); v.newsTitles ||= c(DEFAULT.newsTitles); v.docks ||= c(DEFAULT.docks); v.rotate ||= [3, 3]; v.saved ||= c(DEFAULT.saved); v.customEngines ||= []; v.hiddenEngines ||= []; v.engineEdits ||= {}; v.hiddenFav ||= []; v.engine = 'google'; /* 열 때는 항상 구글로 시작 */ [v.topics, v.topics2].forEach(L => L.forEach(x => { if (x.name === '주요 헤드라인') x.name = '주요뉴스'; })); return v; }
+function fill(v){ const c = x => JSON.parse(JSON.stringify(x)); v.topics ||= c(DEFAULT.topics); v.topics2 ||= c(DEFAULT.topics2); v.newsTitles ||= c(DEFAULT.newsTitles); v.docks ||= c(DEFAULT.docks); v.rotate ||= [3, 3]; v.saved ||= c(DEFAULT.saved); v.customEngines ||= []; v.hiddenEngines ||= []; v.engineEdits ||= {}; v.hiddenFav ||= []; v.engine = 'google'; /* 열 때는 항상 구글로 시작 */ { const M = { yellow:'gold', pink:'pink', green:'green', sky:'blue', lavender:'purple', peach:'orange', gray:'gray' }; (v.cats || []).forEach(c => c.sites.forEach(s => { if (s.bg){ if (!s.color) s.color = M[s.bg] || ''; delete s.bg; } })); } [v.topics, v.topics2].forEach(L => L.forEach(x => { if (x.name === '주요 헤드라인') x.name = '주요뉴스'; })); return v; }
 const ENGINES = [
   { id:'naver', home:'https://www.naver.com', name:'네이버', url:'https://search.naver.com/search.naver?query=' },
   { id:'google', home:'https://www.google.com', name:'구글', url:'https://www.google.com/search?q=' },
@@ -818,7 +824,7 @@ function renderCats(){
       x.onclick = ev => { ev.preventDefault(); c.sites.splice(si, 1); save(); renderCats(); };
       const ed = el('button', 'ed', '✎'); ed.title = '이름·주소 수정';
       ed.onclick = ev => { ev.preventDefault(); ev.stopPropagation(); openSite(null, { kind:'c', list:ci, i:si }); };
-      const nm = el('span', st.bg ? 'hl hl-' + st.bg : null, st.name);
+      const nm = el('span', [st.color ? 'tc tc-' + st.color : '', st.bold ? 'tb' : ''].join(' ').trim() || null, st.name);
       a.append(dot, nm, ed, x);
       list.append(a);
     });
@@ -890,14 +896,14 @@ $('fUrl').addEventListener('input', showIconPrev);
 $('fIconPrev').onerror = () => $('fIconPrev').style.visibility = 'hidden';
 $('fIconPrev').onload = () => $('fIconPrev').style.visibility = '';
 
-/* 사이트 이름 배경색 (형광펜 느낌의 파스텔) */
-const HL = [['', '없음'], ['yellow', '노랑'], ['pink', '분홍'], ['green', '연두'], ['sky', '하늘'], ['lavender', '라벤더'], ['peach', '살구'], ['gray', '회색']];
+/* 사이트 이름 글자색 */
+const HL = [['', '기본'], ['red', '빨강'], ['orange', '주황'], ['gold', '황금'], ['green', '초록'], ['blue', '파랑'], ['purple', '보라'], ['pink', '분홍'], ['gray', '회색']];
 let pickHl = '';
 function renderHlPick(){
   const box = $('hlPick'); box.innerHTML = '';
   HL.forEach(([k, n]) => {
-    const b = el('button', 'hlsw' + (k ? ' hl-' + k : ' none') + (pickHl === k ? ' on' : ''), k ? '' : '✕');
-    b.type = 'button'; b.title = n; b.setAttribute('aria-label', '배경색 ' + n);
+    const b = el('button', 'hlsw' + (k ? ' tcs tc-' + k : ' none') + (pickHl === k ? ' on' : ''), k ? '' : '✕');
+    b.type = 'button'; b.title = n; b.setAttribute('aria-label', '글자색 ' + n);
     b.onclick = () => { pickHl = k; renderHlPick(); };
     box.append(b);
   });
@@ -914,7 +920,8 @@ function openSite(ci, edit){
   } else {
     sel.value = typeof ci === 'string' ? ci : 'c:' + (ci ?? 0); $('fUrl').value = ''; $('fName').value = '';
   }
-  pickHl = edit ? ((edit.kind === 'd' ? S.docks[edit.list][edit.i] : S.cats[edit.list].sites[edit.i]).bg || '') : ''; renderHlPick();
+  { const cur = edit ? (edit.kind === 'd' ? S.docks[edit.list][edit.i] : S.cats[edit.list].sites[edit.i]) : null;
+    pickHl = cur && cur.color || ''; $('fBold').checked = !!(cur && cur.bold); renderHlPick(); }
   pickIcon = edit ? ((edit.kind === 'd' ? S.docks[edit.list][edit.i] : S.cats[edit.list].sites[edit.i]).icon || '') : '';
   $('icPick').hidden = true; $('icQ').value = ''; $('icGrid').innerHTML = ''; showIconPrev();
   $('sTitle').textContent = edit ? '사이트 수정' : '사이트 추가';
@@ -930,7 +937,7 @@ $('siteDlg').addEventListener('close', () => {
   if (!name){ try{ name = new URL(url).hostname.replace(/^www\./, ''); }catch(e){ name = url; } }
   const [kind, n] = $('fCat').value.split(':');
   const dest = kind === 'd' ? S.docks[+n] : S.cats[+n] && S.cats[+n].sites; if (!dest) return;
-  const item = { name, url }; if (pickIcon) item.icon = pickIcon; if (pickHl) item.bg = pickHl;
+  const item = { name, url }; if (pickIcon) item.icon = pickIcon; if (pickHl) item.color = pickHl; if ($('fBold').checked) item.bold = true;
   if (siteEdit){
     const src = siteEdit.kind === 'd' ? S.docks[siteEdit.list] : S.cats[siteEdit.list].sites;
     if (src === dest) src[siteEdit.i] = item; else { src.splice(siteEdit.i, 1); dest.push(item); }

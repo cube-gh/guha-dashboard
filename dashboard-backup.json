@@ -147,7 +147,7 @@
       ]
     },
     {
-      "name": "음악·사진·동영상",
+      "name": "음악·동영상",
       "sites": [
         {
           "name": "스포티파이",
@@ -187,8 +187,19 @@
           "url": "https://www.nme.com/home"
         },
         {
+          "name": "음악유튭",
+          "url": "https://www.youtube.com/@lunolacus"
+        },
+        {
+          "sep": true
+        },
+        {
           "name": "키노라이츠",
           "url": "https://kinolights.com/"
+        },
+        {
+          "name": "티비위키",
+          "url": "https://www.tvwiki5.tv/"
         }
       ]
     },
@@ -333,6 +344,19 @@
         {
           "name": "거래처 연락처",
           "url": "https://cube-gh.github.io/partners/"
+        }
+      ]
+    },
+    {
+      "name": "사진",
+      "sites": [
+        {
+          "name": "플리커",
+          "url": "https://www.flickr.com/"
+        },
+        {
+          "name": "인스타그램",
+          "url": "https://www.instagram.com/"
         }
       ]
     }
@@ -483,6 +507,10 @@
         "url": "https://www.jejusi.go.kr/index.ac"
       },
       {
+        "name": "기상청 날씨",
+        "url": "https://www.weather.go.kr"
+      },
+      {
         "name": "서귀포시청",
         "url": "https://www.seogwipo.go.kr/"
       },
@@ -495,8 +523,8 @@
         "icon": "iconify:mdi:weather-partly-cloudy"
       },
       {
-        "name": "기상청 날씨",
-        "url": "https://www.weather.go.kr"
+        "name": "도관광협회",
+        "url": "https://visitjeju.or.kr/"
       },
       {
         "name": "제주 CCTV",
@@ -608,7 +636,7 @@
     "scholar",
     "riss"
   ],
-  "rev": 1797128686445,
+  "rev": 1797129214669,
   "engineEdits": {},
   "hiddenFav": [
     {
