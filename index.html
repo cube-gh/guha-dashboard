@@ -383,6 +383,20 @@ body,.card,.search,.btn,.chip{transition:background-color .3s,color .3s,border-c
 .hlpick{display:flex;gap:7px;flex-wrap:wrap}
 .hlsw{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--hlc,var(--card));cursor:pointer;padding:0;font-size:11px;color:var(--sub)}
 .hlsw.on{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--accent-strong)}
+/* TOP10에 마우스를 올리면 아래로 펼쳐지는 인기 검색어 TOP5 */
+.t10-line li{position:relative;padding-bottom:6px;margin-bottom:-6px}
+.t10-drop{position:absolute;top:100%;left:50%;z-index:30;width:210px;margin-left:-105px;padding:10px 8px 8px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow),0 10px 30px rgba(60,40,90,.12);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .22s,transform .28s cubic-bezier(.2,.8,.2,1),visibility .22s}
+.t10-line li:hover .t10-drop,.t10-line li:focus-within .t10-drop{opacity:1;visibility:visible;transform:none}
+.t10-line li:first-child .t10-drop{left:0;margin-left:0}
+.t10-line li:last-child .t10-drop{left:auto;right:0;margin-left:0}
+.t10-dh{font-size:10.5px;color:var(--sub);margin:0 6px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t10-dm{font-size:12px;color:var(--sub);padding:4px 6px}
+.t10-drop ol{list-style:none;margin:0;padding:0}
+.t10-drop a{display:flex;align-items:baseline;gap:8px;padding:6px 6px;border-radius:8px;font-size:12.5px;color:var(--ink);text-decoration:none}
+.t10-drop a:hover{background:var(--accent-soft)}
+.t10-drop a b{font-size:11px;color:var(--accent-strong);min-width:10px}
+.t10-drop a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:600px){.t10-drop{display:none}}
 </style>
 </head>
 <body class="locked">
@@ -1311,10 +1325,51 @@ function renderTop10(d, live){
   ol.title = live && d.date ? '오늘의 세계 인기 사이트 TOP 10 · ' + d.date.replace(/-/g, '.') + ' 기준 (Tranco)' : '오늘의 세계 인기 사이트 TOP 10';
   (d.sites || []).slice(0, 10).forEach((s, i) => {
     const li = el('li'), a = el('a'); a.href = 'https://' + s.domain; a.target = '_blank'; a.rel = 'noopener'; a.title = s.domain;
-    a.append(el('b', null, s.rank || i + 1), el('span', null, s.name && s.name !== s.domain ? s.name : (T10_NAMES[s.domain] || s.domain)));
-    li.append(a); ol.append(li);
+    const nm = s.name && s.name !== s.domain ? s.name : (T10_NAMES[s.domain] || s.domain);
+    a.append(el('b', null, s.rank || i + 1), el('span', null, nm));
+    const drop = el('div', 't10-drop'); drop.dataset.domain = s.domain; drop.dataset.name = nm;
+    li.append(a, drop); ol.append(li);
+  });
+  fillTrendDrops();
+}
+/* 오늘 한국 인기 검색어 TOP5 (구글 트렌드) → 각 사이트에서 그 말로 검색 */
+let TRENDS = [];
+const SITE_SEARCH = {
+  'google.com':'https://www.google.com/search?q=%s', 'youtube.com':'https://www.youtube.com/results?search_query=%s',
+  'facebook.com':'https://www.facebook.com/search/top?q=%s', 'instagram.com':'https://www.instagram.com/explore/search/keyword/?q=%s',
+  'linkedin.com':'https://www.linkedin.com/search/results/all/?keywords=%s', 'x.com':'https://x.com/search?q=%s', 'twitter.com':'https://x.com/search?q=%s',
+  'mail.ru':'https://go.mail.ru/search?q=%s', 'amazon.com':'https://www.amazon.com/s?k=%s', 'github.com':'https://github.com/search?q=%s&type=repositories',
+  'wikipedia.org':'https://ko.wikipedia.org/w/index.php?search=%s', 'chatgpt.com':'https://chatgpt.com/?q=%s', 'reddit.com':'https://www.reddit.com/search/?q=%s',
+  'bing.com':'https://www.bing.com/search?q=%s', 'office.com':'https://www.bing.com/search?q=%s', 'microsoft.com':'https://www.bing.com/search?q=%s',
+  'tiktok.com':'https://www.tiktok.com/search?q=%s', 'netflix.com':'https://www.netflix.com/search?q=%s', 'pinterest.com':'https://www.pinterest.com/search/pins/?q=%s',
+  'naver.com':'https://search.naver.com/search.naver?query=%s', 'yahoo.com':'https://search.yahoo.com/search?p=%s', 'baidu.com':'https://www.baidu.com/s?wd=%s',
+  'yandex.ru':'https://yandex.ru/search/?text=%s', 'ebay.com':'https://www.ebay.com/sch/i.html?_nkw=%s', 'twitch.tv':'https://www.twitch.tv/search?term=%s',
+  'spotify.com':'https://open.spotify.com/search/%s', 'duckduckgo.com':'https://duckduckgo.com/?q=%s', 'quora.com':'https://www.quora.com/search?q=%s'
+};
+function siteSearchUrl(domain, q){
+  const tpl = SITE_SEARCH[domain] || ('https://www.google.com/search?q=' + encodeURIComponent('site:' + domain + ' ') + '%s');
+  return tpl.split('%s').join(encodeURIComponent(q));
+}
+function fillTrendDrops(){
+  document.querySelectorAll('.t10-drop').forEach(d => {
+    d.innerHTML = '';
+    d.append(el('div', 't10-dh', `오늘 인기 검색어 · ${d.dataset.name}에서`));
+    if (!TRENDS.length){ d.append(el('div', 't10-dm', '불러오는 중…')); return; }
+    const ol = el('ol');
+    TRENDS.slice(0, 5).forEach((q, i) => {
+      const li = el('li'), a = el('a'); a.href = siteSearchUrl(d.dataset.domain, q); a.target = '_blank'; a.rel = 'noopener';
+      a.append(el('b', null, i + 1), el('span', null, q)); li.append(a); ol.append(li);
+    });
+    d.append(ol);
   });
 }
+async function loadTrends(){
+  try{
+    const items = await fetchFeed('https://trends.google.com/trending/rss?geo=KR');
+    TRENDS = items.map(x => x.title).filter(Boolean); fillTrendDrops();
+  }catch(e){ document.querySelectorAll('.t10-dm').forEach(m => m.textContent = '지금은 불러오지 못했어요'); }
+}
+setTimeout(loadTrends, 2500); setInterval(loadTrends, 30 * 60000);
 async function loadTop10(){
   renderTop10(T10_FALLBACK, false);
   const url = /^https?:$/.test(location.protocol) ? 'top10.json' : 'https://cube-gh.github.io/guha-dashboard/top10.json';
