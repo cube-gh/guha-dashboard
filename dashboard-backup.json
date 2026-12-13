@@ -1,5 +1,5 @@
 {
-  "engine": "cmw211k4t",
+  "engine": "google",
   "cats": [
     {
       "name": "종합",
@@ -206,7 +206,12 @@
     },
     {
       "name": "컴퓨터",
-      "sites": []
+      "sites": [
+        {
+          "name": "컴퓨존",
+          "url": "https://www.compuzone.co.kr/main/main.htm"
+        }
+      ]
     },
     {
       "name": "AI·작업 도구",
@@ -279,8 +284,8 @@
           "url": "https://cube-gh.github.io/historyclass/"
         },
         {
-          "name": "예측보드",
-          "url": "https://claude.ai/artifact/NKz9eDCZJxkLDmMZCzEYD1"
+          "name": "지메일",
+          "url": "https://mail.google.com/mail/u/0/#inbox"
         },
         {
           "name": "번호추출",
@@ -302,6 +307,10 @@
         {
           "name": "주역기초 해설 ppt",
           "url": "https://cube-gh.github.io/juyeok/"
+        },
+        {
+          "name": "제국주의",
+          "url": "https://cube-gh.github.io/h26/"
         },
         {
           "name": "번호추출",
@@ -596,7 +605,7 @@
     "scholar",
     "riss"
   ],
-  "rev": 1796871445677,
+  "rev": 1797127449412,
   "engineEdits": {},
   "hiddenFav": [
     {
