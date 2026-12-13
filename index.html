@@ -368,6 +368,16 @@ body,.card,.search,.btn,.chip{transition:background-color .3s,color .3s,border-c
 .wx .cond{font-size:11px;color:var(--sub);font-weight:400;margin-left:4px}
 @media (max-width:900px){.wx .cond{display:none}}
 @media (max-width:600px){.wx{margin-right:2px;gap:4px}.wx a{padding:3px 8px 3px 6px;gap:4px}.wx .ico{font-size:15px}.wx .tp{font-size:12.5px}.wx .city{font-size:9px}}
+/* 사이트 이름 배경색 */
+:root{--hl-yellow:#fff1a8;--hl-pink:#ffd9e2;--hl-green:#d8f2d0;--hl-sky:#d6ebff;--hl-lavender:#e6defb;--hl-peach:#ffe1cc;--hl-gray:#e9e6e3}
+:root[data-theme="dark"]{--hl-yellow:#5a5020;--hl-pink:#5a2f3b;--hl-green:#2f4a2c;--hl-sky:#24405a;--hl-lavender:#3d3560;--hl-peach:#5a3a26;--hl-gray:#3a3840}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hl-yellow:#5a5020;--hl-pink:#5a2f3b;--hl-green:#2f4a2c;--hl-sky:#24405a;--hl-lavender:#3d3560;--hl-peach:#5a3a26;--hl-gray:#3a3840}}
+.hl-yellow{--hlc:var(--hl-yellow)}.hl-pink{--hlc:var(--hl-pink)}.hl-green{--hlc:var(--hl-green)}.hl-sky{--hlc:var(--hl-sky)}.hl-lavender{--hlc:var(--hl-lavender)}.hl-peach{--hlc:var(--hl-peach)}.hl-gray{--hlc:var(--hl-gray)}
+.site span.hl{background:var(--hlc);border-radius:5px;padding:1px 6px;margin-left:-2px;flex:0 1 auto}
+.hlnote{font-size:11px;color:var(--sub)}
+.hlpick{display:flex;gap:7px;flex-wrap:wrap}
+.hlsw{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--hlc,var(--card));cursor:pointer;padding:0;font-size:11px;color:var(--sub)}
+.hlsw.on{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--accent-strong)}
 </style>
 </head>
 <body class="locked">
@@ -489,6 +499,8 @@ body,.card,.search,.btn,.chip{transition:background-color .3s,color .3s,border-c
     <input id="fUrl" placeholder="예: naver.com" required>
     <label>이름 (비우면 주소로 자동)</label>
     <input id="fName" placeholder="예: 네이버">
+    <label>이름 배경색 <span class="hlnote">(카테고리 안 사이트에만 보여요)</span></label>
+    <div class="hlpick" id="hlPick"></div>
     <label>넣을 곳</label>
     <select id="fCat"></select>
     <label>아이콘</label>
@@ -806,7 +818,8 @@ function renderCats(){
       x.onclick = ev => { ev.preventDefault(); c.sites.splice(si, 1); save(); renderCats(); };
       const ed = el('button', 'ed', '✎'); ed.title = '이름·주소 수정';
       ed.onclick = ev => { ev.preventDefault(); ev.stopPropagation(); openSite(null, { kind:'c', list:ci, i:si }); };
-      a.append(dot, el('span', null, st.name), ed, x);
+      const nm = el('span', st.bg ? 'hl hl-' + st.bg : null, st.name);
+      a.append(dot, nm, ed, x);
       list.append(a);
     });
     inner.append(list);
@@ -877,6 +890,18 @@ $('fUrl').addEventListener('input', showIconPrev);
 $('fIconPrev').onerror = () => $('fIconPrev').style.visibility = 'hidden';
 $('fIconPrev').onload = () => $('fIconPrev').style.visibility = '';
 
+/* 사이트 이름 배경색 (형광펜 느낌의 파스텔) */
+const HL = [['', '없음'], ['yellow', '노랑'], ['pink', '분홍'], ['green', '연두'], ['sky', '하늘'], ['lavender', '라벤더'], ['peach', '살구'], ['gray', '회색']];
+let pickHl = '';
+function renderHlPick(){
+  const box = $('hlPick'); box.innerHTML = '';
+  HL.forEach(([k, n]) => {
+    const b = el('button', 'hlsw' + (k ? ' hl-' + k : ' none') + (pickHl === k ? ' on' : ''), k ? '' : '✕');
+    b.type = 'button'; b.title = n; b.setAttribute('aria-label', '배경색 ' + n);
+    b.onclick = () => { pickHl = k; renderHlPick(); };
+    box.append(b);
+  });
+}
 let siteEdit = null; // 수정 중인 사이트 위치 { kind:'c'|'d', list, i }
 function openSite(ci, edit){
   siteEdit = edit || null;
@@ -889,6 +914,7 @@ function openSite(ci, edit){
   } else {
     sel.value = typeof ci === 'string' ? ci : 'c:' + (ci ?? 0); $('fUrl').value = ''; $('fName').value = '';
   }
+  pickHl = edit ? ((edit.kind === 'd' ? S.docks[edit.list][edit.i] : S.cats[edit.list].sites[edit.i]).bg || '') : ''; renderHlPick();
   pickIcon = edit ? ((edit.kind === 'd' ? S.docks[edit.list][edit.i] : S.cats[edit.list].sites[edit.i]).icon || '') : '';
   $('icPick').hidden = true; $('icQ').value = ''; $('icGrid').innerHTML = ''; showIconPrev();
   $('sTitle').textContent = edit ? '사이트 수정' : '사이트 추가';
@@ -904,7 +930,7 @@ $('siteDlg').addEventListener('close', () => {
   if (!name){ try{ name = new URL(url).hostname.replace(/^www\./, ''); }catch(e){ name = url; } }
   const [kind, n] = $('fCat').value.split(':');
   const dest = kind === 'd' ? S.docks[+n] : S.cats[+n] && S.cats[+n].sites; if (!dest) return;
-  const item = { name, url }; if (pickIcon) item.icon = pickIcon;
+  const item = { name, url }; if (pickIcon) item.icon = pickIcon; if (pickHl) item.bg = pickHl;
   if (siteEdit){
     const src = siteEdit.kind === 'd' ? S.docks[siteEdit.list] : S.cats[siteEdit.list].sites;
     if (src === dest) src[siteEdit.i] = item; else { src.splice(siteEdit.i, 1); dest.push(item); }

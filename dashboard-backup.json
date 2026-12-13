@@ -151,7 +151,8 @@
       "sites": [
         {
           "name": "스포티파이",
-          "url": "https://open.spotify.com/intl-ko/"
+          "url": "https://open.spotify.com/intl-ko/",
+          "bg": "green"
         },
         {
           "name": "까칠한클래식",
@@ -218,7 +219,8 @@
       "sites": [
         {
           "name": "Claude",
-          "url": "https://claude.ai"
+          "url": "https://claude.ai",
+          "bg": "pink"
         },
         {
           "name": "쳇지피티",
@@ -247,7 +249,8 @@
       "sites": [
         {
           "name": "커리리브레",
-          "url": "https://coffeelibre.kr/"
+          "url": "https://coffeelibre.kr/",
+          "bg": "gray"
         },
         {
           "name": "커피뮤제오",
@@ -605,7 +608,7 @@
     "scholar",
     "riss"
   ],
-  "rev": 1797127449412,
+  "rev": 1797128686445,
   "engineEdits": {},
   "hiddenFav": [
     {
