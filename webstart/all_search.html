@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+ <TITLE> 검색하며 즐겨찾기  </TITLE>
+  <META NAME="Generator" CONTENT="EditPlus">
+  <META NAME="Author" CONTENT="">
+  <META NAME="Keywords" CONTENT="">
+  <META NAME="Description" CONTENT="">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css">
+<link rel="icon" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/icons/Media/camera-lens-ai-fill.svg"  type="image/svg+xml">
+<script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+primary: '#4285F4',
+secondary: '#EA4335'
+},
+borderRadius: {
+'none': '0px',
+'sm': '4px',
+DEFAULT: '8px',
+'md': '12px',
+'lg': '16px',
+'xl': '20px',
+'2xl': '24px',
+'3xl': '32px',
+'full': '9999px',
+'button': '8px'
+}
+}
+}
+}
+</script>
+<style>
+:where([class^="ri-"])::before { content: "\f3c2"; } /* 이 선택자는 잘못된 것 같습니다. remixicon 아이콘이 제대로 표시되려면 각 아이콘 클래스 (예: ri-search-line)를 사용해야 합니다. 모든 아이콘에 동일한 content를 지정하는 것은 의도와 다를 수 있습니다. */
+.search-section:hover { transform: translateY(-2px); }
+.search-section { transition: all 0.3s ease; }
+</style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+<div class="container mx-auto px-1 py-1 max-w-7xl">
+<header class="text-right mb-1">
+<p class="text-gray-600 text-xs">2025. 08 Editor GUHA &nbsp;&nbsp;</p>
+</header>
+
+<div class="grid grid-cols-3 gap-8">
+
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-search-line text-base text-[#6366F1]"></i>
+<h2 class="text-base font-semibold">Grok 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'grok')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#6366F1]" placeholder="그록에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-search-line text-base text-[#10B981]"></i>
+<h2 class="text-base font-semibold">Perplexity 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'perplexity')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#10B981]" placeholder="퍼플렉시티에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-search-line text-base text-primary"></i>
+<h2 class="text-base font-semibold">Felo 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'felo')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-primary" placeholder="★펠로에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-search-line text-base text-[#6366F1]"></i>
+<h2 class="text-base font-semibold">Wrtn 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'wrtn')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#6366F1]" placeholder="뤼튼에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-search-line text-base text-primary"></i>
+<h2 class="text-base font-semibold">Copilot 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'copilot')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-primary" placeholder="코파일럿에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-search-line text-base text-[#E60023]"></i>
+<h2 class="text-base font-semibold text-[#E60023]">oo.ai 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'oo')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#E60023]" placeholder="oo.ai에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-100 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-google-fill text-base text-[#4285F4]"></i>
+<h2 class="text-base font-semibold">Gemini 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'gemini')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#4285F4]" placeholder="★제미나이 바로가기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-100 text-gray-700 rounded-button hover:bg-gray-300">이동</button>
+</form>
+</div>
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-claude-line text-base text-[#7C3AED]"></i>
+<h2 class="text-base font-semibold">Claude 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'claude')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#7C3AED]" placeholder="★클로드 바로가기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-100 text-gray-700 rounded-button hover:bg-gray-300">이동</button>
+</form>
+</div>
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-openai-fill text-base text-[#E60023]"></i>
+<h2 class="text-base font-semibold text-[#E60023]">ChatGPT 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'chatgpt')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#E60023]" placeholder="ChatGPT에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+
+
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-book-shelf-fill text-base text-[#E60023]"></i>
+<h2 class="text-base font-semibold">Gutenberg 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'gutenberg')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#E60023]" placeholder="▶ 영문으로 검색">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-file-copy-2-fill text-base text-[#E60023]"></i>
+<h2 class="text-base font-semibold">브리태니커 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'brit')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#E60023]" placeholder="▶ 영문으로 검색">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-file-copy-2-fill text-base text-[#E60023]"></i>
+<h2 class="text-base font-semibold text-[#E60023]">위키피디아 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'wikiwand')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#E60023]" placeholder="위키피디아에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+
+
+
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-naver-fill text-base text-[#03C75A]"></i>
+<h2 class="text-base font-semibold">네이버 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'naver')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#03C75A]" placeholder="네이버에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-search-line text-base text-[#2C68AE]"></i>
+<h2 class="text-base font-semibold">다음 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'daum')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#2C68AE]" placeholder="다음에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-google-fill text-base text-[#E60023]"></i>
+<h2 class="text-base font-semibold text-[#E60023]">구글 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'google')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#E60023]" placeholder="구글에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+
+
+
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-instagram-fill text-base text-[#E4405F]"></i>
+<h2 class="text-base font-semibold">인스타그램 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'instagram')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#E4405F]" placeholder="인스타그램에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-twitter-x-fill text-base text-[#000000]"></i>
+<h2 class="text-base font-semibold">X(트위터) 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'twitter')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#000000]" placeholder="X(트위터)에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-youtube-fill text-base text-[#FF0000]"></i>
+<h2 class="text-base font-semibold">유튜브 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'youtube')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#FF0000]" placeholder="동영상 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+
+
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-pinterest-fill text-base text-[#E60023]"></i>
+<h2 class="text-base font-semibold">핀터레스트 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'pinterest')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#E60023]" placeholder="핀터레스트에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-flickr-fill text-base text-[#0063DC]"></i>
+<h2 class="text-base font-semibold">플리커 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'flickr')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#0063DC]" placeholder="플리커에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-image-2-fill text-base text-[#34A853]"></i>
+<h2 class="text-base font-semibold">구글 이미지 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'google-images')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#34A853]" placeholder="이미지 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+
+
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-disc-fill text-base text-[#66CC00]"></i>
+<h2 class="text-base font-semibold">멜론 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'mel')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#66CC00]" placeholder="멜론에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-mv-ai-line text-base text-[#FF0099]"></i>
+<h2 class="text-base font-semibold">유튜브뮤직 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'ytm')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#FF0099]" placeholder="유튜브뮤직에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-disc-fill text-base text-[#34A853]"></i>
+<h2 class="text-base font-semibold">스포티파이 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'spo')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#34A853]" placeholder="스포티파이에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+
+
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-archive-line text-base text-[#FF33FF]"></i>
+<h2 class="text-base font-semibold">한국민족문화대백과사전 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'enkor')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#FF33FF]" placeholder="한국민족문화대백과사전에서 검색">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-tv-2-line text-base text-[#003333]"></i>
+<h2 class="text-base font-semibold">디지털장서각 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'jsg')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#003333]" placeholder="디지털장서각에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-mind-map text-base text-[#FF0066]"></i>
+<h2 class="text-base font-semibold">나무위키 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'namu')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#FF0066]" placeholder="나무위키에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+
+
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-book-shelf-line text-base text-[#6366F1]"></i>
+<h2 class="text-base font-semibold">교보문고 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'kyo')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#6366F1]" placeholder="교보문고에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-book-open-line text-base text-[#10B981]"></i>
+<h2 class="text-base font-semibold">yes24 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'yes')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#10B981]" placeholder="yes24에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-book-shelf-fill text-base text-primary"></i>
+<h2 class="text-base font-semibold">알라딘 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'aladin')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-primary" placeholder="알라딘에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+
+
+
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-article-line text-base text-[#34A853]"></i>
+<h2 class="text-base font-semibold">CNN 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'cnn')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#34A853]" placeholder="▶ 영문으로 검색">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-newspaper-fill text-base text-[#E60023]"></i>
+<h2 class="text-base font-semibold">New York Times 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'nytimes')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#E60023]" placeholder="▶ 영문으로 검색">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-newspaper-line text-base text-[#0063DC]"></i>
+<h2 class="text-base font-semibold">BBC News 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'bbc')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#0063DC]" placeholder="▶ 영문으로 검색">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+
+
+
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-brush-fill text-base text-[#B53628]"></i>
+<h2 class="text-base font-semibold">시카코 박물관 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'artic')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#B53628]" placeholder="▶ 영문으로 검색">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-paint-brush-line text-base text-[#2B7557]"></i>
+<h2 class="text-base font-semibold">메트로폴리탄 박물관 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'met')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#2B7557]" placeholder="▶ 영문으로 검색">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-brush-3-fill text-base text-[#0063DC]"></i>
+<h2 class="text-base font-semibold">르브르 박물관 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'louvre')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#0063DC]" placeholder="▶ 영문으로 검색">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+
+
+
+
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-amazon-fill text-base text-[#FF9900]"></i>
+<h2 class="text-base font-semibold">아마존 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'amazon')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#FF9900]" placeholder="아마존에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-shopping-bag-fill text-base text-[#0074E9]"></i>
+<h2 class="text-base font-semibold">쿠팡 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'coupang')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#0074E9]" placeholder="쿠팡에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-shopping-bag-3-fill text-base text-[#FF4747]"></i>
+<h2 class="text-base font-semibold">알리익스프레스 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'aliexpress')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#FF4747]" placeholder="알리익스프레스에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+
+
+
+
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-search-line text-base text-[#10B981]"></i>
+<h2 class="text-base font-semibold">Wrks 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'wrk')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#10B981]" placeholder="웍스로 바로가기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-100 text-gray-700 rounded-button hover:bg-gray-300">이동</button>
+</form>
+</div>
+
+
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-search-line text-base text-[#10B981]"></i>
+<h2 class="text-base font-semibold">Adot 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'adot')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#10B981]" placeholder="★에이닷 바로가기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-100 text-gray-700 rounded-button hover:bg-gray-300">이동</button>
+</form>
+</div>
+
+
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-shopping-bag-3-fill text-base text-[#FF4747]"></i>
+<h2 class="text-base font-semibold">스탠포드 철학 백과사전 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'stan')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#FF4747]" placeholder="▶ 영문으로 검색">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+
+
+
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-top gap-4 mb-4">
+<i class="ri-brush-ai-fill text-base text-[#FF80FF]"></i>
+<h2 class="text-base font-semibold"><A HREF="https://www.midjourney.com/" target="_blank">미드저니 바로가기<p class="text-gray-600 text-xs"><BR>이미지 생성 AI </p></A></h2>
+</div>
+</div>
+
+
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-top gap-4 mb-4">
+<i class="ri-brush-ai-fill text-base text-[#FF80FF]"></i>
+<h2 class="text-base font-semibold"><A HREF="https://readdy.ai/" target="_blank">Readdy 바로가기<p class="text-gray-600 text-xs"><BR>텍스트를 UI로 바꿔 주는 AI 디자인 생성기</p></A></h2>
+</div>
+</div>
+
+
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-top gap-4 mb-4">
+<i class="ri-brush-3-fill text-base text-[#FFFF06]"></i>
+<h2 class="text-base font-semibold"><A HREF="https://lmarena.ai/" target="_blank">나노바나나 바로가기<p class="text-gray-600 text-xs"><BR>구글의 AI 툴</p></A></h2>
+</div>
+</div>
+
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-top gap-4 mb-4">
+<i class="ri-dashboard-fill text-base text-[#00C161]"></i>
+<h2 class="text-base font-semibold"><A HREF="https://monica.im/" target="_blank">Monica 바로가기<p class="text-gray-600 text-xs"><BR>한 플랫폼에서 작업을 할 수 있는 올인원 AI 어시스턴트</p></A></h2>
+</div>
+</div>
+
+
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-top gap-4 mb-4">
+<i class="ri-dashboard-fill text-base text-[#00C161]"></i>
+<h2 class="text-base font-semibold"><A HREF="https://livewiki.com/ko" target="_blank">라이브위키 바로가기<p class="text-gray-600 text-xs"><BR>유튜브 요약해주는 AI. 영상의 중요한 부분만 쏙쏙!</p></A></h2>
+</div>
+</div>
+
+
+
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-top gap-4 mb-4">
+<i class=""></i>
+<h2 class="text-base font-semibold text-[#FF0099]"><p class="text-[#FF0099] text-xs">○ 사이트 바로이동은 검색어 입력 없이 검색버튼 클릭!</p><p class="text-[#FF0099] text-xs">○ 검색어를 입력하면 모든 검색칸에 자동 입력됨!</p><p class="text-[#FF0099] text-xs">○ 검색칸 외에 클릭시 검색어가 자동으로 지워짐!</p></h2>
+</div>
+</div>
+
+
+
+
+
+<header class="text-right mb-1">
+<p class="text-gray-600 text-xs"> </p>
+</header>
+
+
+
+
+</div>
+</div>
+<script>
+function syncInputs(value) {
+  document.querySelectorAll('input[type="text"]').forEach(input => {
+    input.value = value;
+  });
+}
+
+document.querySelectorAll('input[type="text"]').forEach(input => {
+  input.addEventListener('input', (e) => {
+    syncInputs(e.target.value);
+  });
+});
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('input[type="text"]') && !e.target.closest('button')) {
+    document.querySelectorAll('input[type="text"]').forEach(input => {
+      input.value = '';
+    });
+  }
+});
+
+function handleSearch(event, platform) {
+  event.preventDefault();
+  const query = event.target.querySelector('input').value.trim();
+  const encodedQuery = encodeURIComponent(query);
+
+  const baseUrls = {
+    'kyo': 'https://www.kyobobook.co.kr/',
+    'yes': 'https://www.yes24.com/',
+    'aladin': 'https://www.aladin.co.kr/',
+    'claude': 'https://claude.ai',
+    'gutenberg': 'https://www.gutenberg.org',
+    'felo': 'https://felo.ai/',
+    'gemini': 'https://gemini.google.com',
+    'google': 'https://www.google.com',
+    'google-images': 'https://www.google.com/imghp',
+    'youtube': 'https://www.youtube.com',
+    'instagram': 'https://www.instagram.com',
+    'twitter': 'https://twitter.com',
+    'pinterest': 'https://www.pinterest.com',
+    'flickr': 'https://www.flickr.com',
+    'grok': 'https://grok.com/',
+    'chatgpt': 'https://chat.openai.com',
+    'perplexity': 'https://www.perplexity.ai',
+    'amazon': 'https://www.amazon.com',
+    'coupang': 'https://www.coupang.com',
+    'aliexpress': 'https://www.aliexpress.com',
+    'wrtn': 'https://wrtn.ai/',
+    'adot': 'https://adot.ai/',
+    'copilot': 'https://copilot.microsoft.com/',
+    'wikiwand': 'https://www.wikiwand.com/',
+    'naver': 'https://www.naver.com',
+    'daum': 'https://www.daum.net',
+    'duckduckgo': 'https://duckduckgo.com',
+    'enkor': 'https://encykorea.aks.ac.kr/',
+    'jsg': 'https://jsg.aks.ac.kr/',
+    'namu': 'https://namu.wiki/',
+    'artic': 'https://www.artic.edu/collection',
+    'met': 'https://www.metmuseum.org/',
+    'cnn': 'https://edition.cnn.com/',
+    'nytimes': 'https://www.nytimes.com/',
+    'bbc': 'https://www.bbc.com/',
+    'louvre': 'https://collections.louvre.fr/en/',
+    'brit': 'https://www.britannica.com/',
+    'stan': 'https://plato.stanford.edu/',
+    'mel': 'https://www.melon.com/',
+    'ytm': 'https://music.youtube.com/',
+    'spo': 'https://open.spotify.com/',
+    'wrk': 'https://wrks.ai/',
+    'oo': 'https://oo.ai/'
+  };
+
+  const searchUrls = {
+    'kyo': `https://search.kyobobook.co.kr/search?keyword=${encodedQuery}`,
+    'yes': `https://www.yes24.com/Product/Search?domain=ALL&query=${encodedQuery}`,
+    'aladin': `https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&SearchWord=${encodedQuery}`,
+    'claude': `https://claude.ai/chat?q=${encodedQuery}`,
+    'gutenberg': `https://www.gutenberg.org/ebooks/search/?query=${encodedQuery}`,
+    'felo': `https://felo.ai/ko/search?q=${encodedQuery}`,
+    'gemini': `https://gemini.google.com/app?q=${encodedQuery}`,
+    'google': `https://www.google.com/search?q=${encodedQuery}`,
+    'google-images': `https://www.google.com/search?q=${encodedQuery}&tbm=isch`,
+    'youtube': `https://www.youtube.com/results?search_query=${encodedQuery}`,
+    'instagram': `https://www.instagram.com/explore/tags/${encodedQuery}`,
+    'chatgpt': `https://chat.openai.com/?q=${encodedQuery}`,
+    'twitter': `https://twitter.com/search?q=${encodedQuery}`,
+    'pinterest': `https://www.pinterest.com/search/pins/?q=${encodedQuery}`,
+    'flickr': `https://www.flickr.com/search/?text=${encodedQuery}`,
+    'grok': `https://grok.com/chat?q=${encodedQuery}`,
+    'perplexity': `https://www.perplexity.ai/search?q=${encodedQuery}`,
+    'amazon': `https://www.amazon.com/s?k=${encodedQuery}`,
+    'coupang': `https://www.coupang.com/np/search?component=&q=${encodedQuery}`,
+    'aliexpress': `https://www.aliexpress.com/wholesale?SearchText=${encodedQuery}`,
+    'wrtn': `https://wrtn.ai/?q=${encodedQuery}`,
+    'adot': `https://adot.ai/multillm?q=${encodedQuery}`,
+    'copilot': `https://copilot.microsoft.com/?q=${encodedQuery}`,
+    'wikiwand': `https://www.wikiwand.com/ko/search?q=${encodedQuery}`,
+    'naver': `https://search.naver.com/search.naver?query=${encodedQuery}`,
+    'daum': `https://search.daum.net/search?q=${encodedQuery}`,
+    'duckduckgo': `https://duckduckgo.com/?q=${encodedQuery}`,
+    'enkor': `https://encykorea.aks.ac.kr/Article/Search/${encodedQuery}?field=&type=&alias=false&body=false&containdesc=false&keyword=${encodedQuery}`,
+    'jsg': `https://jsg.aks.ac.kr/search/group?q=${encodedQuery}`,
+    'namu': `https://namu.wiki/w/${encodedQuery}`,
+    'artic': `https://www.artic.edu/search?q=${encodedQuery}`,
+    'met': `https://www.metmuseum.org/art/collection/search?q=${encodedQuery}`,
+    'cnn': `https://edition.cnn.com/search?q=${encodedQuery}`,
+    'nytimes': `https://www.nytimes.com/search?query=${encodedQuery}`,
+    'bbc': `https://www.bbc.com/search?q=${encodedQuery}`,
+    'louvre': `https://collections.louvre.fr/en/recherche?q=${encodedQuery}`,
+    'brit': `https://www.britannica.com/search?query=${encodedQuery}`,
+    'stan': `https://plato.stanford.edu/searcher.py?query=${encodedQuery}`,
+    'mel': `https://www.melon.com/search/total/index.htm?q=${encodedQuery}`,
+    'ytm': `https://music.youtube.com/search?q=${encodedQuery}`,
+    'spo': `https://open.spotify.com/search/${encodedQuery}`,
+    'wrk': `https://wrks.ai/ko/chat?q=${encodedQuery}`,
+    'oo': `https://oo.ai/search?q=${encodedQuery}`
+  };
+
+  window.open(query ? searchUrls[platform] : baseUrls[platform], '_blank');
+}
+</script>
+</body>
+</html>

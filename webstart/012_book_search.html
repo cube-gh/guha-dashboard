@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+ <TITLE> 책 검색  </TITLE>
+  <META NAME="Generator" CONTENT="EditPlus">
+  <META NAME="Author" CONTENT="">
+  <META NAME="Keywords" CONTENT="">
+  <META NAME="Description" CONTENT="">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css">
+<script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+primary: '#4285F4',
+secondary: '#EA4335'
+},
+borderRadius: {
+'none': '0px',
+'sm': '4px',
+DEFAULT: '8px',
+'md': '12px',
+'lg': '16px',
+'xl': '20px',
+'2xl': '24px',
+'3xl': '32px',
+'full': '9999px',
+'button': '8px'
+}
+}
+}
+}
+</script>
+<style>
+:where([class^="ri-"])::before { content: "\f3c2"; }
+.search-section:hover { transform: translateY(-2px); }
+.search-section { transition: all 0.3s ease; }
+</style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+<div class="container mx-auto px-4 py-12 max-w-7xl">
+<header class="text-center mb-12">
+<h1 class="text-1xl font-bold text-gray-800 mb-4">검색 한 번 해볼까나</h1>
+<p class="text-gray-600 text-xs">으차...타닥 타닥......</p>
+</header>
+
+<div class="grid grid-cols-3 gap-8">
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-book-shelf-line text-base text-[#6366F1]"></i>
+<h2 class="text-base font-semibold">교보문고 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'kyo')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#6366F1]" placeholder="교보문고에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-book-open-line text-base text-[#10B981]"></i>
+<h2 class="text-base font-semibold">yes24 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'yes')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#10B981]" placeholder="yes24에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-book-shelf-fill text-base text-primary"></i>
+<h2 class="text-base font-semibold">알라딘 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'aladin')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-primary" placeholder="알라딘에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+
+
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-menu-search-line text-base text-[#e8221c]"></i>
+<h2 class="text-base font-semibold">영풍문고 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'yp')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#e8221c]" placeholder="영풍문고에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-book-shelf-line text-base text-[#003989]"></i>
+<h2 class="text-base font-semibold">북코아 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'bookoa')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#003989]" placeholder="북코아에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-book-shelf-fill text-base text-[#ffde00]"></i>
+<h2 class="text-base font-semibold">바로보네 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'baro')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#ffde00]" placeholder="바로보네에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+
+
+<div class="search-section bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<i class="ri-book-3-fill text-base text-[#d522b8]"></i>
+<h2 class="text-base font-semibold">북아일랜드 검색</h2>
+</div>
+<form onsubmit="return handleSearch(event, 'bis')" class="flex gap-2">
+<input type="text" class="flex-1 px-4 py-2 text-xs border rounded focus:outline-none focus:ring-2 focus:ring-[#d522b8]" placeholder="북아일랜드에서 검색하기">
+<button type="submit" class="px-5 py-2 text-xs bg-gray-200 text-gray-700 rounded-button hover:bg-gray-300">검색</button>
+</form>
+</div>
+
+
+
+</div>
+</div>
+<script>
+function syncInputs(value) {
+document.querySelectorAll('input').forEach(input => {
+input.value = value;
+});
+}
+document.querySelectorAll('input').forEach(input => {
+input.addEventListener('input', (e) => {
+syncInputs(e.target.value);
+});
+});
+document.addEventListener('click', (e) => {
+if (!e.target.closest('input') && !e.target.closest('button')) {
+document.querySelectorAll('input').forEach(input => {
+input.value = '';
+});
+}
+});
+function handleSearch(event, platform) {
+event.preventDefault();
+const query = event.target.querySelector('input').value.trim();
+const encodedQuery = encodeURIComponent(query);
+const baseUrls = {
+'kyo': 'https://www.kyobobook.co.kr/',
+'yes': 'https://www.yes24.com/',
+'aladin': 'https://www.aladin.co.kr/',
+'yp': 'https://www.ypbooks.co.kr/',
+'bookoa': 'https://www.bookoa.co.kr/',
+'baro': '네https://www.barovone.com/',
+'bis': 'http://www.bookisland.co.kr/',
+'11st': 'https://books.11st.co.kr/',
+'grok': 'https://grok.com/',
+'perplexity': 'https://www.perplexity.ai',
+'amazon': 'https://www.amazon.com',
+'coupang': 'https://www.coupang.com'
+};
+const searchUrls = {
+'kyo': `https://search.kyobobook.co.kr/search?keyword=${encodedQuery}`,
+'yes': `https://www.yes24.com/Product/Search?domain=ALL&query=${encodedQuery}`,
+'aladin': `https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&SearchWord=${encodedQuery}&tbm=isch`,
+'yp': `https://www.ypbooks.co.kr/search/book?word=${encodedQuery}`,
+'bookoa': `https://www.bookoa.co.kr/book/search?keyword=${encodedQuery}`,
+'baro': `https://www.barovone.com/kr/product/productSearchList.lime?rl_prsearchword=${encodedQuery}`,
+'bis': `http://www.bookisland.co.kr/oldbook/search.html?cate=bn&query=${encodedQuery}`,
+'11st': `https://singoro.com:40542/store/search.php=${encodedQuery}`,
+'grok': `https://grok.com/chat?q=${encodedQuery}`,
+'perplexity': `https://www.perplexity.ai/search?q=${encodedQuery}`,
+'amazon': `https://www.amazon.com/s?k=${encodedQuery}`,
+'coupang': `https://www.coupang.com/np/search?component=&q=${encodedQuery}`
+};
+window.open(query ? searchUrls[platform] : baseUrls[platform], '_blank');
+}
+document.querySelectorAll('input').forEach(input => {
+input.addEventListener('keypress', (e) => {
+if (e.key === 'Enter') {
+e.target.closest('form').querySelector('button').click();
+}
+});
+});
+</script>
+</body>
+</html>

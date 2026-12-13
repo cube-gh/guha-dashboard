@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+ <TITLE>모듬링크</TITLE>
+  <META NAME="Generator" CONTENT="EditPlus">
+  <META NAME="Author" CONTENT="">
+  <META NAME="Keywords" CONTENT="">
+  <META NAME="Description" CONTENT="">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+<script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+primary: '#4F46E5',
+secondary: '#6366F1'
+},
+borderRadius: {
+'none': '0px',
+'sm': '4px',
+DEFAULT: '8px',
+'md': '12px',
+'lg': '16px',
+'xl': '20px',
+'2xl': '24px',
+'3xl': '32px',
+'full': '9999px',
+'button': '8px'
+}
+}
+}
+}
+</script>
+<style>
+:where([class^="ri-"])::before { content: "\f3c2"; }
+.bookmark-card {
+transition: all 0.3s ease;
+position: relative;
+font-size: 0.75rem;
+}
+.bookmark-card:hover {
+transform: translateY(-4px);
+box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+.bookmark-card span {
+transition: all 0.3s ease;
+}
+.edit-mode .bookmark-card {
+cursor: move;
+}
+.edit-mode .bookmark-card::before {
+content: '×';
+position: absolute;
+top: -8px;
+right: -8px;
+width: 20px;
+height: 20px;
+background: #ef4444;
+color: white;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 14px;
+cursor: pointer;
+opacity: 0;
+transition: opacity 0.2s;
+}
+.edit-mode .bookmark-card:hover::before {
+opacity: 1;
+}
+.dragging {
+opacity: 0.5;
+}
+.bookmark-card[href*="naver"]:hover span { color: #03cf5d; }
+.bookmark-card[href*="daum"]:hover span { color: #2c68ff; }
+.bookmark-card[href*="youtube"]:hover span { color: #ff0000; }
+.bookmark-card[href*="google"]:hover span { color: #4285f4; }
+.bookmark-card[href*="facebook"]:hover span { color: #1877f2; }
+.bookmark-card[href*="instagram"]:hover span { color: #e4405f; }
+.bookmark-card[href*="twitter"]:hover span { color: #000000; }
+.bookmark-card[href*="netflix"]:hover span { color: #e50914; }
+.bookmark-card[href*="amazon"]:hover span { color: #ff9900; }
+.bookmark-card[href*="coupang"]:hover span { color: #5d2f91; }
+.bookmark-card[href*="gmarket"]:hover span { color: #e81e25; }
+.bookmark-card[href*="map.naver"]:hover span { color: #03cf5d; }
+.bookmark-card[href*="bing"]:hover span { color: #ef4444; }
+.bookmark-card[href*="msn"]:hover span { color: #CC00CC; }
+.bookmark-card[href*="duckduckgo"]:hover span { color: #330000; }
+.bookmark-card[href*="dzen"]:hover span { color: #db2777; }
+
+.bookmark-card[href*="perplexity"]:hover span { color: #db2777; }
+.bookmark-card[href*="grok"]:hover span { color: #db2777; }
+.bookmark-card[href*="felo"]:hover span { color: #db2777; }
+.bookmark-card[href*="chatgpt"]:hover span { color: #db2777; }
+.bookmark-card[href*="gemini"]:hover span { color: #db2777; }
+.bookmark-card[href*="monica"]:hover span { color: #db2777; }
+.bookmark-card[href*="readdy"]:hover span { color: #db2777; }
+.bookmark-card[href*="claude"]:hover span { color: #db2777; }
+.bookmark-card[href*="dzen"]:hover span { color: #db2777; }
+.bookmark-card[href*="dzen"]:hover span { color: #db2777; }
+
+.bookmark-card:hover span {
+transform: scale(1.1);
+font-weight: 600;
+}
+</style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+<div class="container mx-auto px-6 py-8">
+<div class="flex items-center justify-between mb-8">
+
+
+<div class="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-7 lg:grid-cols-9 xl:grid-cols-12 gap-2" id="bookmarkGrid">
+
+
+<!-- 1 -->
+<span class="text-xs text-[#ef4444] text-center truncate w-full"><BR><i class="ri-number-1 text-2xl text-[#ef4444]"></i><BR><B>검 색</B></span>
+<a href="https://www.google.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-google-fill text-2xl text-blue-600"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">구글</span>
+</a>
+
+
+<a href="https://www.naver.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer" draggable="true">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-earth-line text-xl text-green-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">네이버</span>
+</a>
+
+<a href="https://www.daum.net" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-earth-line text-2xl text-blue-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">다음</span>
+</a>
+
+<a href="https://www.bing.com/" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-microsoft-fill text-2xl text-red-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">bing</span>
+</a>
+
+<a href="https://www.msn.com/ko-kr" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-microsoft-line text-2xl text-[#CC00CC]"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">msn</span>
+</a>
+
+
+<a href="https://duckduckgo.com/" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-glasses-2-fill text-2xl text-[#330000]"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">덕덕고</span>
+</a>
+
+
+<a href="https://dzen.ru/" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-ai-generate text-2xl text-pink-600"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">dzen.ru</span>
+</a>
+
+
+<!--2 -->
+<span class="text-xs text-[#ef4444] text-center truncate w-full"><BR><i class="ri-number-2 text-2xl text-[#ef4444]"></i><BR><B>AI</B></span>
+
+
+<a href="https://www.perplexity.ai" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-perplexity-line text-2xl text-gray-800"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">퍼플렉시티</span>
+</a>
+
+
+<a href="https://www.perplexity.ai/discover" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-dashboard-line text-2xl text-gray-800"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">퍼플렉 추천</span>
+</a>
+
+<a href="https://grok.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-loader-4-fill text-2xl text-red-600"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">그록</span>
+</a>
+
+<a href="https://felo.ai" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-search-line text-2xl text-yellow-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">펠로</span>
+</a>
+
+
+<a href="https://chatgpt.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-openai-fill text-2xl text-green-600"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">챗지피티</span>
+</a>
+
+<a href="https://gemini.google.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-gemini-fill text-2xl text-yellow-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">제미니</span>
+</a>
+
+
+<a href="https://monica.im" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-crosshair-fill text-2xl text-green-600"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">모니카</span>
+</a>
+
+<a href="https://readdy.ai" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-code-block text-2xl text-red-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">Readdy</span>
+</a>
+
+<a href="https://claude.ai" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-claude-line text-2xl text-green-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">클로드</span>
+</a>
+
+
+<a href="https://labs.google/fx/ko/tools/whisk" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-brush-ai-fill text-2xl text-green-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">위시크</span>
+</a>
+
+
+<!-- 3 -->
+<span class="text-xs text-[#ef4444] text-center truncate w-full"><BR><i class="ri-number-3 text-2xl text-[#ef4444]"></i><BR><B>뉴스</B></span>
+
+
+<a href="https://www.mindlenews.com/" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer" draggable="true">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-news-fill text-xl text-green-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">민들레</span>
+</a>
+
+<a href="https://www.newsverse.kr/" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-article-line text-2xl text-blue-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">뉴스버스</span>
+</a>
+
+<a href="https://news.google.com/" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-google-line text-2xl text-red-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">구글뉴스</span>
+</a>
+
+<a href="https://news.naver.com/" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-earth-line text-xl text-green-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">네이버 뉴스</span>
+</a>
+
+<a href="https://news.daum.net/" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-earth-line text-2xl text-blue-700"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">다음 뉴스</span>
+</a>
+
+
+<a href="https://www.facebook.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-facebook-line text-2xl text-blue-700"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">페이스북</span>
+</a>
+
+
+<a href="https://www.instagram.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-instagram-line text-2xl text-pink-600"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">인스타그램</span>
+</a>
+
+<a href="https://twitter.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-twitter-x-line text-2xl text-gray-800"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">트위터</span>
+</a>
+
+<a href="https://www.netflix.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-netflix-line text-2xl text-red-600"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">넷플릭스</span>
+</a>
+
+<a href="https://www.amazon.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-amazon-line text-2xl text-yellow-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">아마존</span>
+</a>
+
+
+
+
+<a href="https://www.coupang.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-shopping-cart-line text-2xl text-green-600"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">쿠팡</span>
+</a>
+
+<a href="https://www.amazon.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-amazon-line text-2xl text-yellow-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">아마존</span>
+</a>
+
+<a href="https://www.amazon.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-amazon-line text-2xl text-yellow-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">아마존</span>
+</a>
+
+
+<a href="https://www.coupang.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-shopping-cart-line text-2xl text-green-600"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">쿠팡</span>
+</a>
+
+<a href="https://www.gmarket.co.kr" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-store-2-line text-2xl text-red-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">지마켓</span>
+</a>
+
+<!--3  -->
+<span class="text-xs text-[#ef4444] text-center truncate w-full"><BR><i class="ri-arrow-right-box-fill text-3xl text-[#ef4444]"></i><BR><B>도자기</B></span>
+
+
+<a href="https://map.naver.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-map-2-line text-2xl text-green-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">네이버지도</span>
+</a>
+
+<a href="https://www.naver.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer" draggable="true">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-earth-line text-xl text-green-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">네이버</span>
+</a>
+
+<a href="https://www.daum.net" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-earth-line text-2xl text-blue-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">다음</span>
+</a>
+
+<a href="https://www.youtube.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-youtube-line text-2xl text-red-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">유튜브</span>
+</a>
+
+<a href="https://www.google.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-google-line text-2xl text-blue-600"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">구글</span>
+</a>
+
+
+<a href="https://map.naver.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-map-2-line text-2xl text-green-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">네이버지도</span>
+</a>
+
+<a href="https://www.naver.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer" draggable="true">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-earth-line text-xl text-green-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">네이버</span>
+</a>
+
+
+<!--4  -->
+<span class="text-xs text-[#ef4444] text-center truncate w-full"><BR><i class="ri-arrow-right-box-fill text-3xl text-[#ef4444]"></i><BR><B>AI</B></span>
+
+<a href="https://www.daum.net" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-earth-line text-2xl text-blue-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">다음</span>
+</a>
+
+<a href="https://www.youtube.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-youtube-line text-2xl text-red-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">유튜브</span>
+</a>
+
+<a href="https://www.google.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-google-line text-2xl text-blue-600"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">구글</span>
+</a>
+
+<a href="https://www.facebook.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-facebook-line text-2xl text-blue-700"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">페이스북</span>
+</a>
+
+
+<a href="https://www.facebook.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-facebook-line text-2xl text-blue-700"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">페이스북</span>
+</a>
+
+
+<a href="https://www.instagram.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-instagram-line text-2xl text-pink-600"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">인스타그램</span>
+</a>
+
+<a href="https://twitter.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-twitter-x-line text-2xl text-gray-800"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">트위터</span>
+</a>
+
+<a href="https://www.netflix.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-netflix-line text-2xl text-red-600"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">넷플릭스</span>
+</a>
+
+<a href="https://www.amazon.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-amazon-line text-2xl text-yellow-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">아마존</span>
+</a>
+
+<a href="https://www.coupang.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-shopping-cart-line text-2xl text-green-600"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">쿠팡</span>
+</a>
+
+<a href="https://www.amazon.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-amazon-line text-2xl text-yellow-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">아마존</span>
+</a>
+
+<a href="https://www.coupang.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-shopping-cart-line text-2xl text-green-600"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">쿠팡</span>
+</a>
+
+<a href="https://www.gmarket.co.kr" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-store-2-line text-2xl text-red-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">지마켓</span>
+</a>
+
+<a href="https://map.naver.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-map-2-line text-2xl text-green-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">네이버지도</span>
+</a>
+
+<a href="https://www.naver.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer" draggable="true">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-earth-line text-xl text-green-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">네이버</span>
+</a>
+
+<a href="https://www.daum.net" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-earth-line text-2xl text-blue-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">다음</span>
+</a>
+
+<a href="https://www.youtube.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-youtube-line text-2xl text-red-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">유튜브</span>
+</a>
+
+<!--  -->
+<span class="text-xs text-[#ef4444] text-center truncate w-full"><BR><i class="ri-arrow-right-box-fill text-3xl text-[#ef4444]"></i><BR><B>동영상</B></span>
+
+
+<a href="https://www.google.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-google-line text-2xl text-blue-600"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">구글</span>
+</a>
+
+<a href="https://www.facebook.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-facebook-line text-2xl text-blue-700"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">페이스북</span>
+</a>
+
+
+<a href="https://www.facebook.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-facebook-line text-2xl text-blue-700"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">페이스북</span>
+</a>
+
+
+<a href="https://www.instagram.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-instagram-line text-2xl text-pink-600"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">인스타그램</span>
+</a>
+
+<a href="https://twitter.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-twitter-x-line text-2xl text-gray-800"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">트위터</span>
+</a>
+
+<a href="https://www.netflix.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-netflix-line text-2xl text-red-600"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">넷플릭스</span>
+</a>
+
+<a href="https://www.amazon.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-amazon-line text-2xl text-yellow-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">아마존</span>
+</a>
+
+<a href="https://www.coupang.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-shopping-cart-line text-2xl text-green-600"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">쿠팡</span>
+</a>
+
+<a href="https://www.amazon.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-amazon-line text-2xl text-yellow-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">아마존</span>
+</a>
+
+<a href="https://www.coupang.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-shopping-cart-line text-2xl text-green-600"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">쿠팡</span>
+</a>
+
+
+<!--  -->
+<span class="text-xs text-[#ef4444] text-center truncate w-full"><BR><i class="ri-arrow-right-box-fill text-3xl text-[#ef4444]"></i><BR><B>쇼 핑</B></span>
+
+
+<a href="https://www.gmarket.co.kr" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-store-2-line text-2xl text-red-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">지마켓</span>
+</a>
+
+<a href="https://map.naver.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-map-2-line text-2xl text-green-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">네이버지도</span>
+</a>
+
+<a href="https://www.naver.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer" draggable="true">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-earth-line text-xl text-green-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">네이버</span>
+</a>
+
+<a href="https://www.daum.net" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-earth-line text-2xl text-blue-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">다음</span>
+</a>
+
+<a href="https://www.youtube.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-youtube-line text-2xl text-red-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">유튜브</span>
+</a>
+
+
+<!--  -->
+<span class="text-xs text-[#ef4444] text-center truncate w-full"><BR><i class="ri-arrow-right-box-fill text-3xl text-[#ef4444]"></i><BR><B>뉴 스</B></span>
+
+
+<a href="https://www.google.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-google-line text-2xl text-blue-600"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">구글</span>
+</a>
+
+<a href="https://www.facebook.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-facebook-line text-2xl text-blue-700"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">페이스북</span>
+</a>
+
+
+<a href="https://www.facebook.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-facebook-line text-2xl text-blue-700"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">페이스북</span>
+</a>
+
+
+<a href="https://www.instagram.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-instagram-line text-2xl text-pink-600"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">인스타그램</span>
+</a>
+
+<a href="https://twitter.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-twitter-x-line text-2xl text-gray-800"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">트위터</span>
+</a>
+
+<a href="https://www.netflix.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-netflix-line text-2xl text-red-600"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">넷플릭스</span>
+</a>
+
+<a href="https://www.amazon.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-amazon-line text-2xl text-yellow-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">아마존</span>
+</a>
+
+<a href="https://www.coupang.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-shopping-cart-line text-2xl text-green-600"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">쿠팡</span>
+</a>
+
+<a href="https://www.amazon.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-amazon-line text-2xl text-yellow-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">아마존</span>
+</a>
+
+<a href="https://www.coupang.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-shopping-cart-line text-2xl text-green-600"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">쿠팡</span>
+</a>
+
+<a href="https://www.gmarket.co.kr" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-store-2-line text-2xl text-red-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">지마켓</span>
+</a>
+
+<a href="https://map.naver.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-map-2-line text-2xl text-green-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">네이버지도</span>
+</a>
+
+
+<!--  -->
+<span class="text-xs text-[#ef4444] text-center truncate w-full"><BR><i class="ri-arrow-right-box-fill text-3xl text-[#ef4444]"></i><BR><B>SNS</B></span>
+
+
+<a href="https://www.naver.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer" draggable="true">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-earth-line text-xl text-green-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">네이버</span>
+</a>
+
+<a href="https://www.daum.net" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-earth-line text-2xl text-blue-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">다음</span>
+</a>
+
+<a href="https://www.youtube.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-youtube-line text-2xl text-red-500"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">유튜브</span>
+</a>
+
+<a href="https://www.google.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-google-line text-2xl text-blue-600"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">구글</span>
+</a>
+
+<a href="https://www.facebook.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-facebook-line text-2xl text-blue-700"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">페이스북</span>
+</a>
+
+
+<a href="https://www.facebook.com" target="_blank" class="bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer">
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-facebook-line text-2xl text-blue-700"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">페이스북</span>
+</a>
+
+<span class="text-xs text-gray-300 text-center truncate w-full"><BR><BR><BR><BR><BR>Editor : Kim guha</span>
+
+
+
+</div>
+</div>
+
+
+
+<script>
+let isEditMode = false;
+document.addEventListener('DOMContentLoaded', function() {
+const cards = document.querySelectorAll('.bookmark-card');
+animateCards(cards);
+setupDragAndDrop();
+});
+function toggleEditMode() {
+const container = document.getElementById('bookmarkGrid');
+const editButton = document.getElementById('editButton');
+isEditMode = !isEditMode;
+if (isEditMode) {
+container.classList.add('edit-mode');
+editButton.textContent = '완료';
+editButton.classList.remove('bg-secondary');
+editButton.classList.add('bg-green-500');
+} else {
+container.classList.remove('edit-mode');
+editButton.textContent = '편집';
+editButton.classList.add('bg-secondary');
+editButton.classList.remove('bg-green-500');
+}
+}
+function setupDragAndDrop() {
+const container = document.getElementById('bookmarkGrid');
+let draggedItem = null;
+container.addEventListener('click', (e) => {
+if (!isEditMode) return;
+const deleteButton = e.target.closest('.bookmark-card::before');
+if (deleteButton) {
+const card = e.target.closest('.bookmark-card');
+card.remove();
+showToast('북마크가 삭제되었습니다');
+}
+});
+document.querySelectorAll('.bookmark-card').forEach(card => {
+card.addEventListener('dragstart', (e) => {
+if (!isEditMode) {
+e.preventDefault();
+return;
+}
+draggedItem = card;
+card.classList.add('dragging');
+});
+card.addEventListener('dragend', () => {
+draggedItem.classList.remove('dragging');
+});
+card.addEventListener('dragover', (e) => {
+if (!isEditMode) return;
+e.preventDefault();
+});
+card.addEventListener('drop', (e) => {
+if (!isEditMode) return;
+e.preventDefault();
+if (card !== draggedItem) {
+const allCards = [...container.querySelectorAll('.bookmark-card')];
+const draggedIndex = allCards.indexOf(draggedItem);
+const droppedIndex = allCards.indexOf(card);
+if (draggedIndex < droppedIndex) {
+card.parentNode.insertBefore(draggedItem, card.nextSibling);
+} else {
+card.parentNode.insertBefore(draggedItem, card);
+}
+}
+});
+});
+}
+function animateCards(cards) {
+cards.forEach(card => {
+card.style.opacity = '0';
+card.style.transform = 'translateY(20px)';
+});
+setTimeout(() => {
+cards.forEach((card, index) => {
+setTimeout(() => {
+card.style.opacity = '1';
+card.style.transform = 'translateY(0)';
+}, index * 50);
+});
+}, 100);
+}
+function addBookmark() {
+const urlInput = document.getElementById('siteUrl');
+const nameInput = document.getElementById('siteName');
+const url = urlInput.value.trim();
+const name = nameInput.value.trim();
+if (!url || !name) {
+showToast('URL과 이름을 모두 입력해주세요');
+return;
+}
+if (!url.startsWith('http://') && !url.startsWith('https://')) {
+showToast('올바른 URL 형식을 입력해주세요');
+return;
+}
+const grid = document.getElementById('bookmarkGrid');
+const newCard = document.createElement('a');
+newCard.href = url;
+newCard.target = '_blank';
+newCard.className = 'bookmark-card bg-white rounded-lg p-4 flex flex-col items-center justify-center aspect-square cursor-pointer';
+newCard.innerHTML = `
+<div class="w-8 h-8 flex items-center justify-center mb-2">
+<i class="ri-earth-line text-2xl text-gray-600"></i>
+</div>
+<span class="text-xs text-gray-700 text-center truncate w-full">${name}</span>
+`;
+grid.appendChild(newCard);
+animateCards([newCard]);
+urlInput.value = '';
+nameInput.value = '';
+showToast('북마크가 추가되었습니다');
+}
+function showToast(message) {
+const toast = document.createElement('div');
+toast.className = 'fixed bottom-4 right-4 bg-gray-800 text-white px-4 py-2 rounded-lg shadow-lg transition-opacity duration-300';
+toast.textContent = message;
+document.body.appendChild(toast);
+setTimeout(() => {
+toast.style.opacity = '0';
+setTimeout(() => toast.remove(), 300);
+}, 2000);
+}
+</script>
+</body>
+</html>
