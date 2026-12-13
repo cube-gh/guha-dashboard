@@ -397,6 +397,7 @@ body,.card,.search,.btn,.chip{transition:background-color .3s,color .3s,border-c
 .t10-drop a b{font-size:11px;color:var(--accent-strong);min-width:10px}
 .t10-drop a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:600px){.t10-drop{display:none}}
+.t10-line li.closed .t10-drop{opacity:0!important;visibility:hidden!important;transform:translateY(-8px)!important}
 </style>
 </head>
 <body class="locked">
@@ -1328,6 +1329,7 @@ function renderTop10(d, live){
     const nm = s.name && s.name !== s.domain ? s.name : (T10_NAMES[s.domain] || s.domain);
     a.append(el('b', null, s.rank || i + 1), el('span', null, nm));
     const drop = el('div', 't10-drop'); drop.dataset.domain = s.domain; drop.dataset.name = nm;
+    li.addEventListener('mouseleave', () => li.classList.remove('closed'));
     li.append(a, drop); ol.append(li);
   });
   fillTrendDrops();
@@ -1359,6 +1361,7 @@ function fillTrendDrops(){
     TRENDS.slice(0, 5).forEach((q, i) => {
       const li = el('li'), a = el('a'); a.href = siteSearchUrl(d.dataset.domain, q); a.target = '_blank'; a.rel = 'noopener';
       a.append(el('b', null, i + 1), el('span', null, q)); li.append(a); ol.append(li);
+      a.addEventListener('click', () => { const top = d.closest('li'); top.classList.add('closed'); a.blur(); });
     });
     d.append(ol);
   });
