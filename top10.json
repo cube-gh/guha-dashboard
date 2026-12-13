@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "source": "Tranco (tranco-list.eu) · 주요 웹사이트 후보 중 순위",
   "sites": [
     {
@@ -18,7 +18,7 @@
       "rank": 3,
       "domain": "youtube.com",
       "name": "YouTube",
-      "tranco": 10
+      "tranco": 9
     },
     {
       "rank": 4,
@@ -42,13 +42,13 @@
       "rank": 7,
       "domain": "mail.ru",
       "name": "Mail.ru",
-      "tranco": 22
+      "tranco": 23
     },
     {
       "rank": 8,
       "domain": "amazon.com",
       "name": "Amazon",
-      "tranco": 28
+      "tranco": 29
     },
     {
       "rank": 9,
@@ -60,7 +60,7 @@
       "rank": 10,
       "domain": "github.com",
       "name": "GitHub",
-      "tranco": 34
+      "tranco": 32
     }
   ]
 }
