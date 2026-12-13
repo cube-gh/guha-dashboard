@@ -516,7 +516,7 @@ body,.card,.search,.btn,.chip{transition:background-color .3s,color .3s,border-c
   <form method="dialog" id="siteForm">
     <h3 id="sTitle">사이트 추가</h3>
     <label>주소 (URL)</label>
-    <input id="fUrl" placeholder="예: naver.com" required>
+    <input id="fUrl" placeholder="예: naver.com 또는 C:\폴더\파일.html" required>
     <label>이름 (비우면 주소로 자동)</label>
     <input id="fName" placeholder="예: 네이버">
     <label>이름 글자색 <span class="hlnote">(카테고리 안 사이트에만 보여요)</span></label>
@@ -600,7 +600,7 @@ const DEFAULT = {
     [s('카카오맵','https://map.kakao.com'), s('파파고','https://papago.naver.com'), s('기상청 날씨','https://www.weather.go.kr'), s('비짓제주','https://www.visitjeju.net'), s('한국사DB','https://db.history.go.kr'), s('RISS 논문','https://www.riss.kr')]
   ]
 };
-function fill(v){ const c = x => JSON.parse(JSON.stringify(x)); v.topics ||= c(DEFAULT.topics); v.topics2 ||= c(DEFAULT.topics2); v.newsTitles ||= c(DEFAULT.newsTitles); v.docks ||= c(DEFAULT.docks); v.rotate ||= [3, 3]; v.saved ||= c(DEFAULT.saved); v.customEngines ||= []; v.hiddenEngines ||= []; v.engineEdits ||= {}; v.hiddenFav ||= []; v.engine = 'google'; /* 열 때는 항상 구글로 시작 */ { const M = { yellow:'gold', pink:'pink', green:'green', sky:'blue', lavender:'purple', peach:'orange', gray:'gray' }; (v.cats || []).forEach(c => c.sites.forEach(s => { if (s.bg){ if (!s.color) s.color = M[s.bg] || ''; delete s.bg; } })); } [v.topics, v.topics2].forEach(L => L.forEach(x => { if (x.name === '주요 헤드라인') x.name = '주요뉴스'; })); return v; }
+function fill(v){ const c = x => JSON.parse(JSON.stringify(x)); v.topics ||= c(DEFAULT.topics); v.topics2 ||= c(DEFAULT.topics2); v.newsTitles ||= c(DEFAULT.newsTitles); v.docks ||= c(DEFAULT.docks); v.rotate ||= [3, 3]; v.saved ||= c(DEFAULT.saved); v.customEngines ||= []; v.hiddenEngines ||= []; v.engineEdits ||= {}; v.hiddenFav ||= []; v.engine = 'google'; /* 열 때는 항상 구글로 시작 */ { const fx = s => { if (s && s.url && /^https?:\/\/file/i.test(s.url)) s.url = normUrl(s.url); }; (v.cats || []).forEach(c => c.sites.forEach(fx)); (v.docks || []).forEach(d => d.forEach(fx)); (v.hiddenFav || []).forEach(fx); } { const M = { yellow:'gold', pink:'pink', green:'green', sky:'blue', lavender:'purple', peach:'orange', gray:'gray' }; (v.cats || []).forEach(c => c.sites.forEach(s => { if (s.bg){ if (!s.color) s.color = M[s.bg] || ''; delete s.bg; } })); } [v.topics, v.topics2].forEach(L => L.forEach(x => { if (x.name === '주요 헤드라인') x.name = '주요뉴스'; })); return v; }
 const ENGINES = [
   { id:'naver', home:'https://www.naver.com', name:'네이버', url:'https://search.naver.com/search.naver?query=' },
   { id:'google', home:'https://www.google.com', name:'구글', url:'https://www.google.com/search?q=' },
@@ -785,6 +785,17 @@ document.addEventListener('keydown', e => {
 });
 
 /* 즐겨찾기 */
+/* 주소 정리: 내 컴퓨터 파일(C:\..., file:///...)도 받아들임 */
+function normUrl(u){
+  u = (u || '').trim().replace(/^"(.*)"$/, '$1');
+  const bad = u.match(/^https?:\/\/file:?\/*(.*)$/i);            // https://file///C:/... 처럼 잘못 붙은 주소 고치기
+  if (bad) u = 'file:///' + bad[1];
+  if (/^[a-zA-Z]:[\\/]/.test(u)) return 'file:///' + u.replace(/\\/g, '/');
+  if (/^file:/i.test(u)) return 'file:///' + u.replace(/^file:\/*/i, '').replace(/\\/g, '/');
+  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(u)) return u;
+  return 'https://' + u;
+}
+const isFileUrl = u => /^file:/i.test(u || '');
 function fav(url){ try{ return 'https://www.google.com/s2/favicons?sz=64&domain=' + new URL(url).hostname; }catch(e){ return ''; } }
 let openCat = -1; // 펼쳐진 카테고리 (한 번에 하나만)
 function setOpenCat(ci){
@@ -947,7 +958,7 @@ function openSite(ci, edit){
 $('siteDlg').addEventListener('close', () => {
   if ($('siteDlg').returnValue !== 'ok') return;
   let url = $('fUrl').value.trim(); if (!url) return;
-  if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+  url = normUrl(url);
   let name = $('fName').value.trim();
   if (!name){ try{ name = new URL(url).hostname.replace(/^www\./, ''); }catch(e){ name = url; } }
   const [kind, n] = $('fCat').value.split(':');
@@ -1305,7 +1316,7 @@ $('hpClose').onclick = () => openHidden(false);
 $('hpAdd').onsubmit = e => {
   e.preventDefault();
   let url = $('hpUrl').value.trim(); if (!url) return;
-  if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+  url = normUrl(url);
   let name = $('hpName').value.trim();
   if (!name){ try{ name = new URL(url).hostname.replace(/^www\./, ''); }catch(err){ name = url; } }
   S.hiddenFav.push({ name, url }); $('hpName').value = ''; $('hpUrl').value = ''; changed(); renderHidden();
@@ -1446,6 +1457,15 @@ async function loadWeather(){
 }
 loadWeather(); setInterval(loadWeather, 10 * 60000);
 
+/* 내 컴퓨터 파일 링크: 인터넷 주소에서 연 화면에서는 브라우저가 막으므로 주소를 복사해 줌 */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="file:"]'); if (!a || isEdit() || location.protocol === 'file:') return;
+  e.preventDefault();
+  const u = a.getAttribute('href');
+  (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(
+    () => toast('내 컴퓨터 파일은 인터넷 주소에서 바로 열 수 없어요. 주소를 복사했으니 새 탭 주소창에 붙여넣기(Ctrl+V) 하세요', 5000),
+    () => toast('내 컴퓨터 파일은 이 화면에서 바로 열 수 없어요: ' + u, 6000));
+}, true);
 syncFromServer();
 SO.eng = mkSort($('engines'), { draggable:'.eng', filter:'.del', preventOnFilter:false, onEnd(){ S.engineOrder = [...$('engines').querySelectorAll('.eng')].map(c => c.dataset.id); save(); } });
 SO.cats = mkSort($('cats'), { draggable:'.cat', handle:'h3', filter:'.ib', preventOnFilter:false, onEnd(){
