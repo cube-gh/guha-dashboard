@@ -23,6 +23,37 @@
       ]
     },
     {
+      "name": "AI·작업 도구",
+      "sites": [
+        {
+          "name": "Claude",
+          "url": "https://claude.ai",
+          "color": "pink",
+          "bold": true
+        },
+        {
+          "name": "쳇지피티",
+          "url": "https://chatgpt.com/"
+        },
+        {
+          "name": "제미나이",
+          "url": "https://gemini.google.com/app"
+        },
+        {
+          "name": "유튜브 요약",
+          "url": "https://livewiki.com/ko"
+        },
+        {
+          "name": "GitHub",
+          "url": "https://github.com"
+        },
+        {
+          "name": "Supabase",
+          "url": "https://supabase.com"
+        }
+      ]
+    },
+    {
       "name": "도자기·도예",
       "sites": [
         {
@@ -100,27 +131,6 @@
       ]
     },
     {
-      "name": "제주·여행",
-      "sites": [
-        {
-          "name": "비짓제주",
-          "url": "https://www.visitjeju.net"
-        },
-        {
-          "name": "제주관광공사",
-          "url": "https://ijto.or.kr"
-        },
-        {
-          "name": "대한민국 구석구석",
-          "url": "https://korean.visitkorea.or.kr"
-        },
-        {
-          "name": "카카오맵",
-          "url": "https://map.kakao.com"
-        }
-      ]
-    },
-    {
       "name": "책·필기",
       "sites": [
         {
@@ -152,7 +162,8 @@
         {
           "name": "스포티파이",
           "url": "https://open.spotify.com/intl-ko/",
-          "bg": "green"
+          "color": "green",
+          "bold": true
         },
         {
           "name": "까칠한클래식",
@@ -204,19 +215,6 @@
       ]
     },
     {
-      "name": "목공·공예",
-      "sites": [
-        {
-          "name": "아이베란다",
-          "url": "https://www.iveranda.com/"
-        }
-      ]
-    },
-    {
-      "name": "캘리그라피",
-      "sites": []
-    },
-    {
       "name": "컴퓨터",
       "sites": [
         {
@@ -226,32 +224,32 @@
       ]
     },
     {
-      "name": "AI·작업 도구",
+      "name": "제주·여행",
       "sites": [
         {
-          "name": "Claude",
-          "url": "https://claude.ai",
-          "bg": "pink"
+          "name": "비짓제주",
+          "url": "https://www.visitjeju.net"
         },
         {
-          "name": "쳇지피티",
-          "url": "https://chatgpt.com/"
+          "name": "제주관광공사",
+          "url": "https://ijto.or.kr"
         },
         {
-          "name": "제미나이",
-          "url": "https://gemini.google.com/app"
+          "name": "대한민국 구석구석",
+          "url": "https://korean.visitkorea.or.kr"
         },
         {
-          "name": "유튜브 요약",
-          "url": "https://livewiki.com/ko"
-        },
+          "name": "카카오맵",
+          "url": "https://map.kakao.com"
+        }
+      ]
+    },
+    {
+      "name": "목공·공예",
+      "sites": [
         {
-          "name": "GitHub",
-          "url": "https://github.com"
-        },
-        {
-          "name": "Supabase",
-          "url": "https://supabase.com"
+          "name": "아이베란다",
+          "url": "https://www.iveranda.com/"
         }
       ]
     },
@@ -261,7 +259,8 @@
         {
           "name": "커리리브레",
           "url": "https://coffeelibre.kr/",
-          "bg": "gray"
+          "color": "gray",
+          "bold": true
         },
         {
           "name": "커피뮤제오",
@@ -304,6 +303,19 @@
         {
           "name": "번호추출",
           "url": "https://cube-gh.github.io/lotto27/"
+        }
+      ]
+    },
+    {
+      "name": "캘리그라피",
+      "sites": [
+        {
+          "name": "베스트펜",
+          "url": "https://smartstore.naver.com/_bestpen"
+        },
+        {
+          "name": "광화문 글판",
+          "url": "https://news.kyobo.com/category/brand/%ea%b4%91%ed%99%94%eb%ac%b8%ea%b8%80%ed%8c%90/"
         }
       ]
     },
@@ -636,7 +648,7 @@
     "scholar",
     "riss"
   ],
-  "rev": 1797129214669,
+  "rev": 1797131042451,
   "engineEdits": {},
   "hiddenFav": [
     {
