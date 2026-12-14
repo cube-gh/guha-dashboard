@@ -265,7 +265,7 @@
       "name": "쇼핑몰",
       "sites": [
         {
-          "name": "커리리브레",
+          "name": "커피리브레",
           "url": "https://coffeelibre.kr/",
           "color": "gray",
           "bold": true
@@ -281,6 +281,10 @@
         {
           "name": "아이허브",
           "url": "https://kr.iherb.com/"
+        },
+        {
+          "name": "스탠리 코리아",
+          "url": "https://brand.naver.com/stanley_korea"
         }
       ]
     },
@@ -377,6 +381,10 @@
         {
           "name": "인스타그램",
           "url": "https://www.instagram.com/"
+        },
+        {
+          "name": "핀터레스트",
+          "url": "https://kr.pinterest.com/"
         }
       ]
     }
@@ -660,8 +668,13 @@
     "scholar",
     "riss"
   ],
-  "rev": 1797159418416,
-  "engineEdits": {},
+  "rev": 1797234984853,
+  "engineEdits": {
+    "google": {
+      "name": "구글",
+      "url": "https://www.google.com/search?q=%s"
+    }
+  },
   "hiddenFav": [
     {
       "name": "동행",
