@@ -398,6 +398,17 @@ body,.card,.search,.btn,.chip{transition:background-color .3s,color .3s,border-c
 .t10-drop a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:600px){.t10-drop{display:none}}
 .t10-line li.closed .t10-drop{opacity:0!important;visibility:hidden!important;transform:translateY(-8px)!important}
+/* 로고 날씨 애니메이션 (제주시 날씨) */
+.brand{position:relative}
+.logofx{position:absolute;pointer-events:none;z-index:2}
+.brand.fx-wind .logo{transform-origin:40% 100%;animation:logoSway 2.6s ease-in-out infinite}
+.brand.fx-gale .logo{transform-origin:40% 100%;animation:logoSway 1.3s ease-in-out infinite}
+@keyframes logoSway{0%,100%{transform:rotate(0) skewX(0)}30%{transform:rotate(-1.6deg) skewX(-4deg)}60%{transform:rotate(.8deg) skewX(2deg)}}
+.brand.fx-rain .logo{filter:saturate(.85) brightness(.97)}
+.brand.fx-flash .logo{filter:brightness(1.6) drop-shadow(0 0 8px rgba(255,255,255,.9))}
+.brand.fx-fog .logo{filter:blur(.6px) opacity(.85)}
+.brand.fx-sun .logo{filter:drop-shadow(0 0 6px rgba(255,214,120,.45))}
+@media (prefers-reduced-motion:reduce){.logofx{display:none}.brand .logo{animation:none!important}}
 </style>
 </head>
 <body class="locked">
@@ -1440,11 +1451,12 @@ function wxInfo(code, day){
 async function loadWeather(){
   try{
     const u = 'https://api.open-meteo.com/v1/forecast?latitude=' + WX_CITIES.map(c => c.lat).join(',') + '&longitude=' + WX_CITIES.map(c => c.lon).join(',') +
-              '&current=temperature_2m,weather_code,is_day&timezone=Asia%2FSeoul';
+              '&current=temperature_2m,weather_code,is_day,wind_speed_10m&timezone=Asia%2FSeoul';
     let j = await (await tfetch(u, 8000)).json(); if (!Array.isArray(j)) j = [j];
     const box = $('wx'); box.innerHTML = '';
     WX_CITIES.forEach((c, i) => {
       const cur = j[i] && j[i].current; if (!cur) return;
+      if (i === 0) setLogoWeather(cur.weather_code, cur.is_day, cur.wind_speed_10m);
       const [ico, txt] = wxInfo(cur.weather_code, cur.is_day);
       const a = el('a'); a.href = c.link; a.target = '_blank'; a.rel = 'noopener';
       a.title = `${c.name} ${txt} ${cur.temperature_2m}°C · ${cur.time.slice(11)} 기준 (누르면 자세한 날씨)`;
@@ -1466,6 +1478,150 @@ document.addEventListener('click', e => {
     () => toast('내 컴퓨터 파일은 인터넷 주소에서 바로 열 수 없어요. 주소를 복사했으니 새 탭 주소창에 붙여넣기(Ctrl+V) 하세요', 5000),
     () => toast('내 컴퓨터 파일은 이 화면에서 바로 열 수 없어요: ' + u, 6000));
 }, true);
+/* ───── 로고 날씨 애니메이션 ─────
+   눈: 눈송이가 내려와 아이콘과 GUHA 글자 위에 소복이 쌓임
+   비: 빗줄기가 떨어져 글자 위에서 톡톡 튐 / 뇌우: 비 + 번쩍
+   바람: 로고가 흔들리고 바람 줄기가 지나감 / 안개: 뿌옇게 흐려짐
+   구름: 작은 구름이 지나감 / 맑음: 낮엔 햇살 반짝, 밤엔 별 반짝
+   주소 끝에 ?wx=snow (rain, storm, wind, fog, cloud, sun, night) 를 붙이면 미리 볼 수 있어요 */
+const LFX = { kind:'', wind:0, parts:[], cap:null, raf:0, cvs:null, ctx:null, box:null, t:0 };
+function setLogoWeather(code, day, wind){
+  const force = new URLSearchParams(location.search).get('wx');
+  const c = +code; let k;
+  if (force) k = force;
+  else if ((c >= 71 && c <= 77) || c === 85 || c === 86) k = 'snow';
+  else if (c >= 95) k = 'storm';
+  else if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) k = 'rain';
+  else if (c === 45 || c === 48) k = 'fog';
+  else if (c === 2 || c === 3) k = 'cloud';
+  else k = day ? 'sun' : 'night';
+  const w = force === 'wind' ? 40 : (+wind || 0);
+  if (k === LFX.kind && Math.abs(w - LFX.wind) < 3) return;
+  LFX.kind = k; LFX.wind = w; LFX.parts = []; LFX.cap = null;
+  const br = document.querySelector('header .brand');
+  br.classList.remove('fx-wind','fx-gale','fx-rain','fx-fog','fx-sun','fx-flash');
+  if (k === 'wind' || w >= 20) br.classList.add(w >= 36 ? 'fx-gale' : 'fx-wind');
+  if (k === 'rain' || k === 'storm') br.classList.add('fx-rain');
+  if (k === 'fog') br.classList.add('fx-fog');
+  if (k === 'sun') br.classList.add('fx-sun');
+  br.title = '새로고침 · 제주시 날씨에 따라 움직여요';
+  startLogoFx(br);
+}
+function startLogoFx(br){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!LFX.cvs){
+    LFX.cvs = el('canvas', 'logofx'); br.append(LFX.cvs); LFX.ctx = LFX.cvs.getContext('2d');
+    window.addEventListener('resize', sizeLogoFx);
+    if (document.fonts) document.fonts.ready.then(sizeLogoFx);
+  }
+  sizeLogoFx();
+  cancelAnimationFrame(LFX.raf);
+  const loop = () => { if (!document.hidden) stepLogoFx(); LFX.raf = requestAnimationFrame(loop); };
+  LFX.raf = requestAnimationFrame(loop);
+}
+function sizeLogoFx(){
+  const br = document.querySelector('header .brand'), svg = br.querySelector('.logo');
+  const bw = svg.getBoundingClientRect(), pw = br.getBoundingClientRect();
+  const padX = 14, padTop = 34, padBot = 8, dpr = window.devicePixelRatio || 1;
+  const W = bw.width + padX * 2, H = bw.height + padTop + padBot;
+  Object.assign(LFX.cvs.style, { left:(bw.left - pw.left - padX) + 'px', top:(bw.top - pw.top - padTop) + 'px', width:W + 'px', height:H + 'px' });
+  LFX.cvs.width = Math.round(W * dpr); LFX.cvs.height = Math.round(H * dpr);
+  LFX.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const s = bw.height / 72;                         // 로고 그림 단위 → 화면 px
+  const ox = padX, oy = padTop;
+  // 눈·비가 닿는 윗면: 아이콘(둥근 네모)과 GUHA 글자 윗선
+  // GUHA 글자의 실제 윗선·폭을 글꼴로 재서 눈이 글자 바로 위에 앉게 함
+  const m = document.createElement('canvas').getContext('2d');
+  m.font = `600 ${42 * s}px 'Cormorant Garamond',Georgia,'Times New Roman',serif`;
+  try{ m.letterSpacing = (3 * s) + 'px'; }catch(e){}
+  const mt = m.measureText('GUHA'), asc = mt.actualBoundingBoxAscent || 30 * s;
+  const tw = (mt.actualBoundingBoxRight || mt.width) - 3 * s;
+  LFX.box = { W, H, s, ox, oy, surfaces:[
+    { x0:ox + 9 * s,  x1:ox + 55 * s,  y:oy + 8 * s },
+    { x0:ox + 74 * s + 1, x1:ox + 74 * s + tw - 1, y:oy + 45 * s - asc }
+  ]};
+  LFX.cap = LFX.box.surfaces.map(sf => new Float32Array(Math.max(4, Math.round((sf.x1 - sf.x0) / 2))));
+}
+function rnd(a, b){ return a + Math.random() * (b - a); }
+function stepLogoFx(){
+  const { ctx } = LFX, B = LFX.box; if (!B) return;
+  const k = LFX.kind, windy = LFX.wind >= 20 || k === 'wind', drift = windy ? (LFX.wind >= 36 ? 1.6 : 0.9) : 0.15;
+  LFX.t++;
+  ctx.clearRect(0, 0, B.W, B.H);
+  const dark = isDarkNow();
+  const P = LFX.parts;
+  const spawn = (n, f) => { for (let i = 0; i < n; i++) P.push(f()); };
+  // 사람이 보기 좋은 만큼만 입자 만들기
+  if (k === 'snow' && P.length < 46 && Math.random() < 0.5) spawn(1, () => ({ t:'s', x:rnd(-10, B.W), y:-4, r:rnd(1, 2.4), vy:rnd(.25, .6), ph:rnd(0, 6.28) }));
+  if ((k === 'rain' || k === 'storm') && P.length < 60) spawn(2, () => ({ t:'r', x:rnd(-20, B.W), y:rnd(-20, -2), vy:rnd(3.2, 4.6), len:rnd(6, 10) }));
+  if ((windy) && Math.random() < 0.035) spawn(1, () => ({ t:'w', x:-40, y:rnd(B.oy, B.H - 8), vx:rnd(2.5, 4), len:rnd(18, 34), life:0 }));
+  if (k === 'cloud' && !P.some(p => p.t === 'c')) spawn(1, () => ({ t:'c', x:-50, y:rnd(6, 16), vx:rnd(.15, .3), sc:rnd(.8, 1.1) }));
+  if (k === 'fog' && P.length < 4 && Math.random() < 0.02) spawn(1, () => ({ t:'f', x:-80, y:rnd(B.oy, B.H - 10), vx:rnd(.15, .35), r:rnd(30, 50) }));
+  if ((k === 'sun' || k === 'night') && P.length < (k === 'sun' ? 3 : 6) && Math.random() < 0.02) spawn(1, () => ({ t:k === 'sun' ? 'g' : 'n', x:rnd(B.ox, B.W - B.ox), y:k === 'sun' ? rnd(B.oy + 10 * B.s, B.oy + 50 * B.s) : rnd(4, B.oy), life:0, max:rnd(60, 110) }));
+  if (k === 'storm' && Math.random() < 0.004){ const br = document.querySelector('header .brand'); br.classList.add('fx-flash'); LFX.flash = 6; setTimeout(() => br.classList.remove('fx-flash'), 120); }
+
+  const hitSurface = (x, y) => { for (let i = 0; i < B.surfaces.length; i++){ const sf = B.surfaces[i]; if (x >= sf.x0 && x <= sf.x1){ const bin = Math.min(LFX.cap[i].length - 1, Math.floor((x - sf.x0) / 2)); const top = sf.y - LFX.cap[i][bin]; if (y >= top && y <= top + 4) return [i, bin]; } } return null; };
+  for (let n = P.length - 1; n >= 0; n--){
+    const p = P[n];
+    if (p.t === 's'){
+      p.ph += .03; p.x += Math.sin(p.ph) * .35 + drift; p.y += p.vy;
+      const h = hitSurface(p.x, p.y);
+      if (h){ const c = LFX.cap[h[0]], j = h[1], add = (q, v) => { if (q >= 0 && q < c.length) c[q] = Math.min(3.6, c[q] + v); }; add(j, .5); add(j - 1, .25); add(j + 1, .25); add(j - 2, .1); add(j + 2, .1); P.splice(n, 1); continue; }
+      if (p.y > B.H + 4 || p.x > B.W + 10){ P.splice(n, 1); continue; }
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283);
+      ctx.fillStyle = '#fff'; ctx.shadowColor = dark ? 'rgba(0,0,0,0)' : 'rgba(90,100,140,.55)'; ctx.shadowBlur = 2; ctx.fill(); ctx.shadowBlur = 0;
+    } else if (p.t === 'r'){
+      const vx = drift * 1.8;
+      p.x += vx; p.y += p.vy;
+      const h = hitSurface(p.x, p.y);
+      if (h){ for (let i = 0; i < 3; i++) P.push({ t:'d', x:p.x, y:p.y - 1, vx:rnd(-1, 1) + vx * .3, vy:rnd(-1.6, -.6), life:0 }); P.splice(n, 1); continue; }
+      if (p.y > B.H){ P.splice(n, 1); continue; }
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - vx * p.len / p.vy, p.y - p.len);
+      ctx.strokeStyle = dark ? 'rgba(160,190,255,.55)' : 'rgba(90,120,190,.5)'; ctx.lineWidth = 1.1; ctx.stroke();
+    } else if (p.t === 'd'){
+      p.life++; p.x += p.vx; p.y += p.vy; p.vy += .18;
+      if (p.life > 14){ P.splice(n, 1); continue; }
+      ctx.beginPath(); ctx.arc(p.x, p.y, .9, 0, 6.283); ctx.fillStyle = dark ? 'rgba(170,200,255,.7)' : 'rgba(90,120,190,.6)'; ctx.fill();
+    } else if (p.t === 'w'){
+      p.life++; p.x += p.vx; if (p.x > B.W + 40){ P.splice(n, 1); continue; }
+      const a = Math.min(1, p.life / 10) * .35;
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.quadraticCurveTo(p.x + p.len * .5, p.y - 3, p.x + p.len, p.y);
+      ctx.strokeStyle = dark ? `rgba(220,220,255,${a})` : `rgba(120,110,160,${a})`; ctx.lineWidth = 1; ctx.stroke();
+    } else if (p.t === 'c'){
+      p.x += p.vx + drift * .4; if (p.x > B.W + 40){ P.splice(n, 1); continue; }
+      ctx.save(); ctx.translate(p.x, p.y); ctx.scale(p.sc, p.sc);
+      ctx.fillStyle = dark ? 'rgba(200,200,220,.35)' : 'rgba(255,255,255,.95)'; ctx.shadowColor = 'rgba(120,110,160,.25)'; ctx.shadowBlur = 4;
+      ctx.beginPath(); ctx.arc(0, 6, 6, 0, 6.283); ctx.arc(8, 3, 8, 0, 6.283); ctx.arc(17, 6, 6, 0, 6.283); ctx.rect(0, 6, 17, 6); ctx.fill(); ctx.restore();
+    } else if (p.t === 'f'){
+      p.x += p.vx; if (p.x > B.W + 80){ P.splice(n, 1); continue; }
+      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+      g.addColorStop(0, dark ? 'rgba(200,200,215,.22)' : 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g; ctx.fillRect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
+    } else if (p.t === 'g' || p.t === 'n'){
+      p.life++; if (p.life > p.max){ P.splice(n, 1); continue; }
+      const a = Math.sin(p.life / p.max * Math.PI), r = p.t === 'g' ? 3.2 : 1.6;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.globalAlpha = a;
+      ctx.fillStyle = p.t === 'g' ? '#ffd36b' : (dark ? '#fff7d6' : '#b9a6e8');
+      ctx.beginPath(); for (let i = 0; i < 8; i++){ const rr = i % 2 ? r * .3 : r; const an = i * Math.PI / 4; ctx.lineTo(Math.cos(an) * rr, Math.sin(an) * rr); } ctx.closePath(); ctx.fill(); ctx.restore();
+    }
+  }
+  // 쌓인 눈 그리기 (조금씩 녹으며 모양이 부드럽게 다듬어짐)
+  if (LFX.cap && LFX.cap.some(c => c.some(v => v > 0))){
+    B.surfaces.forEach((sf, i) => {
+      const c = LFX.cap[i];
+      for (let j = 1; j < c.length - 1; j++) c[j] = c[j] * .96 + (c[j - 1] + c[j + 1]) * .02;
+      if (k !== 'snow') for (let j = 0; j < c.length; j++) c[j] = Math.max(0, c[j] - .01);
+      const L = c.length, base = sf.y + .8;
+      const hgt = j => c[j] * Math.min(1, (j + .5) / 3, (L - j - .5) / 3) * (1 + .12 * Math.sin(j * 1.7));   // 양 끝은 둥글게, 윗면은 살짝 울퉁불퉁
+      ctx.beginPath(); ctx.moveTo(sf.x0 - 1, base);
+      let px = sf.x0, py = base - hgt(0); ctx.lineTo(px, py);
+      for (let j = 1; j < L; j++){ const nx = sf.x0 + j * 2 + 1, ny = base - hgt(j); ctx.quadraticCurveTo(px, py, (px + nx) / 2, (py + ny) / 2); px = nx; py = ny; }
+      ctx.lineTo(sf.x1 + 1, base); ctx.closePath();
+      ctx.fillStyle = '#fff'; ctx.shadowColor = dark ? 'rgba(0,0,0,.4)' : 'rgba(90,100,140,.4)'; ctx.shadowBlur = 2.5; ctx.fill(); ctx.shadowBlur = 0;
+    });
+  }
+}
+if (new URLSearchParams(location.search).get('wx')) setTimeout(() => setLogoWeather(0, 1, 0), 300);
 syncFromServer();
 SO.eng = mkSort($('engines'), { draggable:'.eng', filter:'.del', preventOnFilter:false, onEnd(){ S.engineOrder = [...$('engines').querySelectorAll('.eng')].map(c => c.dataset.id); save(); } });
 SO.cats = mkSort($('cats'), { draggable:'.cat', handle:'h3', filter:'.ib', preventOnFilter:false, onEnd(){
