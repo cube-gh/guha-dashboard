@@ -411,33 +411,48 @@ body,.card,.search,.btn,.chip{transition:background-color .3s,color .3s,border-c
 @media (prefers-reduced-motion:reduce){.logofx{display:none}.brand .logo{animation:none!important}}
 /* 검색창 아래 선 위를 보드 타는 꼬마들 */
 .kidlane{position:absolute;left:0;right:0;bottom:1px;height:0;pointer-events:none;z-index:1}
-.kid{position:absolute;bottom:0;left:0;width:16px;height:20px;will-change:transform}
-.kid svg{display:block;width:100%;height:100%;overflow:visible}
+.kid{position:absolute;bottom:0;left:0;width:22px;height:27.5px;will-change:transform}
+.kid svg{display:block;width:100%;height:100%;overflow:visible;filter:url(#wc)}
+.sball,.shead svg,.sdeco svg{filter:url(#wc)}  /* 수채화 붓 느낌 */
 .kid .wheel{transform-box:fill-box;transform-origin:center}
 .kidlane{transition:opacity .4s}
 .kidlane.away{opacity:0}
-@media (max-width:600px){.kid{width:13px;height:16px}}
+@media (max-width:600px){.kid{width:17px;height:21.25px}}
 @media (prefers-reduced-motion:reduce){.kidlane{display:none}}
 .kid{transform-origin:50% 60%}
 .kid.fl svg{transform:scaleX(-1)}
 .kbit{position:absolute;border-radius:50%;pointer-events:none}
-.knote{position:absolute;font-size:7px;line-height:1;font-weight:700;pointer-events:none;text-shadow:0 0 2px #fff}
+.knote{position:absolute;font-size:9px;line-height:1;font-weight:700;pointer-events:none;text-shadow:0 0 2px #fff}
 .kgust{position:absolute;width:14px;height:1.2px;border-radius:1px;background:rgba(120,110,160,.45);pointer-events:none;opacity:0}
-.kbit.wet{background:rgba(110,140,210,.75)}
+.kbit.wet{background:rgba(100,128,160,.75)}
 .kbit.snow{background:#fff;box-shadow:0 0 0 .5px rgba(110,110,150,.45)}
-.puddle{position:absolute;bottom:-2px;width:18px;height:3.5px;border-radius:50%;background:rgba(110,140,210,.3);pointer-events:none}
+.puddle{position:absolute;bottom:-2px;width:24px;height:4px;border-radius:50%;background:rgba(100,128,160,.3);pointer-events:none}
 .snowfloor{position:absolute;bottom:-2px;height:3px;border-radius:3px;background:#fff;box-shadow:0 0 2px rgba(110,110,150,.35);pointer-events:none}
 .mound{position:absolute;bottom:-1px;width:14px;height:5px;border-radius:50% 50% 0 0;background:#fff;box-shadow:0 -.5px 1.5px rgba(110,110,150,.3);pointer-events:none}
 .sball{position:absolute;left:0;bottom:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 55%,#e2e7f3);box-shadow:0 0 0 .6px rgba(110,110,150,.45);pointer-events:none}
 .sball::after{content:'';position:absolute;left:62%;top:58%;width:1.4px;height:1.4px;border-radius:50%;background:rgba(150,150,180,.6)}
-.shead{position:absolute;left:0;bottom:0;width:10px;height:12px;transform-origin:50% 80%;pointer-events:none}
+.shead{position:absolute;left:0;bottom:0;width:10px;height:12px;transform-origin:50% 83.3%;pointer-events:none}
 .sdeco{position:absolute;left:0;bottom:0;width:24px;height:10px;pointer-events:none}
 .shead svg,.sdeco svg{display:block;width:100%;height:100%;overflow:visible}
-.kidspark{position:absolute;bottom:11px;font-size:8px;color:#ffc94d;text-shadow:0 0 4px rgba(255,200,80,.8);animation:kidSpark .9s ease-out forwards}
+.kidspark{position:absolute;bottom:15px;font-size:9px;color:#e8b65a;text-shadow:0 0 4px rgba(255,200,80,.8);animation:kidSpark .9s ease-out forwards}
 @keyframes kidSpark{0%{transform:translateY(0) scale(.4);opacity:0}30%{opacity:1;transform:translateY(-8px) scale(1.1)}100%{transform:translateY(-16px) scale(.6);opacity:0}}
 </style>
 </head>
 <body class="locked">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <!-- 수채화 손그림 느낌: 붓 자국처럼 살짝 흔들린 테두리 + 가장자리에 물감이 고인 진한 선 + 종이 결 -->
+  <filter id="wc" x="-60%" y="-70%" width="220%" height="190%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale=".75" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feMorphology in="d" operator="erode" radius=".5" result="er"/>
+    <feComposite in="d" in2="er" operator="out" result="edge"/>
+    <feColorMatrix in="edge" type="matrix" values=".6 0 0 0 0  0 .54 0 0 0  0 0 .5 0 0  0 0 0 .5 0" result="ink"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.9" numOctaves="1" seed="3" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 .42  0 0 0 0 .36  0 0 0 0 .3  0 0 0 -.5 .3" result="grain"/>
+    <feComposite in="grain" in2="d" operator="in" result="gi"/>
+    <feMerge><feMergeNode in="d"/><feMergeNode in="gi"/><feMergeNode in="ink"/></feMerge>
+  </filter>
+</defs></svg>
 <svg class="svgdefs" width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="guhaLogo" viewBox="0 0 222 72">
         <defs>
           <linearGradient id="gEmb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cbbbee"/><stop offset=".55" stop-color="#f3c6d2"/><stop offset="1" stop-color="#bcd8f3"/></linearGradient>
@@ -1636,9 +1651,13 @@ function stepLogoFx(){
   }
   if (R && P.length < R.max && Math.random() < R.p) spawn(R.n, () => ({ t:'r', x:rnd(-30, B.W), y:rnd(-20, -2), vy:rnd(R.vy[0], R.vy[1]), len:rnd(R.len[0], R.len[1]), ph:rnd(0, 6.28) }));
   if ((windy) && Math.random() < 0.035) spawn(1, () => ({ t:'w', x:-40, y:rnd(B.oy, B.H - 8), vx:rnd(2.5, 4), len:rnd(18, 34), life:0 }));
-  if (k === 'cloud' && !P.some(p => p.t === 'c')) spawn(1, () => ({ t:'c', x:-50, y:rnd(6, 16), vx:rnd(.15, .3), sc:rnd(.8, 1.1) }));
+  if (k === 'cloud' && P.filter(p => p.t === 'c').length < 2 && (!P.some(p => p.t === 'c') || Math.random() < .004)) spawn(1, () => {      // 몽실몽실 뭉게구름
+    const puffs = []; const n = 5 + Math.floor(Math.random() * 3);
+    for (let i = 0; i < n; i++){ const f = i / (n - 1); puffs.push([f * 30 + rnd(-2, 2), -Math.sin(f * Math.PI) * rnd(5, 9) + rnd(-1, 1), rnd(5, 8) * (.7 + Math.sin(f * Math.PI) * .45)]); }
+    return { t:'c', x:P.some(q => q.t === 'c') ? -50 : rnd(-10, B.W * .55), y:rnd(24, 34), vx:rnd(.12, .25), sc:rnd(.85, 1.25), puffs };
+  });
   if (k === 'fog' && P.length < 4 && Math.random() < 0.02) spawn(1, () => ({ t:'f', x:-80, y:rnd(B.oy, B.H - 10), vx:rnd(.15, .35), r:rnd(30, 50) }));
-  if ((k === 'sun' || k === 'night') && P.length < (k === 'sun' ? 3 : 6) && Math.random() < 0.02) spawn(1, () => ({ t:k === 'sun' ? 'g' : 'n', x:rnd(B.ox, B.W - B.ox), y:k === 'sun' ? rnd(B.oy + 10 * B.s, B.oy + 50 * B.s) : rnd(4, B.oy), life:0, max:rnd(60, 110) }));
+  if ((k === 'sun' || k === 'night') && P.length < (k === 'sun' ? 7 : 6) && Math.random() < (k === 'sun' ? .035 : .02)) spawn(1, () => ({ t:k === 'sun' ? 'g' : 'n', x:rnd(B.ox, B.W - B.ox), y:k === 'sun' ? rnd(B.oy + 10 * B.s, B.oy + 50 * B.s) : rnd(4, B.oy), life:0, max:rnd(60, 110) }));
   if (k === 'storm' && Math.random() < 0.004){ const br = document.querySelector('header .brand'); br.classList.add('fx-flash'); LFX.flash = 6; setTimeout(() => br.classList.remove('fx-flash'), 120); }
 
   const sameSeg = (a, b) => { const T = LFX.top; return T && T[a] >= 0 && T[b] >= 0 && Math.abs(T[a] - T[b]) < 1.6; };
@@ -1655,8 +1674,10 @@ function stepLogoFx(){
         P.splice(n, 1); continue;
       }
       if (p.y > B.H + 4 || p.x > B.W + 10){ P.splice(n, 1); continue; }
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283);
-      ctx.fillStyle = '#fff'; ctx.shadowColor = dark ? 'rgba(0,0,0,0)' : 'rgba(90,100,140,.55)'; ctx.shadowBlur = 2; ctx.fill(); ctx.shadowBlur = 0;
+      const sg = ctx.createRadialGradient(p.x - p.r * .3, p.y - p.r * .3, 0, p.x, p.y, p.r * 1.5);   // 솜털 같은 수채화 눈송이
+      sg.addColorStop(0, 'rgba(255,255,255,.98)'); sg.addColorStop(.55, 'rgba(250,250,253,.9)');
+      sg.addColorStop(.8, dark ? 'rgba(200,210,230,.35)' : 'rgba(168,180,206,.45)'); sg.addColorStop(1, 'rgba(168,180,206,0)');
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 1.5, 0, 6.283); ctx.fillStyle = sg; ctx.fill();
     } else if (p.t === 'r'){
       const RR = RAIN[k] || RAIN.rain;
       p.ph += .05;
@@ -1670,8 +1691,10 @@ function stepLogoFx(){
         P.splice(n, 1); continue;
       }
       if (p.y > B.H){ P.splice(n, 1); continue; }
-      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - vx * p.len / p.vy, p.y - p.len);
-      ctx.strokeStyle = dark ? `rgba(160,190,255,${RR.a + .05})` : `rgba(90,120,190,${RR.a})`; ctx.lineWidth = RR.w; ctx.lineCap = 'round'; ctx.stroke();
+      const tx = p.x - vx * p.len / p.vy, ty = p.y - p.len, rg = ctx.createLinearGradient(tx, ty, p.x, p.y);   // 붓으로 그은 듯 꼬리가 흐려지는 빗줄기
+      rg.addColorStop(0, 'rgba(110,135,165,0)'); rg.addColorStop(1, dark ? `rgba(175,195,225,${RR.a + .1})` : `rgba(96,122,156,${RR.a + .08})`);
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(tx, ty);
+      ctx.strokeStyle = rg; ctx.lineWidth = RR.w * 1.15; ctx.lineCap = 'round'; ctx.stroke();
     } else if (p.t === 'wd'){
       p.life++;
       if (p.r < p.rmax) p.r = Math.min(p.rmax, p.r + .06);                       // 맺히기
@@ -1697,21 +1720,32 @@ function stepLogoFx(){
       p.life++; if (p.life > 18){ P.splice(n, 1); continue; }
       const a = (1 - p.life / 18) * .45;
       ctx.beginPath(); ctx.ellipse(p.x, p.y, 1 + p.life * .18, .5 + p.life * .06, 0, 0, 6.283);
-      ctx.strokeStyle = dark ? `rgba(170,200,255,${a})` : `rgba(90,120,190,${a})`; ctx.lineWidth = .6; ctx.stroke();
+      ctx.strokeStyle = dark ? `rgba(175,195,225,${a})` : `rgba(96,122,156,${a})`; ctx.lineWidth = .6; ctx.stroke();
     } else if (p.t === 'd'){
       p.life++; p.x += p.vx; p.y += p.vy; p.vy += .18;
       if (p.life > 14){ P.splice(n, 1); continue; }
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r || .9, 0, 6.283); ctx.fillStyle = dark ? 'rgba(170,200,255,.7)' : 'rgba(90,120,190,.6)'; ctx.fill();
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r || .9, 0, 6.283); ctx.fillStyle = dark ? 'rgba(175,195,225,.7)' : 'rgba(96,122,156,.55)'; ctx.fill();
     } else if (p.t === 'w'){
       p.life++; p.x += p.vx; if (p.x > B.W + 40){ P.splice(n, 1); continue; }
       const a = Math.min(1, p.life / 10) * .35;
-      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.quadraticCurveTo(p.x + p.len * .5, p.y - 3, p.x + p.len, p.y);
-      ctx.strokeStyle = dark ? `rgba(220,220,255,${a})` : `rgba(120,110,160,${a})`; ctx.lineWidth = 1; ctx.stroke();
+      const wg = ctx.createLinearGradient(p.x, 0, p.x + p.len, 0);
+      wg.addColorStop(0, 'rgba(140,160,150,0)'); wg.addColorStop(.5, dark ? `rgba(215,225,220,${a})` : `rgba(120,145,135,${a})`); wg.addColorStop(1, 'rgba(140,160,150,0)');
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.bezierCurveTo(p.x + p.len * .3, p.y - 4, p.x + p.len * .7, p.y + 3, p.x + p.len, p.y - 1);
+      ctx.strokeStyle = wg; ctx.lineWidth = 1.4; ctx.lineCap = 'round'; ctx.stroke();
     } else if (p.t === 'c'){
       p.x += p.vx + drift * .4; if (p.x > B.W + 40){ P.splice(n, 1); continue; }
       ctx.save(); ctx.translate(p.x, p.y); ctx.scale(p.sc, p.sc);
-      ctx.fillStyle = dark ? 'rgba(200,200,220,.35)' : 'rgba(255,255,255,.95)'; ctx.shadowColor = 'rgba(120,110,160,.25)'; ctx.shadowBlur = 4;
-      ctx.beginPath(); ctx.arc(0, 6, 6, 0, 6.283); ctx.arc(8, 3, 8, 0, 6.283); ctx.arc(17, 6, 6, 0, 6.283); ctx.rect(0, 6, 17, 6); ctx.fill(); ctx.restore();
+      const pf = p.puffs || [[0, 0, 6], [8, -3, 8], [17, 0, 6]];
+      // 아랫면은 푸르스름한 그늘, 윗면은 햇빛 받은 흰색 — 손으로 칠한 뭉게구름
+      const cg = ctx.createLinearGradient(0, -14, 0, 8);
+      cg.addColorStop(0, dark ? 'rgba(225,225,240,.5)' : 'rgba(255,255,253,.98)'); cg.addColorStop(.6, dark ? 'rgba(180,185,210,.42)' : 'rgba(244,243,248,.96)');
+      cg.addColorStop(1, dark ? 'rgba(130,140,175,.35)' : 'rgba(190,200,222,.92)');
+      ctx.fillStyle = cg; ctx.shadowColor = dark ? 'rgba(0,0,0,.25)' : 'rgba(150,160,190,.35)'; ctx.shadowBlur = 5;
+      ctx.beginPath(); pf.forEach(q => { ctx.moveTo(q[0] + q[2], q[1]); ctx.arc(q[0], q[1], q[2], 0, 6.283); });
+      ctx.rect(pf[0][0], 0, pf[pf.length - 1][0] - pf[0][0], 4); ctx.fill(); ctx.shadowBlur = 0;
+      ctx.fillStyle = dark ? 'rgba(255,255,255,.12)' : 'rgba(255,255,255,.75)';             // 윗면 하이라이트
+      ctx.beginPath(); pf.forEach(q => { ctx.moveTo(q[0] + q[2] * .55, q[1] - q[2] * .35); ctx.arc(q[0] - q[2] * .15, q[1] - q[2] * .35, q[2] * .55, 0, 6.283); }); ctx.fill();
+      ctx.restore();
     } else if (p.t === 'f'){
       p.x += p.vx; if (p.x > B.W + 80){ P.splice(n, 1); continue; }
       const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
@@ -1719,10 +1753,19 @@ function stepLogoFx(){
       ctx.fillStyle = g; ctx.fillRect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
     } else if (p.t === 'g' || p.t === 'n'){
       p.life++; if (p.life > p.max){ P.splice(n, 1); continue; }
-      const a = Math.sin(p.life / p.max * Math.PI), r = p.t === 'g' ? 3.2 : 1.6;
-      ctx.save(); ctx.translate(p.x, p.y); ctx.globalAlpha = a;
-      ctx.fillStyle = p.t === 'g' ? '#ffd36b' : (dark ? '#fff7d6' : '#b9a6e8');
-      ctx.beginPath(); for (let i = 0; i < 8; i++){ const rr = i % 2 ? r * .3 : r; const an = i * Math.PI / 4; ctx.lineTo(Math.cos(an) * rr, Math.sin(an) * rr); } ctx.closePath(); ctx.fill(); ctx.restore();
+      const a = Math.sin(p.life / p.max * Math.PI), r = p.t === 'g' ? 4.2 : 1.5;
+      ctx.save(); ctx.translate(p.x, p.y - (p.t === 'g' ? p.life * .06 : 0)); ctx.globalAlpha = a;
+      if (p.t === 'g'){                                                     // 햇살에 떠다니는 따뜻한 빛 알갱이
+        const lg = ctx.createRadialGradient(0, 0, 0, 0, 0, r);
+        lg.addColorStop(0, 'rgba(255,246,214,.95)'); lg.addColorStop(.35, 'rgba(250,214,140,.55)'); lg.addColorStop(1, 'rgba(250,214,140,0)');
+        ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.283); ctx.fill();
+      } else {                                                              // 밤: 은은하게 번지는 별빛
+        const ng = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 3);
+        ng.addColorStop(0, dark ? 'rgba(255,248,220,.95)' : 'rgba(150,135,200,.9)'); ng.addColorStop(.3, dark ? 'rgba(255,240,200,.35)' : 'rgba(150,135,200,.3)'); ng.addColorStop(1, 'rgba(255,240,200,0)');
+        ctx.fillStyle = ng; ctx.beginPath(); ctx.arc(0, 0, r * 3, 0, 6.283); ctx.fill();
+        ctx.fillStyle = dark ? '#fffbe8' : '#8f80c4'; ctx.beginPath(); for (let i = 0; i < 8; i++){ const rr = i % 2 ? r * .3 : r * 1.3; const an = i * Math.PI / 4; ctx.lineTo(Math.cos(an) * rr, Math.sin(an) * rr); } ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
     }
   }
   // 쌓인 눈 그리기: 글자·아이콘 윗면 모양을 그대로 따라 소복하게, 끝은 둥글게 (그치면 천천히 녹음)
@@ -1735,7 +1778,7 @@ function stepLogoFx(){
     }
     if (k !== 'snow') for (let x = 0; x < N; x++) if (S[x]) S[x] = Math.max(0, S[x] - .008);
     if (any){
-      ctx.fillStyle = '#fff'; ctx.shadowColor = dark ? 'rgba(0,0,0,.35)' : 'rgba(90,100,140,.3)'; ctx.shadowBlur = 1.6; ctx.shadowOffsetY = .4;
+      ctx.fillStyle = '#fffefb'; ctx.shadowColor = dark ? 'rgba(0,0,0,.35)' : 'rgba(140,155,190,.5)'; ctx.shadowBlur = 2.2; ctx.shadowOffsetY = .6;   // 아랫면에 푸른 그늘
       let x = 0;
       while (x < N){
         if (S[x] < .12){ x++; continue; }
@@ -1758,9 +1801,9 @@ if (new URLSearchParams(location.search).get('wx')) setTimeout(() => setLogoWeat
    검색창을 누르거나 글자를 쓰면 살짝 비켜 줘요 */
 const KIDS = {
   list:[], raf:0,
-  looks:[ { hair:'#5a3b2e', shirt:'#f6a5b8', pants:'#ffe0c7', board:'#ffcf5c', cap:null, girl:true, bow:'#ff6f91' },
-          { hair:'#2f2a3a', shirt:'#8fd1b7', pants:'#4a4a6a', board:'#9b8ce0', cap:null },
-          { hair:'#a0612f', shirt:'#ffd36b', pants:'#e07b5f', board:'#7cc4f0', cap:'#7c6bd6' } ]
+  looks:[ { hair:'#4a2f22', shirt:'#d98b7a', pants:'#f3d6bc', board:'#d4a85a', cap:null, girl:true, bow:'#b8473a' },   // 수채화 톤: 흙빛·풀빛·하늘빛
+          { hair:'#2b2420', shirt:'#8fae94', pants:'#56606b', board:'#7f93b0', cap:null },
+          { hair:'#7a4b2b', shirt:'#e2bd6a', pants:'#9a6a4c', board:'#8fb2c6', cap:'#5f7f6a' } ]
 };
 function kidSvg(L, flip){
   // 귀여운 꼬마 (원본 그림) : 동그란 얼굴, 볼터치, 작은 몸, 스케이트보드
@@ -1773,22 +1816,22 @@ function kidSvg(L, flip){
         : `<rect x="8" y="12.5" width="8" height="8" rx="3.2" fill="${L.shirt}"/>`}
       <path class="arm1" d="M8.3 14.5 L5 17.5" stroke="${L.shirt}" stroke-width="2.2" stroke-linecap="round"/>
       <path class="arm2" d="M15.7 14.5 L19 13" stroke="${L.shirt}" stroke-width="2.2" stroke-linecap="round"/>
-      <circle cx="12" cy="7.2" r="5.4" fill="#ffe0c7"/>
+      <circle cx="12" cy="7.2" r="5.4" fill="#f5d7bd"/>
       ${L.girl
         ? `<ellipse cx="5.6" cy="9" rx="1.9" ry="2.8" fill="${L.hair}"/><ellipse cx="18.4" cy="9" rx="1.9" ry="2.8" fill="${L.hair}"/>
            <path d="M6.5 7.4 C6.4 2.6 9.6 1.3 12 1.4 C14.6 1.5 17.8 2.8 17.5 7.4 C16.6 5.6 15.2 4.7 13.6 4.6 C12.6 5.6 10.6 6 8.6 5.6 C7.8 6.1 7.1 6.7 6.5 7.4Z" fill="${L.hair}"/>
            <g transform="translate(${flip ? 8 : 16} 2.4)"><path d="M0 0 l-2.6 -1.6 v3.2 Z M0 0 l2.6 -1.6 v3.2 Z" fill="${L.bow}"/><circle r=".9" fill="${L.bow}"/></g>`
         : `<path d="M6.7 6.6 C7 2.4 10 1.4 12.2 1.6 C15 1.8 17.6 3.4 17.3 6.8 C15.6 5 12.8 4.6 10.6 5.4 C9 6 7.8 6.4 6.7 6.6Z" fill="${L.hair}"/>`}
       ${L.cap ? `<path d="M6.8 5.8 C7.2 2.2 10 1 12.2 1.2 C15.2 1.4 17.4 3 17.4 5.6 Z" fill="${L.cap}"/><path d="M${flip ? '6.8' : '17.2'} 5.6 l${flip ? '-3.6' : '3.6'} .7" stroke="${L.cap}" stroke-width="1.6" stroke-linecap="round"/>` : ''}
-      <circle cx="${flip ? 10 : 14}" cy="7.6" r="${L.girl ? .95 : .8}" fill="#3a2f3a"/>
-      <circle cx="${flip ? 7.6 : 16.4}" cy="9.4" r="1.2" fill="#ffb3b8" opacity=".8"/>
-      <path d="M${flip ? '9.6 10.2 q1 .8 2 0' : '12.4 10.2 q1 .8 2 0'}" stroke="#c46a6a" stroke-width=".7" fill="none" stroke-linecap="round"/>
-      ${L.girl ? `<circle cx="${flip ? 9.7 : 14.3}" cy="7.3" r=".32" fill="#fff"/>` : ''}
+      <ellipse cx="${flip ? 10 : 14}" cy="7.6" rx=".75" ry="1.05" fill="#2a221e"/><circle cx="${flip ? 10.25 : 14.25}" cy="7.2" r=".28" fill="#fff"/>
+      <circle cx="${flip ? 7.6 : 16.4}" cy="9.4" r="1.2" fill="#e8998a" opacity=".8"/>
+      <path d="M${flip ? '9.6 10.2 q1 .8 2 0' : '12.4 10.2 q1 .8 2 0'}" stroke="#a5564a" stroke-width=".7" fill="none" stroke-linecap="round"/>
+      
     </g>
     <g class="board">
       <rect x="3" y="25" width="18" height="2.2" rx="1.1" fill="${L.board}"/>
-      <g class="wheel"><circle cx="6.6" cy="28.3" r="1.6" fill="#4a4458"/><path d="M6.6 27 v2.6" stroke="#cfc8de" stroke-width=".5"/></g>
-      <g class="wheel"><circle cx="17.4" cy="28.3" r="1.6" fill="#4a4458"/><path d="M17.4 27 v2.6" stroke="#cfc8de" stroke-width=".5"/></g>
+      <g class="wheel"><circle cx="6.6" cy="28.3" r="1.6" fill="#5b4f45"/><path d="M6.6 27 v2.6" stroke="#d8cbb8" stroke-width=".5"/></g>
+      <g class="wheel"><circle cx="17.4" cy="28.3" r="1.6" fill="#5b4f45"/><path d="M17.4 27 v2.6" stroke="#d8cbb8" stroke-width=".5"/></g>
     </g></svg>`;
 }
 function walkerSvg(L){
@@ -1800,17 +1843,17 @@ function walkerSvg(L){
       <path d="M8.4 15 L6.2 19.6" stroke="${L.shirt}" stroke-width="2.2" stroke-linecap="round"/>
       <g transform="rotate(-12 18.6 19)">
         <rect x="17.4" y="11.6" width="2.6" height="15" rx="1.3" fill="${L.board}"/>
-        <circle cx="21" cy="13.6" r="1.3" fill="#4a4458"/><circle cx="21" cy="24.6" r="1.3" fill="#4a4458"/>
+        <circle cx="21" cy="13.6" r="1.3" fill="#5b4f45"/><circle cx="21" cy="24.6" r="1.3" fill="#5b4f45"/>
       </g>
       <path d="M15.6 15 L18.6 18.4" stroke="${L.shirt}" stroke-width="2.2" stroke-linecap="round"/>
       <g class="whead">
-        <circle cx="12" cy="7.8" r="5.4" fill="#ffe0c7"/>
+        <circle cx="12" cy="7.8" r="5.4" fill="#f5d7bd"/>
         <path d="M6.6 7 C6.6 2.4 9.8 1.4 12 1.4 C14.4 1.4 17.4 2.4 17.4 7 Z" fill="${L.beanie}"/>
         <rect x="6.4" y="5.6" width="11.2" height="2" rx="1" fill="#fff" opacity=".55"/>
         <circle cx="12" cy="1.2" r="1.4" fill="${L.beanie}"/>
-        <circle class="weye" cx="14" cy="8.6" r=".8" fill="#3a2f3a"/>
-        <circle cx="16.3" cy="10.2" r="1.1" fill="#ffb3b8" opacity=".8"/>
-        <path d="M12.4 11 q1 .7 2 0" stroke="#c46a6a" stroke-width=".7" fill="none" stroke-linecap="round"/>
+        <ellipse class="weye" cx="14" cy="8.6" rx=".75" ry="1.05" fill="#2a221e"/>
+        <circle cx="16.3" cy="10.2" r="1.1" fill="#e8998a" opacity=".8"/>
+        <path d="M12.4 11 q1 .7 2 0" stroke="#a5564a" stroke-width=".7" fill="none" stroke-linecap="round"/>
       </g>
     </g></svg>`;
 }
@@ -1859,8 +1902,8 @@ function buildSkate(lane){
 }
 /* ───── 날씨 따라 바뀌는 꼬마들 ─────
    맑음·구름·밤: 보드 타기 / 비: 장화 신고 우산 쓰고 산책(웅덩이 콩콩, 우산 빙글) / 눈: 눈사람 만들기 + 눈싸움 */
-const KW = { boot:['#ffd23f','#ff7a7a','#6fd39b','#7fa8ff'], umb:['#ff8fab','#7ad3c0','#ffd166','#9bb7ff'],
-             beanie:['#ff6f91','#7c6bd6','#ffb347','#5cc8c0'], scarf:['#ff5d73','#ffcf5c','#8fd1b7','#c39bff'],
+const KW = { boot:['#d9ad48','#bd5f4c','#6e9a6e','#6f8fb5'], umb:['#d88c86','#7fb0a2','#e2c178','#8ea6c8'],
+             beanie:['#c4645a','#7d6fa6','#d6924a','#5e968d'], scarf:['#b5483b','#ddb04a','#7fac94','#a48cc0'],
              wboot:['#8a5a44','#6b4f8a','#5a7a9a','#a0612f'] };
 function figSvg(L, o){
   const girl = L.girl;
@@ -1871,7 +1914,7 @@ function figSvg(L, o){
     : `<path d="M6.7 6.6 C7 2.4 10 1.4 12.2 1.6 C15 1.8 17.6 3.4 17.3 6.8 C15.6 5 12.8 4.6 10.6 5.4 C9 6 7.8 6.4 6.7 6.6Z" fill="${L.hair}"/>`;
   const pig = girl ? `<ellipse cx="5.6" cy="9" rx="1.9" ry="2.8" fill="${L.hair}"/><ellipse cx="18.4" cy="9" rx="1.9" ry="2.8" fill="${L.hair}"/>` : '';
   const scarf = o.scarf ? `<path d="M8.6 12.9 h6.8" stroke="${o.scarf}" stroke-width="2.2" stroke-linecap="round"/><path d="M9.6 13.4 l-1.8 3.6" stroke="${o.scarf}" stroke-width="1.7" stroke-linecap="round"/>` : '';
-  const umb = o.umb ? `<g class="fumb"><path d="M17.6 15.6 V-9.6" stroke="#6b6380" stroke-width=".8"/><path d="M17.6 15.6 q0 1.5 -1.3 1.3" stroke="#6b6380" stroke-width=".8" fill="none" stroke-linecap="round"/>
+  const umb = o.umb ? `<g class="fumb"><path d="M17.6 15.6 V-9.6" stroke="#5b4f45" stroke-width=".8"/><path d="M17.6 15.6 q0 1.5 -1.3 1.3" stroke="#5b4f45" stroke-width=".8" fill="none" stroke-linecap="round"/>
       <g class="fcan"><path d="M7 -2 Q17.6 -15 28.2 -2 q-2.65 -1.8 -5.3 0 q-2.65 -1.8 -5.3 0 q-2.65 -1.8 -5.3 0 q-2.65 -1.8 -5.3 0 Z" fill="${o.umb}"/>
       <path d="M12.3 -2 Q14 -10 17.6 -10.4 M22.9 -2 Q21.2 -10 17.6 -10.4" stroke="#fff" stroke-opacity=".5" stroke-width=".6" fill="none"/></g></g>` : '';
   const leg = (c, w, col) => `<path class="${c}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
@@ -1879,10 +1922,10 @@ function figSvg(L, o){
     ${leg('fp1', 2.6, L.pants)}${leg('fb1', 3, o.boot)}${leg('fp2', 2.6, L.pants)}${leg('fb2', 3, o.boot)}
     <g class="fu">
       ${leg('fa1', 2.2, L.shirt)}${body}${scarf}
-      <g class="fh"><circle cx="12" cy="7.2" r="5.4" fill="#ffe0c7"/>${pig}${top}
-        <circle cx="14" cy="7.6" r="${girl ? .95 : .8}" fill="#3a2f3a"/>${girl ? '<circle cx="14.3" cy="7.3" r=".32" fill="#fff"/>' : ''}
-        <circle cx="16.4" cy="9.4" r="1.2" fill="#ffb3b8" opacity=".8"/>
-        <path class="fm" d="M12.4 10.2 q1 .8 2 0" stroke="#c46a6a" stroke-width=".7" fill="none" stroke-linecap="round"/></g>
+      <g class="fh"><circle cx="12" cy="7.2" r="5.4" fill="#f5d7bd"/>${pig}${top}
+        <ellipse cx="14" cy="7.6" rx=".75" ry="1.05" fill="#2a221e"/><circle cx="14.25" cy="7.2" r=".28" fill="#fff"/>
+        <circle cx="16.4" cy="9.4" r="1.2" fill="#e8998a" opacity=".8"/>
+        <path class="fm" d="M12.4 10.2 q1 .8 2 0" stroke="#a5564a" stroke-width=".7" fill="none" stroke-linecap="round"/></g>
       ${leg('fa2', 2.2, L.shirt)}${umb}
     </g></svg>`;
 }
@@ -1901,7 +1944,7 @@ function walkLegs(k){ const s = Math.sin(k.ph); legs(k, 10 + s * 2.6, 28.6 - Mat
 function standLegs(k, dy = 0){ legs(k, 9.8, 28.6, 14.2, 28.6, dy); }
 function tuckLegs(k){ legs(k, 10.8, 26.6, 13.6, 26.6); }
 function arm(a, back, x, y){ a.setAttribute('d', back ? `M8.6 14.6 L${x} ${y}` : `M15.4 14.6 L${x} ${y}`); }
-function mouth(k, open){ if (k.mo === open) return; k.mo = open; k.m.setAttribute('d', open ? 'M12.5 10 q1 1.8 2 0 Z' : 'M12.4 10.2 q1 .8 2 0'); k.m.setAttribute('fill', open ? '#c46a6a' : 'none'); }
+function mouth(k, open){ if (k.mo === open) return; k.mo = open; k.m.setAttribute('d', open ? 'M12.5 10 q1 1.8 2 0 Z' : 'M12.4 10.2 q1 .8 2 0'); k.m.setAttribute('fill', open ? '#a5564a' : 'none'); }
 function uT(k, s){ k.u.style.transform = s; k.u.style.transformOrigin = '12px 21px'; }
 function place(k, x, jy = 0){ k.d.style.transform = `translate(${x}px, ${-jy}px)`; }
 function fx(k, vx){ return k.dir > 0 ? k.x + vx * KIDS.u : k.x + (24 - vx) * KIDS.u; }    // 그림 속 x → 줄 위 px
@@ -1919,7 +1962,7 @@ function burst(x, y, n, cls, spread, h, dur, size = 2){
 }
 /* ── 비: 우산 + 장화 ── */
 function buildRain(lane){
-  const looks = [...KIDS.looks, { hair:'#3b2a20', shirt:'#a9c7ff', pants:'#5b6b8a' }];
+  const looks = [...KIDS.looks, { hair:'#3b2a20', shirt:'#9fb6cf', pants:'#6b5d52' }];
   looks.forEach((L, i) => {
     const k = mkFig(lane, L, { boot:KW.boot[i], umb:KW.umb[i] }, i % 2 ? -1 : 1);
     k.v = .24 + i * .045; k.wait = i * 150; k.flipper = i === 2; KIDS.list.push(k);
@@ -2001,16 +2044,16 @@ function tickRain(x0, x1){
 }
 /* ── 눈: 눈사람 만들기 + 눈싸움 ── */
 function buildSnow(lane){
-  const looks = [KIDS.looks[0], KIDS.looks[2], KIDS.looks[1], { hair:'#3b2a20', shirt:'#a9c7ff', pants:'#5b6b8a' }];
+  const looks = [KIDS.looks[0], KIDS.looks[2], KIDS.looks[1], { hair:'#3b2a20', shirt:'#9fb6cf', pants:'#6b5d52' }];
   const ks = looks.map((L, i) => mkFig(lane, L, { boot:KW.wboot[i], beanie:KW.beanie[i], scarf:KW.scarf[i] }, i % 2 ? -1 : 1));
   const floor = el('div', 'snowfloor'); lane.prepend(floor);
   const mounds = [0, 1, 2].map(() => { const m = el('i', 'mound'); lane.prepend(m); return m; });
   const ballA = el('div', 'sball'), ballB = el('div', 'sball');
   const head = el('div', 'shead'); head.innerHTML = `<svg viewBox="0 0 10 12"><circle cx="5" cy="7" r="3" fill="#fff" stroke="rgba(110,110,150,.5)" stroke-width=".35"/>
-    <circle cx="4" cy="6.5" r=".38" fill="#3a2f3a"/><circle cx="6" cy="6.5" r=".38" fill="#3a2f3a"/><path d="M5 7.3 l2.4 .45 l-2.4 .45 Z" fill="#ff8a3d"/>
+    <circle cx="4" cy="6.5" r=".38" fill="#2a221e"/><circle cx="6" cy="6.5" r=".38" fill="#2a221e"/><path d="M5 7.3 l2.4 .45 l-2.4 .45 Z" fill="#ff8a3d"/>
     <rect x="2.4" y="3.7" width="5.2" height=".8" rx=".3" fill="#3f3a4f"/><rect x="3.3" y=".9" width="3.4" height="3" rx=".4" fill="#3f3a4f"/><rect x="3.3" y="2.9" width="3.4" height=".6" fill="#ff5d73"/></svg>`;
   const deco = el('div', 'sdeco'); deco.innerHTML = `<svg viewBox="0 0 24 10"><path d="M8.6 5 L2.4 2 M4.6 3.1 L3.6 1.2 M15.4 5 L21.6 1.8 M19.4 3 L20.2 .9" stroke="#8a5a44" stroke-width=".7" stroke-linecap="round" fill="none"/>
-    <circle cx="12" cy="3.8" r=".45" fill="#3a2f3a"/><circle cx="12" cy="6.2" r=".45" fill="#3a2f3a"/></svg>`;
+    <circle cx="12" cy="3.8" r=".45" fill="#2a221e"/><circle cx="12" cy="6.2" r=".45" fill="#2a221e"/></svg>`;
   lane.append(ballA, ballB, deco, head);
   for (let i = 0; i < 12; i++){                                 // 살살 내리는 눈송이
     const f = el('i', 'kbit snow flake'); f.style.cssText = `left:${Math.random() * 100}%;bottom:0;width:2px;height:2px`; lane.append(f);
@@ -2035,7 +2078,7 @@ function tickSnow(x0, x1, W){
   S.floor.style.left = x0 + 'px'; S.floor.style.width = Math.max(0, x1 - x0 + 14) + 'px';
   [sx - 34, f1 + 18, f2 - 26].forEach((mx, i) => S.mounds[i].style.left = (mx - 7) + 'px');
   // 눈사람 만들기 (약 22초마다 한 번씩)
-  const t = ++S.t, RA = 5.5, RB = 4;
+  const sc = u * 1.5, t = ++S.t, RA = 5.5 * sc, RB = 4 * sc;    // 아이 크기에 맞춰 눈사람도 같이 커짐
   if (t > 1330){ S.t = 0; return; }
   const fade = t < 30 ? t / 30 : t > 1150 ? clamp01(1 - (t - 1150) / 60) : 1;
   const axe = sx - RA - 19 * u, axs = axe - 70, p1 = clamp01(t / 300);
@@ -2057,8 +2100,8 @@ function tickSnow(x0, x1, W){
   setBall(S.ballB, bCx, bBy, t >= 600 ? RB : rB, -(bxs - bCx) / Math.max(1, rB) * 57, t < 300 ? 0 : fade);
   // 머리·모자·당근 코가 뿅
   const hs = t < 660 ? 0 : easeBack((t - 660) / 40);
-  S.head.style.opacity = t < 660 ? 0 : fade; S.head.style.transform = `translate(${sx - 5}px, ${-(2 * RA + 2 * RB - 2)}px) scale(${hs})`;
-  S.deco.style.opacity = clamp01((t - 660) / 30) * fade; S.deco.style.transform = `translate(${sx - 12}px, ${-(2 * RA + RB - 5)}px)`;
+  S.head.style.opacity = t < 660 ? 0 : fade; S.head.style.transform = `translate(${sx - 5}px, ${-(2 * RA + 2 * RB - 2)}px) scale(${hs * sc})`;
+  S.deco.style.opacity = clamp01((t - 660) / 30) * fade; S.deco.style.transform = `translate(${sx - 12}px, ${-(2 * RA + RB - 5)}px) scale(${sc})`;
   if (t === 700){ const s = el('span', 'kidspark', '✦'); s.style.left = (sx - 3) + 'px'; s.style.bottom = '24px'; $('kidLane').append(s); setTimeout(() => s.remove(), 900); }
   if (t >= 700 && t < 1150){                                        // 다 만들고 신나서 콩콩
     [A, B].forEach((k, i) => { const j = Math.max(0, Math.sin((t - 700) * .13 + i * 1.6)) * 4; if (i) bjy = j; else ajy = j;
@@ -2100,16 +2143,16 @@ function tickSnow(x0, x1, W){
   }
 }
 /* ── 구름: 셋이 어깨동무하고 걷기 + 한 명은 노래하며 지나가기 ── */
-const SHOE = ['#ff9fb2', '#7fb8ff', '#ffcf5c', '#8fd1b7'];
+const SHOE = ['#c97d72', '#6f8cb4', '#d9ad48', '#7fa58a'];
 function buildCloud(lane){
   const g = [0, 1, 2].map(i => mkFig(lane, KIDS.looks[i], { boot:SHOE[i] }, 1));
-  const singer = mkFig(lane, { hair:'#3b2a20', shirt:'#a9c7ff', pants:'#5b6b8a' }, { boot:SHOE[3], beanie:'#ffb347' }, -1);
+  const singer = mkFig(lane, { hair:'#3b2a20', shirt:'#9fb6cf', pants:'#6b5d52' }, { boot:SHOE[3], beanie:'#ffb347' }, -1);
   KIDS.cl = { g, singer, gx:0, gwait:0, gstart:false, hop:0, swait:220, sstart:false };
   KIDS.list = [...g, singer];
 }
 function note(x, y){
   const n = el('span', 'knote', Math.random() < .5 ? '♪' : '♫'); n.style.left = x + 'px'; n.style.bottom = y + 'px';
-  n.style.color = ['#ff8fab', '#9b8ce0', '#7ad3c0', '#ffb347'][Math.floor(Math.random() * 4)]; $('kidLane').append(n);
+  n.style.color = ['#c97d72', '#7d6fa6', '#5e968d', '#c98a3c'][Math.floor(Math.random() * 4)]; $('kidLane').append(n);
   const sw = (Math.random() < .5 ? -1 : 1) * 4;
   const a = n.animate([{ transform:'translate(0,0) scale(.6)', opacity:0 }, { transform:`translate(${sw}px,-7px) scale(1)`, opacity:1, offset:.25 },
     { transform:`translate(${-sw}px,-14px) rotate(${sw * 3}deg)`, opacity:.9, offset:.65 }, { transform:`translate(${sw}px,-21px)`, opacity:0 }], { duration:1500, easing:'ease-out' });
