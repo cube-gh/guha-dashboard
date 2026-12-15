@@ -409,6 +409,18 @@ body,.card,.search,.btn,.chip{transition:background-color .3s,color .3s,border-c
 .brand.fx-fog .logo{filter:blur(.6px) opacity(.85)}
 .brand.fx-sun .logo{filter:drop-shadow(0 0 6px rgba(255,214,120,.45))}
 @media (prefers-reduced-motion:reduce){.logofx{display:none}.brand .logo{animation:none!important}}
+/* 검색창 아래 선 위를 보드 타는 꼬마들 */
+.kidlane{position:absolute;left:0;right:0;bottom:1px;height:0;pointer-events:none;z-index:1}
+.kid{position:absolute;bottom:0;left:0;width:20px;height:25px;will-change:transform}
+.kid svg{display:block;width:100%;height:100%;overflow:visible}
+.kid .wheel{transform-box:fill-box;transform-origin:center}
+.kidlane{transition:opacity .4s}
+.kidlane.away{opacity:0}
+@media (max-width:600px){.kid{width:16px;height:20px}}
+@media (prefers-reduced-motion:reduce){.kidlane{display:none}}
+.kid{transform-origin:50% 60%}
+.kidspark{position:absolute;bottom:14px;font-size:10px;color:#ffc94d;text-shadow:0 0 4px rgba(255,200,80,.8);animation:kidSpark .9s ease-out forwards}
+@keyframes kidSpark{0%{transform:translateY(0) scale(.4);opacity:0}30%{opacity:1;transform:translateY(-8px) scale(1.1)}100%{transform:translateY(-16px) scale(.6);opacity:0}}
 </style>
 </head>
 <body class="locked">
@@ -456,7 +468,7 @@ body,.card,.search,.btn,.chip{transition:background-color .3s,color .3s,border-c
   <section class="search">
     <div class="engines" id="engines"></div>
     <form class="sbox" id="sform">
-      <div class="qwrap"><input id="q" type="search" placeholder="검색어를 입력하세요" autocomplete="off" autofocus><button type="button" class="qclear" id="qClear" title="지우기" aria-label="검색어 지우기">×</button></div>
+      <div class="qwrap"><input id="q" type="search" placeholder="검색어를 입력하세요" autocomplete="off" autofocus><button type="button" class="qclear" id="qClear" title="지우기" aria-label="검색어 지우기">×</button><div class="kidlane" id="kidLane" aria-hidden="true"></div></div>
     </form>
     <div class="hint"><button type="button" class="linkbtn" id="savedOpen">☆ 자주 쓰는 검색어 목록</button></div>
   </section>
@@ -1622,6 +1634,159 @@ function stepLogoFx(){
   }
 }
 if (new URLSearchParams(location.search).get('wx')) setTimeout(() => setLogoWeather(0, 1, 0), 300);
+/* ───── 검색창 아래 선을 따라 보드 타는 꼬마들 ─────
+   검색창을 누르거나 글자를 쓰면 살짝 비켜 줘요 */
+const KIDS = {
+  list:[], raf:0,
+  looks:[ { hair:'#5a3b2e', shirt:'#f6a5b8', pants:'#ffe0c7', board:'#ffcf5c', cap:null, girl:true, bow:'#ff6f91' },
+          { hair:'#2f2a3a', shirt:'#8fd1b7', pants:'#4a4a6a', board:'#9b8ce0', cap:null },
+          { hair:'#a0612f', shirt:'#ffd36b', pants:'#e07b5f', board:'#7cc4f0', cap:'#7c6bd6' } ]
+};
+function kidSvg(L, flip){
+  // 귀여운 꼬마 (원본 그림) : 동그란 얼굴, 볼터치, 작은 몸, 스케이트보드
+  return `<svg viewBox="0 0 24 30" aria-hidden="true">
+    <g class="body">
+      <path class="leg1" d="M10.2 19.5 L9 25" stroke="${L.pants}" stroke-width="2.6" stroke-linecap="round"/>
+      <path class="leg2" d="M13.8 19.5 L15 25" stroke="${L.pants}" stroke-width="2.6" stroke-linecap="round"/>
+      ${L.girl
+        ? `<path d="M8.6 12.6 h6.8 l2.4 7.6 c-3.6 1.2 -8 1.2 -11.6 0 Z" fill="${L.shirt}"/><path d="M7 19.6 c3.4 1 6.6 1 10 0" stroke="#fff" stroke-width=".6" opacity=".7" fill="none"/>`
+        : `<rect x="8" y="12.5" width="8" height="8" rx="3.2" fill="${L.shirt}"/>`}
+      <path class="arm1" d="M8.3 14.5 L5 17.5" stroke="${L.shirt}" stroke-width="2.2" stroke-linecap="round"/>
+      <path class="arm2" d="M15.7 14.5 L19 13" stroke="${L.shirt}" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="12" cy="7.2" r="5.4" fill="#ffe0c7"/>
+      ${L.girl
+        ? `<ellipse cx="5.6" cy="9" rx="1.9" ry="2.8" fill="${L.hair}"/><ellipse cx="18.4" cy="9" rx="1.9" ry="2.8" fill="${L.hair}"/>
+           <path d="M6.5 7.4 C6.4 2.6 9.6 1.3 12 1.4 C14.6 1.5 17.8 2.8 17.5 7.4 C16.6 5.6 15.2 4.7 13.6 4.6 C12.6 5.6 10.6 6 8.6 5.6 C7.8 6.1 7.1 6.7 6.5 7.4Z" fill="${L.hair}"/>
+           <g transform="translate(${flip ? 8 : 16} 2.4)"><path d="M0 0 l-2.6 -1.6 v3.2 Z M0 0 l2.6 -1.6 v3.2 Z" fill="${L.bow}"/><circle r=".9" fill="${L.bow}"/></g>`
+        : `<path d="M6.7 6.6 C7 2.4 10 1.4 12.2 1.6 C15 1.8 17.6 3.4 17.3 6.8 C15.6 5 12.8 4.6 10.6 5.4 C9 6 7.8 6.4 6.7 6.6Z" fill="${L.hair}"/>`}
+      ${L.cap ? `<path d="M6.8 5.8 C7.2 2.2 10 1 12.2 1.2 C15.2 1.4 17.4 3 17.4 5.6 Z" fill="${L.cap}"/><path d="M${flip ? '6.8' : '17.2'} 5.6 l${flip ? '-3.6' : '3.6'} .7" stroke="${L.cap}" stroke-width="1.6" stroke-linecap="round"/>` : ''}
+      <circle cx="${flip ? 10 : 14}" cy="7.6" r="${L.girl ? .95 : .8}" fill="#3a2f3a"/>
+      <circle cx="${flip ? 7.6 : 16.4}" cy="9.4" r="1.2" fill="#ffb3b8" opacity=".8"/>
+      <path d="M${flip ? '9.6 10.2 q1 .8 2 0' : '12.4 10.2 q1 .8 2 0'}" stroke="#c46a6a" stroke-width=".7" fill="none" stroke-linecap="round"/>
+      ${L.girl ? `<circle cx="${flip ? 9.7 : 14.3}" cy="7.3" r=".32" fill="#fff"/>` : ''}
+    </g>
+    <g class="board">
+      <rect x="3" y="25" width="18" height="2.2" rx="1.1" fill="${L.board}"/>
+      <g class="wheel"><circle cx="6.6" cy="28.3" r="1.6" fill="#4a4458"/><path d="M6.6 27 v2.6" stroke="#cfc8de" stroke-width=".5"/></g>
+      <g class="wheel"><circle cx="17.4" cy="28.3" r="1.6" fill="#4a4458"/><path d="M17.4 27 v2.6" stroke="#cfc8de" stroke-width=".5"/></g>
+    </g></svg>`;
+}
+function walkerSvg(L){
+  return `<svg viewBox="0 0 24 30" aria-hidden="true">
+    <g class="wbody">
+      <path class="wl1" d="M10.4 20.5 L9.6 28.6" stroke="${L.pants}" stroke-width="2.6" stroke-linecap="round"/>
+      <path class="wl2" d="M13.6 20.5 L14.4 28.6" stroke="${L.pants}" stroke-width="2.6" stroke-linecap="round"/>
+      <rect x="8" y="13.2" width="8" height="8.4" rx="3.2" fill="${L.shirt}"/>
+      <path d="M8.4 15 L6.2 19.6" stroke="${L.shirt}" stroke-width="2.2" stroke-linecap="round"/>
+      <g transform="rotate(-12 18.6 19)">
+        <rect x="17.4" y="11.6" width="2.6" height="15" rx="1.3" fill="${L.board}"/>
+        <circle cx="21" cy="13.6" r="1.3" fill="#4a4458"/><circle cx="21" cy="24.6" r="1.3" fill="#4a4458"/>
+      </g>
+      <path d="M15.6 15 L18.6 18.4" stroke="${L.shirt}" stroke-width="2.2" stroke-linecap="round"/>
+      <g class="whead">
+        <circle cx="12" cy="7.8" r="5.4" fill="#ffe0c7"/>
+        <path d="M6.6 7 C6.6 2.4 9.8 1.4 12 1.4 C14.4 1.4 17.4 2.4 17.4 7 Z" fill="${L.beanie}"/>
+        <rect x="6.4" y="5.6" width="11.2" height="2" rx="1" fill="#fff" opacity=".55"/>
+        <circle cx="12" cy="1.2" r="1.4" fill="${L.beanie}"/>
+        <circle class="weye" cx="14" cy="8.6" r=".8" fill="#3a2f3a"/>
+        <circle cx="16.3" cy="10.2" r="1.1" fill="#ffb3b8" opacity=".8"/>
+        <path d="M12.4 11 q1 .7 2 0" stroke="#c46a6a" stroke-width=".7" fill="none" stroke-linecap="round"/>
+      </g>
+    </g></svg>`;
+}
+function stepWalker(k, x0, x1){
+  if (!k.started){ k.started = true; k.x = x0; k.stop = 0; }
+  // 가끔 멈춰 서서 두리번거리다가 다시 걸어감
+  if (k.stop <= 0 && Math.random() < 0.004) k.stop = 70 + Math.floor(Math.random() * 110);
+  let step = 0;
+  if (k.stop > 0){
+    k.stop--;
+    const lk = Math.sin((k.stop / 30) * Math.PI);          // 고개를 살짝 좌우로
+    k.head.style.transform = `rotate(${lk * 7}deg)`; k.head.style.transformOrigin = '12px 12px';
+    k.leg1.setAttribute('d', 'M10.4 20.5 L9.8 28.6'); k.leg2.setAttribute('d', 'M13.6 20.5 L14.2 28.6');
+    k.body.style.transform = `translateY(${Math.sin(k.stop / 9) * .25}px)`;
+  } else {
+    k.ph += .11; k.x += k.v;
+    const s = Math.sin(k.ph);
+    k.leg1.setAttribute('d', `M10.4 20.5 L${10 + s * 2.6} ${28.6 - Math.max(0, -s) * 1.2}`);
+    k.leg2.setAttribute('d', `M13.6 20.5 L${14 - s * 2.6} ${28.6 - Math.max(0, s) * 1.2}`);
+    step = Math.abs(Math.cos(k.ph)) * .8;
+    k.head.style.transform = 'none';
+    k.body.style.transform = `translateY(${-step}px)`;
+  }
+  const fade = Math.min(1, Math.min(k.x - x0, x1 - k.x) / 30);
+  k.d.style.opacity = Math.max(0, fade);
+  k.d.style.transform = `translate(${k.x}px, 0)`;
+  if (k.x > x1){ k.wait = 200 + Math.random() * 300; k.started = false; }
+}
+function startKids(){
+  const lane = $('kidLane'); if (!lane || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  lane.innerHTML = ''; KIDS.list = [];
+  KIDS.looks.forEach((L, i) => {
+    const dir = i === 1 ? -1 : 1;                        // 가운데 꼬마는 반대 방향으로
+    const d = el('div', 'kid'); d.innerHTML = kidSvg(L, dir < 0); lane.append(d);
+    KIDS.list.push({ d, dir, x: 0, v: 0.45 + i * 0.12, ph: i * 2.1, jump: 0, jy: 0, push: 0, wait: i * 140, spin: 0,
+                     wheels: d.querySelectorAll('.wheel'), body: d.querySelector('.body'), leg: d.querySelector(dir > 0 ? '.leg1' : '.leg2'), board: d.querySelector('.board'),
+                     trickster: !!L.girl });
+  });
+  // 보드를 옆구리에 끼고 걸어가는 아이 (가끔 멈춰서 두리번)
+  { const L = { hair:'#3b2a20', shirt:'#a9c7ff', pants:'#5b6b8a', board:'#ff9f6b', beanie:'#ffb347' };
+    const d = el('div', 'kid walker'); d.innerHTML = walkerSvg(L); lane.append(d);
+    KIDS.list.push({ d, walker:true, dir:1, x:0, v:.22, ph:0, wait:260, stop:0, look:0,
+                     leg1:d.querySelector('.wl1'), leg2:d.querySelector('.wl2'), head:d.querySelector('.whead'), body:d.querySelector('.wbody') }); }
+  // 묘기가 끝나면 작은 반짝이가 톡 튀어나옴
+  KIDS.list.forEach(k => { if (k.trickster) k.trickSpark = () => {
+    const s = el('span', 'kidspark', '✦'); s.style.left = (k.x + 14) + 'px'; lane.append(s); setTimeout(() => s.remove(), 900);
+  }; });
+  const q = $('q'), sync = () => lane.classList.toggle('away', document.activeElement === q && q.value.length > 0);
+  ['input', 'focus', 'blur'].forEach(ev => q.addEventListener(ev, sync));
+  cancelAnimationFrame(KIDS.raf);
+  const step = () => { if (!document.hidden) tickKids(); KIDS.raf = requestAnimationFrame(step); };
+  KIDS.raf = requestAnimationFrame(step);
+}
+function tickKids(){
+  const lane = $('kidLane'), W = lane.clientWidth, H = $('q').offsetHeight || 46;
+  const r = H / 2, x0 = r - 4, x1 = W - r - 20;           // 둥근 끝을 피해 곧은 선 위만 달림
+  KIDS.list.forEach(k => {
+    if (k.wait > 0){ k.wait--; k.d.style.opacity = 0; return; }
+    if (k.walker){ stepWalker(k, x0, x1); return; }
+    if (!k.started){ k.started = true; k.x = k.dir > 0 ? x0 : x1; }
+    k.ph += 0.05;
+    // 가끔 발로 밀어 속도 내기, 가끔 점프(알리)
+    if (k.push <= 0 && Math.random() < 0.006) k.push = 40;
+    if (k.jump <= 0 && k.push <= 0 && Math.random() < 0.004) k.jump = 36;
+    const speed = k.v + (k.push > 0 ? 0.35 : 0);
+    k.x += speed * k.dir;
+    let jy = 0, tilt = 0, flipY = 1, roll = 0, lean = 0;
+    // 묘기 담당(분홍 원피스 여자아이): 가끔 킥플립·공중 360도 돌기·윌리(앞바퀴 들기)
+    if (k.trickster && !k.trick && k.jump <= 0 && k.push <= 0 && Math.random() < 0.007){
+      const pick = ['kickflip', 'spin', 'manual'][Math.floor(Math.random() * 3)];
+      k.trick = pick; k.tt = 0; k.tdur = pick === 'manual' ? 100 : pick === 'spin' ? 52 : 46;
+    }
+    if (k.trick){
+      const p = k.tt / k.tdur; k.tt++;
+      if (k.trick === 'kickflip'){ jy = Math.sin(p * Math.PI) * 16; flipY = Math.cos(p * Math.PI * 2); }
+      if (k.trick === 'spin'){ jy = Math.sin(p * Math.PI) * 18; roll = p * 360 * k.dir; }
+      if (k.trick === 'manual'){ const e = Math.min(1, p * 6, (1 - p) * 6); tilt = -13 * k.dir * e; lean = -8 * k.dir * e; }
+      if (k.tt >= k.tdur){ k.trick = ''; if (k.trickSpark) k.trickSpark(); }
+    }
+    if (k.jump > 0){ const p = 1 - k.jump / 36; jy = Math.sin(p * Math.PI) * 13; tilt = (p < .5 ? -14 : 8) * Math.sin(p * Math.PI) * k.dir; k.jump--; }
+    if (k.push > 0){ const p = k.push / 40; k.leg.setAttribute('d', k.dir > 0 ? `M10.2 19.5 L${7 + Math.sin(p * 12) * 3} ${25 + Math.max(0, Math.sin(p * 12)) * 2}` : `M13.8 19.5 L${17 - Math.sin(p * 12) * 3} ${25 + Math.max(0, Math.sin(p * 12)) * 2}`); k.push--; if (!k.push) k.leg.setAttribute('d', k.dir > 0 ? 'M10.2 19.5 L9 25' : 'M13.8 19.5 L15 25'); }
+    const bob = Math.sin(k.ph * 3) * .6;
+    k.spin += speed * 14 * k.dir;
+    k.wheels.forEach(w => w.style.transform = `rotate(${k.spin}deg)`);
+    k.board.style.transform = `rotate(${tilt}deg) scaleY(${flipY})`; k.board.style.transformOrigin = k.trick === 'manual' ? `${k.dir > 0 ? 4 : 20}px 27px` : '12px 26px';
+    k.body.style.transform = `translateY(${bob - (k.jump > 0 || k.trick ? 1 : 0)}px) rotate(${-tilt * .4 + lean + (k.push > 0 ? 6 * k.dir : 0)}deg)`; k.body.style.transformOrigin = '12px 25px';
+    // 끝에 닿으면 사라졌다가 반대편에서 다시 등장
+    const edge = k.dir > 0 ? (k.x > x1) : (k.x < x0);
+    const fade = Math.min(1, Math.min(k.x - x0, x1 - k.x) / 30);
+    k.d.style.opacity = Math.max(0, fade);
+    k.d.style.transform = `translate(${k.x}px, ${-jy}px) rotate(${roll}deg)`;
+    if (edge){ k.x = k.dir > 0 ? x0 : x1; k.wait = 90 + Math.random() * 200; k.started = false; }
+  });
+}
+startKids();
+
 syncFromServer();
 SO.eng = mkSort($('engines'), { draggable:'.eng', filter:'.del', preventOnFilter:false, onEnd(){ S.engineOrder = [...$('engines').querySelectorAll('.eng')].map(c => c.dataset.id); save(); } });
 SO.cats = mkSort($('cats'), { draggable:'.cat', handle:'h3', filter:'.ib', preventOnFilter:false, onEnd(){
