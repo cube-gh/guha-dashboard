@@ -228,6 +228,10 @@
         {
           "name": "컴퓨존",
           "url": "https://www.compuzone.co.kr/main/main.htm"
+        },
+        {
+          "name": "애플",
+          "url": "https://www.apple.com/kr/"
         }
       ]
     },
@@ -603,6 +607,10 @@
       {
         "name": "블라인드",
         "url": "https://www.teamblind.com/kr/"
+      },
+      {
+        "name": "베트맨",
+        "url": "https://www.betman.co.kr/"
       }
     ]
   ],
@@ -668,7 +676,7 @@
     "scholar",
     "riss"
   ],
-  "rev": 1797234984853,
+  "rev": 1797402503567,
   "engineEdits": {
     "google": {
       "name": "구글",
@@ -699,10 +707,6 @@
     {
       "name": "닌자TV",
       "url": "https://njtv-01.com/"
-    },
-    {
-      "name": "예측 보드",
-      "url": "https://claude.ai/artifact/NKz9eDCZJxkLDmMZCzEYD1"
     },
     {
       "name": "번호 추출기",
