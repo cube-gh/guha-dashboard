@@ -2353,7 +2353,7 @@ async function peekOnce(){
   const run = (e, k, o) => e.animate(k, Object.assign({ fill:'forwards' }, o)).finished;
   const go = async (to, ms, ez = 'ease-out') => { await run(inner, [{ transform:`translateX(${hid * cur}px)` }, { transform:`translateX(${hid * to}px)` }], { duration:ms, easing:ez }); cur = to; };
   const grab = on => run(an, [{ clipPath:on ? clipHide : clipGrab }, { clipPath:on ? clipGrab : clipHide }], { duration:on ? 220 : 160 });   // 앞발을 박스에 척 걸치기
-  const tilt = (deg, ms) => run(inner, [{ transform:`translateX(${hid * cur}px) rotate(0deg)` }, { transform:`translateX(${hid * cur}px) rotate(${deg}deg)` }, { transform:`translateX(${hid * cur}px) rotate(0deg)` }], { duration:ms, easing:'ease-in-out' });
+  const tilt = (deg, ms) => sleep(ms);                            // 몸 기울이기는 빼고, 그 시간만큼 가만히 쳐다보기
   inner.style.transformOrigin = `${wall}px 100%`;
   const stay = ms => sleep(ms * 2);
   try{
