@@ -517,6 +517,15 @@ body,.card,.search,.btn,.chip{transition:background-color .3s,color .3s,border-c
       <div class="prog"><i></i></div>
       <ul class="nlist"></ul>
     </section>
+    <section class="card news" id="news2">
+      <div class="news-head">
+        <h2><span class="ntitle"></span><button class="ib edit-only rename" title="이름 바꾸기">✎</button></h2>
+        <div class="nh-r"><select class="rot edit-only" title="주제 자동 넘김 간격"></select><span class="upd"></span> <button class="ib refresh" title="새로고침">↻</button></div>
+      </div>
+      <div class="topics"></div>
+      <div class="prog"><i></i></div>
+      <ul class="nlist"></ul>
+    </section>
     <section class="card news" id="news1">
       <div class="news-head">
         <h2><span class="ntitle"></span><button class="ib edit-only rename" title="이름 바꾸기">✎</button></h2>
@@ -643,8 +652,13 @@ const DEFAULT = {
     { name: '교육', q: '교육부 OR 학교 OR 교사' },
     { name: '문화·전시', q: '전시회 OR 공연 OR 문화행사' }
   ],
-  newsTitles: ['실시간 뉴스', '오늘의 소식'],
-  rotate: [3, 3],
+  topics3: [
+    { name: '국내증시', q: '코스피 OR 코스닥 OR 국내증시' },
+    { name: '미국증시', q: '뉴욕증시 OR 미국증시 OR 나스닥 OR 다우지수' },
+    { name: '세계증시', q: '세계증시 OR 글로벌증시 OR 유럽증시 OR 아시아증시 OR 닛케이' }
+  ],
+  newsTitles: ['실시간 뉴스', '오늘의 소식', '증권 뉴스'],
+  rotate: [3, 3, 3],
   customEngines: [], hiddenEngines: [],
   saved: [{ e:'youtube', q:'빔프로젝트' }, { e:'gimg', q:'제주도 여행' }, { e:'insta', q:'여행' }],
   docks: [
@@ -652,7 +666,7 @@ const DEFAULT = {
     [s('카카오맵','https://map.kakao.com'), s('파파고','https://papago.naver.com'), s('기상청 날씨','https://www.weather.go.kr'), s('비짓제주','https://www.visitjeju.net'), s('한국사DB','https://db.history.go.kr'), s('RISS 논문','https://www.riss.kr')]
   ]
 };
-function fill(v){ const c = x => JSON.parse(JSON.stringify(x)); v.topics ||= c(DEFAULT.topics); v.topics2 ||= c(DEFAULT.topics2); v.newsTitles ||= c(DEFAULT.newsTitles); v.docks ||= c(DEFAULT.docks); v.rotate ||= [3, 3]; v.saved ||= c(DEFAULT.saved); v.customEngines ||= []; v.hiddenEngines ||= []; v.engineEdits ||= {}; v.hiddenFav ||= []; v.engine = 'google'; /* 열 때는 항상 구글로 시작 */ { const fx = s => { if (s && s.url && /^https?:\/\/file/i.test(s.url)) s.url = normUrl(s.url); }; (v.cats || []).forEach(c => c.sites.forEach(fx)); (v.docks || []).forEach(d => d.forEach(fx)); (v.hiddenFav || []).forEach(fx); } { const M = { yellow:'gold', pink:'pink', green:'green', sky:'blue', lavender:'purple', peach:'orange', gray:'gray' }; (v.cats || []).forEach(c => c.sites.forEach(s => { if (s.bg){ if (!s.color) s.color = M[s.bg] || ''; delete s.bg; } })); } [v.topics, v.topics2].forEach(L => L.forEach(x => { if (x.name === '주요 헤드라인') x.name = '주요뉴스'; })); return v; }
+function fill(v){ const c = x => JSON.parse(JSON.stringify(x)); v.topics ||= c(DEFAULT.topics); v.topics2 ||= c(DEFAULT.topics2); v.topics3 ||= c(DEFAULT.topics3); v.newsTitles ||= c(DEFAULT.newsTitles); if (v.newsTitles.length < 3) v.newsTitles[2] = '증권 뉴스'; v.docks ||= c(DEFAULT.docks); v.rotate ||= [3, 3, 3]; if (v.rotate.length < 3) v.rotate[2] = 3; v.saved ||= c(DEFAULT.saved); v.customEngines ||= []; v.hiddenEngines ||= []; v.engineEdits ||= {}; v.hiddenFav ||= []; v.engine = 'google'; /* 열 때는 항상 구글로 시작 */ { const fx = s => { if (s && s.url && /^https?:\/\/file/i.test(s.url)) s.url = normUrl(s.url); }; (v.cats || []).forEach(c => c.sites.forEach(fx)); (v.docks || []).forEach(d => d.forEach(fx)); (v.hiddenFav || []).forEach(fx); } { const M = { yellow:'gold', pink:'pink', green:'green', sky:'blue', lavender:'purple', peach:'orange', gray:'gray' }; (v.cats || []).forEach(c => c.sites.forEach(s => { if (s.bg){ if (!s.color) s.color = M[s.bg] || ''; delete s.bg; } })); } [v.topics, v.topics2].forEach(L => L.forEach(x => { if (x.name === '주요 헤드라인') x.name = '주요뉴스'; })); return v; }
 const ENGINES = [
   { id:'naver', home:'https://www.naver.com', name:'네이버', url:'https://search.naver.com/search.naver?query=' },
   { id:'google', home:'https://www.google.com', name:'구글', url:'https://www.google.com/search?q=' },
@@ -1126,7 +1140,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 const NKEY = 'myDash.news';
 const cache = (() => { try{ const o = JSON.parse(localStorage.getItem(NKEY)) || {}; for (const k in o) o[k].items.forEach(i => i.date = i.date ? new Date(i.date) : null); return o; }catch(e){ return {}; } })();
 function saveCache(){ try{ const o = {}; Object.keys(cache).sort((a, b) => cache[b].at - cache[a].at).slice(0, 30).forEach(k => o[k] = cache[k]); localStorage.setItem(NKEY, JSON.stringify(o)); }catch(e){} }
-const PANELS = [0, 1].map(k => ({ k, key: k ? 'topics2' : 'topics', idx: 0, req: 0, so: null, root: $('news' + k) }));
+const PANELS = [0, 1, 2].map(k => ({ k, key: ['topics', 'topics2', 'topics3'][k], idx: 0, req: 0, so: null, root: $('news' + k) }));
 const q1 = (P, sel) => P.root.querySelector(sel);
 function renderTopics(P){
   const list = S[P.key], box = q1(P, '.topics'); box.innerHTML = '';
@@ -1217,7 +1231,7 @@ const hhmm = at => new Date(at).toLocaleTimeString('ko-KR', { hour:'2-digit', mi
 function renderNews(P, t, items, at, note){
   const ul = q1(P, '.nlist'); ul.innerHTML = '';
   const list = t.q ? items.slice().sort((a, b) => (b.date || 0) - (a.date || 0)) : items;
-  list.slice(0, 5).forEach(n => {
+  list.slice(0, 3).forEach(n => {          // 뉴스존마다 3줄씩
     const li = el('li'); const a = el('a'); a.href = n.link; a.target = '_blank'; a.rel = 'noopener';
     a.append(el('div', 't', n.title), el('div', 'm', [n.src, ago(n.date)].filter(Boolean).join(' · ')));
     li.append(a); ul.append(li);
