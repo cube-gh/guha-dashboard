@@ -37,11 +37,15 @@
         },
         {
           "name": "쳇지피티",
-          "url": "https://chatgpt.com/"
+          "url": "https://chatgpt.com/",
+          "color": "pink",
+          "bold": true
         },
         {
           "name": "제미나이",
-          "url": "https://gemini.google.com/app"
+          "url": "https://gemini.google.com/app",
+          "color": "pink",
+          "bold": true
         },
         {
           "name": "유튜브 요약",
@@ -140,19 +144,6 @@
         {
           "name": "밴드",
           "url": "https://www.band.us/"
-        },
-        {
-          "name": "한국사DB",
-          "url": "https://db.history.go.kr"
-        },
-        {
-          "name": "우리역사넷",
-          "url": "https://contents.history.go.kr"
-        },
-        {
-          "name": "RISS 논문",
-          "url": "https://www.riss.kr",
-          "icon": "iconify:mdi:star"
         },
         {
           "name": "국립중앙도서관",
@@ -456,7 +447,8 @@
   ],
   "newsTitles": [
     "실시간 뉴스",
-    "오늘의 소식"
+    "오늘의 소식",
+    "증권 뉴스"
   ],
   "docks": [
     [
@@ -616,6 +608,7 @@
   ],
   "rotate": [
     3,
+    3,
     3
   ],
   "saved": [
@@ -676,7 +669,7 @@
     "scholar",
     "riss"
   ],
-  "rev": 1797402503567,
+  "rev": 1797479854255,
   "engineEdits": {
     "google": {
       "name": "구글",
@@ -711,6 +704,20 @@
     {
       "name": "번호 추출기",
       "url": "https://cube-gh.github.io/lotto27/"
+    }
+  ],
+  "topics3": [
+    {
+      "name": "국내증시",
+      "q": "코스피 OR 코스닥 OR 국내증시"
+    },
+    {
+      "name": "미국증시",
+      "q": "뉴욕증시 OR 미국증시 OR 나스닥 OR 다우지수"
+    },
+    {
+      "name": "세계증시",
+      "q": "세계증시 OR 글로벌증시 OR 유럽증시 OR 아시아증시 OR 닛케이"
     }
   ]
 }

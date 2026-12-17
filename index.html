@@ -422,6 +422,15 @@ body,.card,.search,.btn,.chip{transition:background-color .3s,color .3s,border-c
 .kid{transform-origin:50% 60%}
 .kid.fl svg{transform:scaleX(-1)}
 .kbit{position:absolute;border-radius:50%;pointer-events:none}
+.peek{position:absolute;height:0;width:0;z-index:30;pointer-events:none}
+.pk-win{position:absolute;left:-13px;bottom:-1px;width:26px;height:24px;overflow:hidden}
+.pk-head{position:absolute;left:0;bottom:0;width:26px;height:22px;transform:translateY(105%)}
+.pk-hands{position:absolute;left:-15px;top:-3.2px;width:30px;height:7px}
+.pk-hands.behind{clip-path:inset(-12px -6px 3.6px -6px)}  /* 박스 윗선 아래(뒤쪽)는 안 보이게 */
+.pk-hands g{transform:translateY(9px)}
+.peek svg{display:block;width:100%;height:100%;overflow:visible;filter:url(#wc)}
+.peek .pk-eyes{transition:transform .35s ease}
+@media (prefers-reduced-motion:reduce){.peek{display:none}}
 .knote{position:absolute;font-size:7px;line-height:1;font-weight:700;pointer-events:none;text-shadow:0 0 2px #fff}
 .kgust{position:absolute;width:14px;height:1.2px;border-radius:1px;background:rgba(120,110,160,.45);pointer-events:none;opacity:0}
 .kbit.wet{background:rgba(100,128,160,.75)}
@@ -2274,6 +2283,122 @@ function tickKids(){
   });
 }
 startKids('skate');
+
+/* ───── 분류 박스 위로 빼꼼! ─────
+   아무 박스 윗선에 두 손을 척 걸치고 고개를 쏙 내밀어 두리번거리다가 쏙 숨어요 (무작위로) */
+function peekSvg(L){
+  const girl = L.girl;
+  const hair = girl
+    ? `<ellipse cx="4.6" cy="13.5" rx="2.2" ry="3.2" fill="${L.hair}"/><ellipse cx="19.4" cy="13.5" rx="2.2" ry="3.2" fill="${L.hair}"/>
+       <path d="M4.6 12 C4.4 5 8.6 3.4 12 3.4 C15.6 3.4 19.8 5 19.4 12 C18.2 9.4 16.4 8.2 14.4 8.1 C13 9.4 10.2 9.9 7.6 9.4 C6.4 10 5.4 10.9 4.6 12Z" fill="${L.hair}"/>
+       <g transform="translate(17.4 4.6)"><path d="M0 0 l-2.8 -1.8 v3.6 Z M0 0 l2.8 -1.8 v3.6 Z" fill="${L.bow}"/><circle r="1" fill="${L.bow}"/></g>`
+    : L.cap ? `<path d="M4.3 11 C4.6 5 8.4 3.2 12 3.2 C15.8 3.2 19.6 5 19.7 11 Z" fill="${L.cap}"/><circle cx="12" cy="3.1" r="1.4" fill="${L.cap}"/>`
+    : `<path d="M4.4 11.6 C4.6 5.4 8.6 3.4 12.2 3.5 C16 3.6 19.8 5.6 19.6 11.8 C17.4 9.2 14.2 8.6 11.4 9.6 C9.2 10.4 6.4 10.9 4.4 11.6Z" fill="${L.hair}"/><path d="M11.8 3.8 q1.4 -2.4 3 -1.8" stroke="${L.hair}" stroke-width="1" fill="none" stroke-linecap="round"/>`;
+  return {
+    head:`<svg viewBox="0 0 24 20" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="#f5d7bd"/>${hair}
+      <g class="pk-eyes"><g class="pk-lids"><ellipse cx="9.2" cy="14.4" rx=".95" ry="1.3" fill="#2a221e"/><ellipse cx="14.8" cy="14.4" rx=".95" ry="1.3" fill="#2a221e"/>
+      <circle cx="9.5" cy="13.9" r=".35" fill="#fff"/><circle cx="15.1" cy="13.9" r=".35" fill="#fff"/></g></g>
+      <ellipse cx="6.8" cy="17" rx="1.5" ry="1" fill="#e8998a" opacity=".75"/><ellipse cx="17.2" cy="17" rx="1.5" ry="1" fill="#e8998a" opacity=".75"/></svg>`,
+    hands:`<svg viewBox="0 0 30 7" aria-hidden="true">
+      <g class="ph1"><rect x="2.5" y=".6" width="6.4" height="5.4" rx="2.6" fill="#f5d7bd"/><path d="M4.6 3.6 v2 M6.6 3.6 v2" stroke="#c9a088" stroke-width=".45" stroke-linecap="round"/></g>
+      <g class="ph2"><rect x="21.1" y=".6" width="6.4" height="5.4" rx="2.6" fill="#f5d7bd"/><path d="M23.4 3.6 v2 M25.4 3.6 v2" stroke="#c9a088" stroke-width=".45" stroke-linecap="round"/></g></svg>`
+  };
+}
+const PEEK = { busy:false };
+async function peekOnce(){
+  if (PEEK.busy || document.hidden || isEdit() || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const vh = innerHeight, boxes = [...document.querySelectorAll('#cats .cat, .newscol .news')].filter(b => { const r = b.getBoundingClientRect(); return r.width > 90 && r.top > 40 && r.top < vh - 60; });
+  if (!boxes.length) return;
+  PEEK.busy = true;
+  const box = boxes[Math.floor(Math.random() * boxes.length)], r = box.getBoundingClientRect();
+  const pool = [...KIDS.looks, { hair:'#3b2a20', cap:'#c4645a' }, { hair:'#2b2420', girl:true, bow:'#5f7f6a' }].sort(() => Math.random() - .5);
+  const y = r.top + scrollY;
+  if (r.width > 180 && (PEEK.trio || Math.random() < .25)){                               // 가끔은 셋이 나란히 빼꼼
+    const gap = 30, cx = r.left + scrollX + gap + 20 + Math.random() * (r.width - 2 * gap - 40);
+    const ord = [0, 1, 2].sort(() => Math.random() - .5);
+    await Promise.all([-1, 0, 1].map((o, i) => peekKid(cx + o * gap, y, pool[i], { kind:'trio', side:o, delay:ord[i] * (250 + Math.random() * 400) })));
+  } else await peekKid(r.left + scrollX + r.width * (.22 + Math.random() * .56), y, pool[0], {});
+  PEEK.busy = false;
+}
+async function peekKid(x, y, L, opt){
+  const sv = peekSvg(L), pk = el('div', 'peek'); pk.style.left = x + 'px'; pk.style.top = y + 'px';
+  pk.innerHTML = `<div class="pk-win"><div class="pk-head">${sv.head}</div></div><div class="pk-hands">${sv.hands}</div>`;
+  document.body.append(pk);
+  const head = pk.querySelector('.pk-head'), hands = pk.querySelector('.pk-hands'), eyes = pk.querySelector('.pk-eyes'), lids = pk.querySelector('.pk-lids');
+  const run = (e, k, o) => e.animate(k, Object.assign({ fill:'forwards' }, o)).finished;
+  const look = dx => { eyes.style.transform = `translateX(${dx}px)`; };
+  const blink = () => lids.animate([{ transform:'scaleY(1)' }, { transform:'scaleY(.1)' }, { transform:'scaleY(1)' }], { duration:180, transformOrigin:'12px 14.4px' });
+  lids.style.transformBox = 'view-box'; lids.style.transformOrigin = '12px 14.4px';
+  const R = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
+  // 손: 박스 뒤에서 쑥 올라와 → 손가락을 앞쪽으로 툭 걸치기 / 놓을 땐 손가락을 살짝 들어 올렸다가 → 한 손씩 뒤로 스르륵
+  const hs = [pk.querySelector('.ph1'), pk.querySelector('.ph2')];
+  hands.classList.add('behind');
+  const TY = v => `translateY(${v}px)`;
+  const handsIn = async (f = 1) => {
+    const o = Math.random() < .5 ? [0, 1] : [1, 0];
+    await Promise.all(o.map((h, i) => sleep(i * R(60, 180) * f).then(() => run(hs[h], [{ transform:TY(9) }, { transform:TY(-2.8) }], { duration:240 * f, easing:'ease-out' }))));
+    hands.classList.remove('behind');
+    await Promise.all(hs.map((h, i) => sleep(i * 40).then(() => run(h, [{ transform:TY(-2.8) }, { transform:TY(.4) }, { transform:TY(0) }], { duration:200 * f, easing:'ease-in' }))));   // 척! 걸치기
+  };
+  const handsOut = async (f = 1) => {
+    const o = Math.random() < .5 ? [0, 1] : [1, 0];
+    await Promise.all(o.map((h, i) => sleep(i * R(80, 220) * f).then(async () => {
+      await run(hs[h], [{ transform:TY(0) }, { transform:TY(-3) }], { duration:150 * f, easing:'ease-out' });   // 손가락 떼기
+      if (i === 0) hands.classList.add('behind');
+      await run(hs[h], [{ transform:TY(-3) }, { transform:TY(9) }], { duration:260 * f, easing:'ease-in' });   // 뒤로 스르륵
+    })));
+  };
+  const Y = v => `translateY(${v}%)`; let cur = 105;
+  const rise = async (to, ms, ez = 'ease-out') => { await run(head, [{ transform:Y(cur) }, { transform:Y(to) }], { duration:ms, easing:ez }); cur = to; };
+  const sp = R(.7, 1.4);                                                     // 이번엔 느긋하게? 재빠르게?
+  try{
+    await handsIn(sp);   // 손 척!
+    await sleep(R(100, 600));
+    const kind = opt.kind || pick(['shy', 'curious', 'pop', 'bounce', 'sleepy', 'double']);
+    if (kind === 'trio'){                                                    // 셋이: 하나씩 올라와 서로 쳐다보고, 다 같이 콩, 하나씩 쏙
+      await sleep(opt.delay); await rise(45, 600); await sleep(300); blink();
+      await rise(R(6, 12), 400);
+      look(opt.side ? -opt.side * 1.6 : pick([-1.6, 1.6])); await sleep(R(900, 1300));     // 옆 친구 보기
+      look(0); blink(); await sleep(R(500, 800));
+      await sleep(1600 - opt.delay * .3);
+      await run(head, [{ transform:Y(cur) }, { transform:Y(-8) }, { transform:Y(cur) }], { duration:420 });   // 다 같이 콩!
+      await sleep(R(600, 1000) + opt.delay * .6);
+    } else if (kind === 'shy'){                                                     // 수줍게: 눈만 살짝 → 쏙 → 다시 살짝
+      await rise(45, 800 * sp); await sleep(R(500, 1200)); blink();
+      await rise(80, 250, 'ease-in'); await sleep(R(400, 900));
+      await rise(R(20, 40), 700 * sp); look(pick([-1.6, 1.6])); await sleep(R(900, 1800)); blink(); await sleep(R(300, 800));
+    } else if (kind === 'pop'){                                              // 깜짝! 휙 올라왔다가 금방 사라짐
+      await rise(R(-4, 6), 180, 'cubic-bezier(.3,1.6,.6,1)'); blink(); await sleep(R(500, 1100));
+    } else if (kind === 'bounce'){                                           // 까치발로 콩콩콩
+      await rise(10, 500 * sp);
+      for (let n = 0, m = 2 + Math.floor(Math.random() * 3); n < m; n++){ await run(head, [{ transform:Y(10) }, { transform:Y(-8) }, { transform:Y(10) }], { duration:R(320, 480) }); look(pick([-1.4, 0, 1.4])); }
+      await sleep(R(300, 700));
+    } else if (kind === 'sleepy'){                                           // 졸린 듯 꾸벅
+      await rise(30, 1100 * sp);
+      for (let n = 0; n < 2; n++){ lids.animate([{ transform:'scaleY(1)' }, { transform:'scaleY(.15)', offset:.5 }, { transform:'scaleY(.15)', offset:.8 }, { transform:'scaleY(1)' }], { duration:1100 });
+        head.animate([{ rotate:'0deg' }, { rotate:pick([-10, 10]) + 'deg' }, { rotate:'0deg' }], { duration:1100 }); await sleep(1300); }
+    } else if (kind === 'double'){                                           // 한 번 숨었다가 옆에서 다시 빼꼼
+      await rise(15, 500 * sp); look(pick([-1.6, 1.6])); await sleep(R(700, 1300));
+      await rise(105, 260, 'ease-in'); await handsOut(.7);
+      pk.style.left = (parseFloat(pk.style.left) + pick([-1, 1]) * R(40, 90)) + 'px'; await sleep(R(400, 900));
+      await handsIn(.8);
+      await rise(R(5, 15), 300); look(0); blink(); await sleep(R(800, 1500));
+    } else {                                                                 // 호기심: 천천히 올라와 두리번두리번
+      await rise(45, 700 * sp); await sleep(R(300, 700)); blink(); await sleep(R(200, 500));
+      await rise(R(4, 14), 450 * sp);
+      const n = 2 + Math.floor(Math.random() * 3);
+      for (let q = 0; q < n; q++){ const m = pick([-1.6, -.8, 0, .8, 1.6]); look(m); head.animate([{ rotate:'0deg' }, { rotate:(m * R(2, 6)) + 'deg' }, { rotate:'0deg' }], { duration:900 }); await sleep(R(700, 1500)); if (Math.random() < .5) blink(); }
+    }
+    await rise(105, R(220, 450), 'ease-in');                                  // 쏙!
+    await sleep(R(80, 300)); await handsOut(R(.8, 1.3));
+  }catch(e){}
+  pk.remove();
+}
+(function peekLoop(){                                                       // 나오는 간격도 들쭉날쭉: 가끔은 연달아, 가끔은 한참 뒤에
+  const r = Math.random(), wait = r < .2 ? 1500 + Math.random() * 3000 : r < .75 ? 6000 + Math.random() * 14000 : 20000 + Math.random() * 25000;
+  setTimeout(() => { peekOnce(); peekLoop(); }, wait);
+})();
+if (new URLSearchParams(location.search).has('peek')) setTimeout(peekOnce, 1500);
 
 syncFromServer();
 SO.eng = mkSort($('engines'), { draggable:'.eng', filter:'.del', preventOnFilter:false, onEnd(){ S.engineOrder = [...$('engines').querySelectorAll('.eng')].map(c => c.dataset.id); save(); } });
