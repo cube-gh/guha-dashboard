@@ -459,6 +459,26 @@ html[data-theme="dark"] .ft-play,body.dark .ft-play{background:#f4f2f6;color:#2f
 .peek .pk-eyes{transition:transform .35s ease}
 @media (prefers-reduced-motion:reduce){.peek{display:none}}
 .ani{position:absolute;z-index:30;pointer-events:none}
+.ani .ani-art{pointer-events:auto;cursor:pointer}
+.ani-fx{position:absolute;z-index:31;pointer-events:none;font:800 18px/1 'Pretendard',system-ui,sans-serif;color:#d8342a;text-shadow:0 1px 0 #fff,0 0 3px #fff}
+.ani-fx.heart{color:#e8577a;font-size:14px}
+.ani-fx.bub{font-size:11px;font-weight:700;color:#3b3230;background:#fff;border:1.5px solid #3b3230;border-radius:10px;padding:3px 7px;white-space:nowrap;text-shadow:none;box-shadow:0 2px 4px rgba(0,0,0,.08);transform-origin:50% 100%}
+.ani-fx.bub.sm{font-size:9px;padding:1px 4px;border-width:1px}
+.ani-fx.star{color:#f0b429;font-size:11px}
+.ani-fx.wool{color:#fffdf6;font-size:12px;text-shadow:0 0 1px #8a8078,0 0 1px #8a8078}
+.ani-fx.steam{color:rgba(160,160,170,.7);font-size:10px;text-shadow:none}
+.zoo-btn{font:500 12px/1 'Pretendard',system-ui,sans-serif;padding:6px 10px;border-radius:999px;border:1px solid rgba(120,110,160,.2);background:var(--card,#fff);color:var(--muted,#6b6578);cursor:pointer;margin-right:8px;white-space:nowrap}
+.zoo-btn b{color:#7c6bd6}
+.zoo-toast{position:fixed;left:50%;bottom:28px;z-index:60;background:#fff;border:1px solid rgba(120,110,160,.2);border-radius:999px;padding:9px 16px;font:500 13px/1.2 'Pretendard',system-ui,sans-serif;color:#3b3230;box-shadow:0 6px 20px rgba(60,40,80,.15);pointer-events:none}
+.zoo-toast small{color:#8a8296}
+.zoo-pop{position:absolute;z-index:60;width:292px;background:#fff;border:1px solid rgba(120,110,160,.18);border-radius:16px;padding:12px;box-shadow:0 12px 32px rgba(60,40,80,.18);font-family:'Pretendard',system-ui,sans-serif}
+.zoo-h{font-weight:700;font-size:13px;color:#3b3230;margin:2px 4px 10px}.zoo-h small{font-weight:500;color:#8a8296;margin-left:6px}
+.zoo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.zoo-it{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;color:#5b5466}
+.zoo-it i{width:58px;height:58px;border-radius:50%;background-color:#f6f2ec;background-repeat:no-repeat;border:1px solid rgba(120,110,160,.15)}
+.zoo-it.no i{filter:brightness(0);opacity:.14}.zoo-it.no span{color:#b8b2c2}
+.zoo-tip{font-size:10.5px;color:#9a93a6;text-align:center;margin-top:10px}
+@media (max-width:600px){.zoo-btn{padding:5px 8px;margin-right:4px}}
 .ani-in{position:absolute;inset:0}
 .ani-art,.ani-head{position:absolute;inset:0}
 .ani img{position:absolute;inset:0;display:block;width:100%;height:100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
@@ -524,6 +544,7 @@ html[data-theme="dark"] .ft-play,body.dark .ft-play{background:#f4f2f6;color:#2f
       <svg class="logo" viewBox="0 0 222 72" role="img" aria-label="GUHA dashboard"><use href="#guhaLogo"/></svg>
     </a>
     <div class="toolbar">
+      <button class="zoo-btn" id="zooBtn" type="button" title="동물 도감 — 만난 동물 친구들" onclick="zooOpen()">🐾 <b>0</b>/12</button>
       <div class="ftimer" id="ftimer" aria-label="집중 타이머">
       <svg class="ft-dial" id="ftDial" viewBox="0 0 60 60" role="slider" aria-label="타이머 시간 (원판을 돌려서 정해요)" tabindex="0">
         <circle cx="30" cy="30" r="27" class="ft-face"/>
@@ -2345,20 +2366,44 @@ const ANI_EYES = { '01':[[201,706,25,31,'#e08e37'],[295,728,22,30,'#ebba5d']], '
 const ANI_HEAD = { '01':[235,800,230,320,150,1080], '02':[300,690,260,250,200,900], '03':[330,650,260,260,390,890], '04':[300,790,250,240,330,990], '05':[330,790,260,270,280,1060],
   '06':[260,720,250,250,250,960], '07':[330,760,290,320,300,1060], '08':[290,340,290,190,100,500], '09':[250,860,250,260,180,1120], '10':[230,860,210,230,200,1100],
   '11':[280,630,260,350,150,960], '12':[210,700,320,330,100,1100] };
-const PEEK = { busy:false, ok:[] };
+const PEEK = { busy:false, ok:[], n:0 };
+const ZOO_NAME = { '01':'기린', '02':'원숭이', '03':'호랑이', '04':'너구리', '05':'사자', '06':'고슴도치', '07':'털북숭이 소', '08':'여우', '09':'회색 고양이', '10':'양', '11':'말', '12':'젖소' };
+function zooGet(){ try{ return JSON.parse(localStorage.getItem('myDash.zoo')) || {}; }catch(e){ return {}; } }
+function zooMeet(f, clicked){                                       // 동물을 눌러서 만나면 도감에 기록
+  if (!clicked) return;
+  const z = zooGet(); if (z[f]) return; z[f] = Date.now();
+  try{ localStorage.setItem('myDash.zoo', JSON.stringify(z)); }catch(e){}
+  zooBadge();
+  const n = Object.keys(z).length, t = el('div', 'zoo-toast');
+  t.innerHTML = `🐾 새 친구! <b>${ZOO_NAME[f] || f}</b> <small>(${n}/${ANI.length})</small>`; document.body.append(t);
+  t.animate([{ transform:'translate(-50%,20px)', opacity:0 }, { transform:'translate(-50%,0)', opacity:1, offset:.12 }, { transform:'translate(-50%,0)', opacity:1, offset:.85 }, { transform:'translate(-50%,-10px)', opacity:0 }], { duration:2600 }).finished.then(() => t.remove());
+}
+function zooBadge(){ const b = document.getElementById('zooBtn'); if (b) b.innerHTML = `🐾 <b>${Object.keys(zooGet()).length}</b>/${ANI.length}`; }
+function zooOpen(){
+  let p = document.getElementById('zooPop'); if (p){ p.remove(); return; }
+  const z = zooGet(); p = el('div', 'zoo-pop'); p.id = 'zooPop';
+  p.innerHTML = `<div class="zoo-h">동물 도감 <small>${Object.keys(z).length} / ${ANI.length} 만남</small></div><div class="zoo-grid">` + ANI.map(([f]) => {
+    const h = ANI_HEAD[f], k = 58 / (h[2] * 2.1);
+    return `<div class="zoo-it${z[f] ? '' : ' no'}"><i style="background-image:url(animals/${f}.png);background-size:${576 * k}px ${1728 * k}px;background-position:${29 - h[0] * k}px ${29 - h[1] * k}px"></i><span>${z[f] ? ZOO_NAME[f] : '???'}</span></div>`; }).join('') + `</div><div class="zoo-tip">박스 옆에 나타난 동물을 눌러 보세요!</div>`;
+  document.body.append(p);
+  const b = document.getElementById('zooBtn').getBoundingClientRect();
+  p.style.top = (b.bottom + scrollY + 8) + 'px'; p.style.left = Math.max(8, Math.min(document.documentElement.clientWidth - 300, b.left + b.width / 2 - 146)) + 'px';
+  setTimeout(() => document.addEventListener('click', function off(e){ if (!p.contains(e.target)){ p.remove(); document.removeEventListener('click', off); } }), 0);
+}
 ANI.forEach(a => { const im = new Image(); im.onload = () => PEEK.ok.push(a); im.src = 'animals/' + a[0] + '.png'; });
-async function peekOnce(){
-  if (PEEK.busy || !PEEK.ok.length || document.hidden || isEdit() || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+async function peekOnce(o = {}){
+  if ((PEEK.n || 0) >= (o.friend ? 2 : 1) || (!o.friend && PEEK.busy) || !PEEK.ok.length || document.hidden || isEdit() || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const H = innerWidth < 600 ? 110 : 150, W = H / 3, s = H / 1728, vw = document.documentElement.clientWidth;
   const spots = [];
   document.querySelectorAll('#cats .cat, .newscol .news').forEach(b => { const r = b.getBoundingClientRect();
     if (r.height < 60 || r.bottom < 80 || r.top > innerHeight - 40) return;
     if (r.right + W < vw - 4) spots.push([b, r, 1]);       // 오른쪽 옆선에서 오른쪽으로 내밀기
     if (r.left - W > 4) spots.push([b, r, -1]); });        // 왼쪽 옆선에서 왼쪽으로 내밀기
-  if (!spots.length) return;
-  PEEK.busy = true;
+  const free = spots.filter(q => q[0] !== o.notBox), pool = PEEK.ok.filter(a => a[0] !== o.notAnimal);
+  if (!free.length || !pool.length) return;
+  PEEK.n = (PEEK.n || 0) + 1; PEEK.busy = true;
   const R = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
-  const [, r, E] = pick(spots), [f, wallSide, wx, yb] = pick(PEEK.ok);
+  const [box, r, E] = pick(free), [f, wallSide, wx, yb] = pick(pool);
   const mirror = (E > 0) !== (wallSide === 'L');                 // 벽이 박스 쪽에 오도록 좌우 뒤집기
   const wall = (mirror ? 576 - wx : wx) * s;                       // 그림 안 벽 선 위치(px)
   const edge = (E > 0 ? r.right : r.left) + scrollX;
@@ -2379,6 +2424,112 @@ async function peekOnce(){
       : [{ transform:'scaleY(0)' }, { transform:'scaleY(1)', offset:.45 }, { transform:'scaleY(1)', offset:.55 }, { transform:'scaleY(0)' }], { duration:twice ? 520 : 240, easing:'ease-in-out' }));
   (async () => { await sleep(500 + Math.random() * 900); while (alive){ blink(Math.random() < .25); await sleep(1400 + Math.random() * 2600); } })();   // 깜빡깜빡
   let hr = 0;
+  /* ── 클릭하면: 깜짝 놀라 숨기 / 하트 뿅뿅 (무작위) ── */
+  const art = an.querySelector('.ani-art'), artBase = mirror ? 'scaleX(-1) ' : '';
+  const hx = (mirror ? 576 - hd[0] : hd[0]) * s, hTop = (hd[1] - hd[3] * .9) * s;           // 머리 위치(박스 기준 px)
+  const fx = (txt, cls, dx, dy, k, o) => { const e = el('span', 'ani-fx' + (cls ? ' ' + cls : ''), txt);
+    e.style.left = (parseFloat(an.style.left) + (an.style.transform ? W - hx : hx) + dx) + 'px'; e.style.top = (parseFloat(an.style.top) + hTop + dy) + 'px'; document.body.append(e);
+    e.animate(k, o).finished.then(() => e.remove(), () => e.remove()); };
+  const artMove = (k, o) => art.animate(k.map(f => ({ ...f, transform:(f.transform || '') + ' ' + artBase })), Object.assign({ fill:'forwards' }, o)).finished;
+  async function surprise(){                                       // 깜짝! → 휙 숨기 → 3초 뒤 살금살금 빼꼼
+    fx('!', '', -4, -6, [{ transform:'translateY(6px) scale(.3)', opacity:0 }, { transform:'translateY(-4px) scale(1.25)', opacity:1, offset:.25 }, { transform:'translateY(-6px) scale(1)', opacity:1, offset:.7 }, { transform:'translateY(-8px)', opacity:0 }], { duration:900, easing:'ease-out' });
+    await artMove([{ transform:'translate(0,0) scale(1)' }, { transform:'translate(0,-6px) scale(1.06)' }, { transform:'translate(0,0) scale(1)' }], { duration:260, easing:'ease-out', transformOrigin:'50% 100%' });
+    await sleep(120);
+    an._hold = true; setClip(clipHide);                             // 앞발도 박스 뒤로 놓기 (그동안 앞발 걸치기는 잠시 멈춤)
+    await artMove([{ transform:'translateX(0)' }, { transform:`translateX(${out}px)` }], { duration:200, easing:'ease-in' });
+    await sleep(3000);
+    await artMove([{ transform:`translateX(${out}px)` }, { transform:`translateX(${out * .55}px)` }], { duration:1400, easing:'ease-out' });   // 살금살금…
+    blink(); await sleep(900); blink();
+    await artMove([{ transform:`translateX(${out * .55}px)` }, { transform:'translateX(0)' }], { duration:900, easing:'ease-in-out' });
+    an._hold = false; setClip(an._grab ? clipGrab : clipHide);       // 다시 앞발 척
+  }
+  async function hearts(){                                         // 눈 감고 방긋 → 하트가 둥둥
+    lidEls.forEach(l => l.animate([{ transform:'scaleY(0)' }, { transform:'scaleY(1)', offset:.12 }, { transform:'scaleY(1)', offset:.85 }, { transform:'scaleY(0)' }], { duration:2200 }));
+    art.animate([0, 1, 2, 3].flatMap(i => [{ transform:artBase + 'translateY(0)' }, { transform:artBase + 'translateY(-3px)' }]).concat([{ transform:artBase + 'translateY(0)' }]), { duration:1600, easing:'ease-in-out' });
+    for (let i = 0; i < 6; i++){
+      const dx = (Math.random() - .5) * 26, sw = (Math.random() - .5) * 18;
+      fx(Math.random() < .3 ? '💕' : '♥', 'heart', dx, 4, [{ transform:'translate(0,0) scale(.4)', opacity:0 }, { transform:`translate(${sw * .4}px,-14px) scale(1)`, opacity:1, offset:.25 },
+        { transform:`translate(${sw}px,-38px) scale(1.1)`, opacity:.9, offset:.7 }, { transform:`translate(${sw * .6}px,-52px) scale(.9)`, opacity:0 }], { duration:1700 + Math.random() * 500, delay:i * 220, easing:'ease-out' });
+    }
+    await sleep(2400);
+  }
+  /* 공통 반응 몇 가지 더 + 동물별 특기 + 세 번 누르면 '흥!' + 도감 */
+  const setClip = c => { an.getAnimations().forEach(x => { try{ x.commitStyles(); }catch(e){} x.cancel(); }); an.style.clipPath = c; };
+  const out = E > 0 ? -W : W;
+  const hideArt = async (ms = 200, extra = '') => { an._hold = true; setClip(clipHide); await artMove([{ transform:'translateX(0)' }, { transform:`translateX(${out}px) ${extra}` }], { duration:ms, easing:'ease-in' }); };
+  const showArt = async (ms = 600, from = '') => { await artMove([{ transform:`translateX(${out}px) ${from}` }, { transform:'translateX(0)' }], { duration:ms, easing:'ease-out' }); an._hold = false; setClip(an._grab ? clipGrab : clipHide); };
+  const say = (txt, ms = 1400) => fx(txt, 'bub', -6, -14, [{ transform:'translateY(6px) scale(.5)', opacity:0 }, { transform:'translateY(0) scale(1.08)', opacity:1, offset:.15 }, { transform:'translateY(0) scale(1)', opacity:1, offset:.8 }, { transform:'translateY(-6px)', opacity:0 }], { duration:ms, easing:'ease-out' });
+  const shut = ms => lidEls.forEach(l => l.animate([{ transform:'scaleY(0)' }, { transform:'scaleY(1)', offset:.1 }, { transform:'scaleY(1)', offset:.88 }, { transform:'scaleY(0)' }], { duration:ms }));
+  const puffs = (txt, cls, n, dy, spread, rise, ms) => { for (let i = 0; i < n; i++){ const sw = (Math.random() - .5) * spread;
+    fx(txt, cls, (Math.random() - .5) * 14, dy, [{ transform:'translate(0,0) scale(.4)', opacity:0 }, { transform:`translate(${sw * .4}px,${-rise * .3}px) scale(1)`, opacity:1, offset:.25 }, { transform:`translate(${sw}px,${-rise}px) scale(1.1)`, opacity:0 }], { duration:ms + Math.random() * 300, delay:i * 140, easing:'ease-out' }); } };
+  async function tickle(){                                         // 간지럼: 부르르 + 눈 꼭 + 히히
+    shut(1500); say('히히');
+    await artMove(Array.from({ length:13 }, (_, i) => ({ transform:`translateX(${i % 2 ? 2 : -2}px) rotate(${i % 2 ? 2 : -2}deg)` })).concat([{ transform:'translateX(0)' }]), { duration:1200, easing:'linear' });
+    puffs('ㅋ', 'bub sm', 3, -4, 30, 26, 900); await sleep(700);
+  }
+  async function jump(){                                           // 점프 인사
+    await artMove([{ transform:'translateY(0) scaleY(1)' }, { transform:'translateY(3px) scaleY(.94)' }], { duration:160 });
+    say('안녕!', 1300);
+    await artMove([{ transform:'translateY(3px) scaleY(.94)' }, { transform:'translateY(-26px) scaleY(1.04)', offset:.45 }, { transform:'translateY(0) scaleY(.95)', offset:.85 }, { transform:'translateY(0) scaleY(1)' }], { duration:700, easing:'ease-in-out' });
+    await sleep(400);
+  }
+  let flipped = false;
+  async function teleport(){                                       // 쏙 숨었다가 같은 박스 반대쪽에서 짠!
+    const nr = box.getBoundingClientRect(), vw2 = document.documentElement.clientWidth;
+    const ok2 = E > 0 ? (flipped ? nr.right + W < vw2 - 4 : nr.left - W > 4) : (flipped ? nr.left - W > 4 : nr.right + W < vw2 - 4);
+    await hideArt(220); await sleep(500);
+    if (ok2){ flipped = !flipped;
+      const ne = (flipped ? (E > 0 ? nr.left : nr.right) : (E > 0 ? nr.right : nr.left)) + scrollX;
+      an.style.left = (flipped ? ne - (W - wall) : ne - wall) + 'px'; an.style.transform = flipped ? 'scaleX(-1)' : ''; }
+    await sleep(300); await showArt(260);
+    fx('짠!', 'bub', -6, -14, [{ transform:'scale(.4)', opacity:0 }, { transform:'scale(1.15)', opacity:1, offset:.2 }, { transform:'scale(1)', opacity:1, offset:.8 }, { opacity:0 }], { duration:1100 });
+    await sleep(800);
+  }
+  async function callFriend(){                                     // 친구 부르기: 다른 동물이 다른 박스에서 같이 빼꼼
+    say('얘들아~', 1500); await artMove([{ transform:'translateY(0)' }, { transform:'translateY(-4px)' }, { transform:'translateY(0)' }], { duration:400 });
+    peekOnce({ friend:true, notBox:box, notAnimal:f }); await sleep(1200);
+  }
+  const SPECIAL = {
+    '01': async () => { say('?'); await artMove([{ transform:'scaleY(1)' }, { transform:'scaleY(1.14)', offset:.4 }, { transform:'scaleY(1.14)', offset:.7 }, { transform:'scaleY(1)' }], { duration:1500, easing:'ease-in-out', }); },   // 기린: 목 쭈욱
+    '02': async () => { say('우끼끼!'); art.style.transformOrigin = `${wall}px 12%`;                                                   // 원숭이: 대롱대롱 그네
+      await artMove([0, 1, 2, 3, 4, 5].map(i => ({ transform:`rotate(${[0, 12, -10, 8, -5, 0][i]}deg)` })), { duration:1800, easing:'ease-in-out' }); art.style.transformOrigin = ''; },
+    '03': () => roar(), '05': () => roar(),
+    '04': async () => { say('킁킁'); await artMove([0, 1, 2, 3, 4].map(i => ({ transform:`translateY(${i % 2 ? -2 : 0}px)` })), { duration:900 }); await sleep(400); },  // 너구리
+    '06': async () => { say('뿅!'); await hideArt(500, `rotate(${E > 0 ? -360 : 360}deg)`); await sleep(1500); await showArt(700, `rotate(${E > 0 ? -360 : 360}deg)`); },  // 고슴도치: 데굴데굴
+    '07': () => moo(), '12': () => moo(),
+    '08': async () => { puffs('✦', 'star', 7, 10, 40, 34, 1000); await artMove([{ opacity:1 }, { opacity:0 }], { duration:500 }); await sleep(1500);   // 여우: 별가루 남기고 사라졌다가
+      await artMove([{ opacity:0 }, { opacity:1 }], { duration:600 }); },
+    '09': async () => { say('냥!'); const links = [...box.querySelectorAll('a')]; if (links.length){                           // 고양이: 근처 글자를 툭
+        const ay = r.top + r.height * .3, t = links.sort((a, b) => Math.abs(a.getBoundingClientRect().top - ay) - Math.abs(b.getBoundingClientRect().top - ay))[0];
+        await artMove([{ transform:'translateX(0)' }, { transform:`translateX(${-out * .08}px)` }, { transform:'translateX(0)' }], { duration:300 });
+        t.animate([{ transform:'rotate(0)' }, { transform:'rotate(-6deg)' }, { transform:'rotate(5deg)' }, { transform:'rotate(-3deg)' }, { transform:'rotate(0)' }], { duration:700 }); }
+      await sleep(700); },
+    '10': async () => { say('메에~'); puffs('●', 'wool', 6, 6, 40, 30, 1100); await sleep(1300); },                                  // 양: 털뭉치 퐁퐁
+    '11': async () => { say('히히힝~'); await artMove([0, 1, 2, 3].map(i => ({ transform:`translateY(${i % 2 ? -5 : 0}px)` })), { duration:800 }); await sleep(500); }  // 말
+  };
+  async function roar(){                                           // 사자·호랑이: 어흥! + 화면 흔들
+    say('어흥!', 1500); const m = document.querySelector('.main');
+    artMove([{ transform:'scale(1)' }, { transform:'scale(1.12)', offset:.3 }, { transform:'scale(1.12)', offset:.7 }, { transform:'scale(1)' }], { duration:1200 });
+    if (m) m.animate([0, 1, 2, 3, 4, 5, 6].map(i => ({ transform:`translate(${i % 2 ? 2 : -2}px,${i % 3 ? 1 : -1}px)` })).concat([{ transform:'none' }]), { duration:500 });
+    await sleep(1300);
+  }
+  async function moo(){ say('음메~'); puffs('●', 'steam', 4, hd[3] * s * 1.1, 24, 18, 900); await sleep(1300); }   // 소: 코김 푸푸
+  async function angry(){                                          // 세 번째: 흥! 하고 가 버리기
+    say('흥!', 1300); fx('💢', 'heart', 10, -4, [{ transform:'scale(.4)', opacity:0 }, { transform:'scale(1.2)', opacity:1, offset:.3 }, { transform:'scale(1)', opacity:1, offset:.8 }, { opacity:0 }], { duration:1100 });
+    await artMove(Array.from({ length:7 }, (_, i) => ({ transform:`translateX(${i % 2 ? 3 : -3}px)` })).concat([{ transform:'translateX(0)' }]), { duration:450 });
+    await sleep(500); await hideArt(260);
+    an._dead = true; alive = false; an.remove(); PEEK.n--; PEEK.busy = PEEK.n > 0;
+  }
+  zooMeet(f);
+  an._react = null; an._clicks = 0;
+  const REACT = [surprise, tickle, hearts, jump, teleport, callFriend];
+  async function react(){
+    if (an._clicks >= 3) return angry();
+    const sp = SPECIAL[f], forced = PEEK.force && { surprise, tickle, hearts, jump, teleport, friend:callFriend, special:sp, angry }[PEEK.force];
+    return (forced || (sp && Math.random() < .4 ? sp : pick(REACT)))();
+  }
+  art.addEventListener('click', e => { e.stopPropagation(); an._clicks++; zooMeet(f, true); if (an._react || an._dead) return;
+    an._react = react().catch(() => {}).then(async () => { an._react = null; if (an._clicks >= 3 && !an._dead) await angry(); }); });
   (async () => { await sleep(700); while (alive && PEEK.head){   /* 고개 움직임은 꺼 둠 (PEEK.head = true 면 다시 켜짐) */                                                                                  // 고개 까딱·갸웃
     const to = (Math.random() - .5) * 2 * (Math.random() < .3 ? 5 : 3), dy = (Math.random() - .5) * 2;
     await headEl.animate([{ transform:`rotate(${hr}deg)` }, { transform:`rotate(${to}deg) translateY(${dy}px)` }], { duration:500 + Math.random() * 700, easing:'ease-in-out', fill:'forwards' }).finished.catch(() => {});
@@ -2392,7 +2543,7 @@ async function peekOnce(){
   let cur = 1;                                                     // 1 = 숨음, 0 = 다 나옴
   const run = (e, k, o) => e.animate(k, Object.assign({ fill:'forwards' }, o)).finished;
   const go = async (to, ms, ez = 'ease-out') => { await run(inner, [{ transform:`translateX(${hid * cur}px)` }, { transform:`translateX(${hid * to}px)` }], { duration:ms, easing:ez }); cur = to; };
-  const grab = on => run(an, [{ clipPath:on ? clipHide : clipGrab }, { clipPath:on ? clipGrab : clipHide }], { duration:on ? 220 : 160 });   // 앞발을 박스에 척 걸치기
+  const grab = on => (an._grab = on, an._hold ? Promise.resolve() : run(an, [{ clipPath:on ? clipHide : clipGrab }, { clipPath:on ? clipGrab : clipHide }], { duration:on ? 220 : 160 }));   // 앞발을 박스에 척 걸치기
   const tilt = (deg, ms) => sleep(ms);                            // 몸 기울이기는 빼고, 그 시간만큼 가만히 쳐다보기
   inner.style.transformOrigin = `${wall}px 100%`;
   const stay = ms => sleep(ms * 2);
@@ -2422,10 +2573,11 @@ async function peekOnce(){
       if (cur > 0) await go(0, 600, 'ease-out');
       await grab(true); await sleep(left); await grab(false);
     }
+    while (an._react) await an._react;                              // 클릭 반응 중이면 끝날 때까지 기다렸다가
     await sleep(R(100, 300));
     await go(1, R(300, 520), 'ease-in');                           // 쏙!
   }catch(e){}
-  alive = false; an.remove(); PEEK.busy = false;
+  if (!an._dead){ alive = false; an.remove(); PEEK.n--; PEEK.busy = PEEK.n > 0; }
 }
 (function peekLoop(){                                                       // 나오는 간격도 들쭉날쭉: 가끔은 연달아, 가끔은 한참 뒤에
   const r = Math.random(), wait = r < .2 ? 1500 + Math.random() * 3000 : r < .75 ? 6000 + Math.random() * 14000 : 20000 + Math.random() * 25000;
@@ -2435,6 +2587,7 @@ async function peekOnce(){
 (function firstPeek(n){ setTimeout(() => { if (PEEK.ok.length && !document.body.classList.contains('locked')) peekOnce(); else if (n < 40) firstPeek(n + 1); }, n ? 1500 : 3000 + Math.random() * 2000); })(0);
 
 syncFromServer();
+zooBadge();
 
 /* ───── 집중 타이머 (최대 60분, 원판을 돌리거나 빠른 버튼으로 시간 정하기) ─────
    새로고침해도 이어서 흘러가요 (끝나는 시각을 이 컴퓨터에 기억) */
