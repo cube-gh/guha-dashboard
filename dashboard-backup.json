@@ -23,6 +23,18 @@
         {
           "name": "우드카빙",
           "url": "https://woodworker.co.kr/"
+        },
+        {
+          "name": "탑사이트",
+          "url": "https://ahrefstop.com/websites"
+        },
+        {
+          "name": "브런치",
+          "url": "https://brunch.co.kr/"
+        },
+        {
+          "name": "디뷔디프라임",
+          "url": "https://dvdprime.com/"
         }
       ]
     },
@@ -146,12 +158,57 @@
           "url": "https://www.band.us/"
         },
         {
+          "name": "필사시선",
+          "url": "https://cube-gh.github.io/sisup/",
+          "bold": true
+        },
+        {
+          "name": "교보문고",
+          "url": "https://www.kyobobook.co.kr/"
+        },
+        {
+          "name": "예스24",
+          "url": "https://www.yes24.com/Main/default.aspx"
+        },
+        {
+          "name": "광화문글판",
+          "url": "https://news.kyobo.com/category/brand/%ea%b4%91%ed%99%94%eb%ac%b8%ea%b8%80%ed%8c%90/"
+        },
+        {
+          "name": "교보손글씨",
+          "url": "https://store.kyobobook.co.kr/handwriting/contest"
+        },
+        {
+          "name": "밀리의서재",
+          "url": "https://www.millie.co.kr/"
+        },
+        {
+          "name": "김수영 읽기",
+          "url": "https://www.newsmin.co.kr/news/category/beforecolumn/%ED%99%A9%EA%B7%9C%EA%B4%80%EC%9D%98-%EA%B9%80%EC%88%98%EC%98%81-%EB%90%98%EA%B8%B0/"
+        },
+        {
           "name": "국립중앙도서관",
           "url": "https://www.nl.go.kr"
         },
         {
           "name": "스탠퍼드 철학백과",
           "url": "https://plato.stanford.edu"
+        },
+        {
+          "name": "무료서체",
+          "url": "https://www.buyeofont.kr/localfont"
+        },
+        {
+          "name": "눈누 글꼴",
+          "url": "https://noonnu.cc/"
+        },
+        {
+          "name": "신동엽문학관",
+          "url": "http://www.shindongyeop.com/sdy/index.php"
+        },
+        {
+          "name": "시 모음",
+          "url": "https://m.blog.naver.com/cocoje2016?tab=1"
         }
       ]
     },
@@ -210,6 +267,10 @@
         {
           "name": "티비위키",
           "url": "https://www.tvwiki5.tv/"
+        },
+        {
+          "name": "위대한 수업",
+          "url": "https://home.ebs.co.kr/greatminds/index"
         }
       ]
     },
@@ -229,6 +290,10 @@
     {
       "name": "제주·여행",
       "sites": [
+        {
+          "name": "제주도관광협회",
+          "url": "https://visitjeju.or.kr/"
+        },
         {
           "name": "비짓제주",
           "url": "https://www.visitjeju.net"
@@ -253,6 +318,10 @@
         {
           "name": "아이베란다",
           "url": "https://www.iveranda.com/"
+        },
+        {
+          "name": "우드카빙",
+          "url": "https://woodworker.co.kr/"
         }
       ]
     },
@@ -266,7 +335,7 @@
           "bold": true
         },
         {
-          "name": "커피뮤제오",
+          "name": "카페뮤제오",
           "url": "https://www.caffemuseo.co.kr/"
         },
         {
@@ -323,6 +392,10 @@
         {
           "name": "광화문 글판",
           "url": "https://news.kyobo.com/category/brand/%ea%b4%91%ed%99%94%eb%ac%b8%ea%b8%80%ed%8c%90/"
+        },
+        {
+          "name": "무료서체",
+          "url": "https://www.buyeofont.kr/localfont"
         }
       ]
     },
@@ -331,7 +404,8 @@
       "sites": [
         {
           "name": "필사를 위한 시선",
-          "url": "https://cube-gh.github.io/sisup/"
+          "url": "https://cube-gh.github.io/sisup/",
+          "bold": true
         },
         {
           "name": "역사교실 자료실",
@@ -603,6 +677,10 @@
       {
         "name": "베트맨",
         "url": "https://www.betman.co.kr/"
+      },
+      {
+        "name": "동행",
+        "url": "https://www.dhlottery.co.kr/"
       }
     ]
   ],
@@ -669,7 +747,7 @@
     "scholar",
     "riss"
   ],
-  "rev": 1797479854255,
+  "rev": 1797577396125,
   "engineEdits": {
     "google": {
       "name": "구글",
