@@ -359,6 +359,32 @@ body,.card,.search,.btn,.chip{transition:background-color .3s,color .3s,border-c
 .savebar .btn{padding:5px 12px;font-size:12px}
 /* 제주시·서귀포시 실시간 날씨 */
 .wx{display:flex;align-items:center;gap:6px;margin-right:12px}
+/* 집중 타이머 */
+.ftimer{display:flex;align-items:center;margin-right:10px;user-select:none;position:relative}
+.ftimer .ft-mid,.ftimer .ft-play,.ftimer .ft-reset{display:none}   /* 원판만 보이기 */
+.ft-dial{width:46px;height:46px;cursor:pointer;touch-action:none;flex:none;border-radius:50%;filter:drop-shadow(0 2px 4px rgba(60,40,80,.18))}
+.ftimer.run .ft-dial{filter:drop-shadow(0 0 5px rgba(216,52,42,.45))}
+.ft-dial:active{cursor:grabbing}
+.ft-face{fill:#fff;stroke:#2f2b33;stroke-width:3}
+.ft-ticks line{stroke:#2f2b33;stroke-linecap:round}
+.ft-wedge{fill:#d8342a}
+.ft-hub{fill:#e9e6ee;stroke:#c9c4d2;stroke-width:.8}
+.ft-mid{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:74px}
+.ft-time{font:600 20px/1 'Pretendard',system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink,#2f2b33);letter-spacing:.5px}
+.ftimer.run .ft-time{color:#c62f26}
+.ft-quick{display:flex;gap:3px}
+.ft-quick button{font:500 10px/1 'Pretendard',system-ui,sans-serif;padding:3px 6px;border-radius:999px;border:1px solid rgba(120,110,160,.25);background:transparent;color:var(--muted,#6b6578);cursor:pointer}
+.ft-quick button:hover{background:rgba(120,110,160,.1)}
+.ft-play,.ft-reset{width:30px;height:30px;border-radius:50%;border:none;cursor:pointer;font-size:12px;display:grid;place-items:center;flex:none}
+.ft-play{background:#2f2b33;color:#fff}
+.ftimer.run .ft-play{background:#c62f26}
+.ft-reset{background:transparent;color:var(--muted,#6b6578);font-size:15px}
+.ft-reset:hover{background:rgba(120,110,160,.1)}
+.ftimer.done .ft-dial{animation:ftBlink .9s ease-in-out 4}
+@keyframes ftBlink{50%{filter:drop-shadow(0 0 9px rgba(216,52,42,.9))}}
+html[data-theme="dark"] .ft-face,body.dark .ft-face{fill:#f4f2f6}
+html[data-theme="dark"] .ft-play,body.dark .ft-play{background:#f4f2f6;color:#2f2b33}
+@media (max-width:600px){.ft-dial{width:36px;height:36px}.ftimer{margin-right:4px}}
 .wx a{display:flex;align-items:center;gap:7px;padding:5px 12px 5px 9px;border-radius:999px;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid var(--line);transition:border-color .25s}
 .wx a:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
 .wx .ico{font-size:20px;line-height:1}
@@ -498,6 +524,20 @@ body,.card,.search,.btn,.chip{transition:background-color .3s,color .3s,border-c
       <svg class="logo" viewBox="0 0 222 72" role="img" aria-label="GUHA dashboard"><use href="#guhaLogo"/></svg>
     </a>
     <div class="toolbar">
+      <div class="ftimer" id="ftimer" aria-label="집중 타이머">
+      <svg class="ft-dial" id="ftDial" viewBox="0 0 60 60" role="slider" aria-label="타이머 시간 (원판을 돌려서 정해요)" tabindex="0">
+        <circle cx="30" cy="30" r="27" class="ft-face"/>
+        <g class="ft-ticks"></g>
+        <path class="ft-wedge" id="ftWedge" d=""/>
+        <circle cx="30" cy="30" r="4.2" class="ft-hub"/>
+      </svg>
+      <div class="ft-mid">
+        <div class="ft-time" id="ftTime">25:00</div>
+        <div class="ft-quick"><button type="button" data-m="5">5</button><button type="button" data-m="15">15</button><button type="button" data-m="25">25</button><button type="button" data-m="50">50</button></div>
+      </div>
+      <button class="ft-play" id="ftPlay" type="button" title="시작" aria-label="시작">▶</button>
+      <button class="ft-reset" id="ftReset" type="button" title="처음으로" aria-label="처음으로">↺</button>
+    </div>
       <div class="wx" id="wx" aria-label="제주시·서귀포시 날씨"></div>
       <div class="when"><div class="clock" id="clock">--:--</div><div class="date" id="date"></div></div>
       <button class="btn edit-only" id="pickBtn" type="button" title="저장할 파일을 다시 골라요">저장 위치</button>
@@ -2358,6 +2398,7 @@ async function peekOnce(){
   const stay = ms => sleep(ms * 2);
   try{
     const kind = pick(['shy', 'curious', 'pop', 'double', 'tilt', 'slow']), sp = R(.7, 1.4);
+    const t0 = performance.now(), keep = R(10000, 39000);          // 나와 있는 시간: 최소 10초 ~ 최대 40초 사이 무작위
     if (kind === 'shy'){                                           // 수줍게: 눈만 살짝 → 쏙 → 다시 살짝
       await go(.55, 900 * sp); await stay(R(700, 1200)); await go(.85, 260, 'ease-in'); await stay(R(400, 800));
       await go(.4, 800 * sp); await stay(R(900, 1600));
@@ -2376,7 +2417,12 @@ async function peekOnce(){
       for (let n = 0, m = 1 + Math.floor(Math.random() * 2); n < m; n++){ await tilt(E * R(2, 5), 1000); await stay(R(500, 900)); }
       await grab(false);
     }
-    await stay(R(100, 300));
+    const left = keep - (performance.now() - t0);
+    if (left > 0){                                                 // 시간이 남았으면 앞발 걸치고 계속 쳐다보기
+      if (cur > 0) await go(0, 600, 'ease-out');
+      await grab(true); await sleep(left); await grab(false);
+    }
+    await sleep(R(100, 300));
     await go(1, R(300, 520), 'ease-in');                           // 쏙!
   }catch(e){}
   alive = false; an.remove(); PEEK.busy = false;
@@ -2385,9 +2431,74 @@ async function peekOnce(){
   const r = Math.random(), wait = r < .2 ? 1500 + Math.random() * 3000 : r < .75 ? 6000 + Math.random() * 14000 : 20000 + Math.random() * 25000;
   setTimeout(() => { peekOnce(); peekLoop(); }, wait);
 })();
-if (new URLSearchParams(location.search).has('peek')) setTimeout(peekOnce, 1500);
+// 페이지를 열면 첫 동물은 3~5초 안에 바로 나와요 (암호 화면이 닫힌 뒤). 사진이 아직 덜 불러졌으면 조금 더 기다렸다 다시 시도
+(function firstPeek(n){ setTimeout(() => { if (PEEK.ok.length && !document.body.classList.contains('locked')) peekOnce(); else if (n < 40) firstPeek(n + 1); }, n ? 1500 : 3000 + Math.random() * 2000); })(0);
 
 syncFromServer();
+
+/* ───── 집중 타이머 (최대 60분, 원판을 돌리거나 빠른 버튼으로 시간 정하기) ─────
+   새로고침해도 이어서 흘러가요 (끝나는 시각을 이 컴퓨터에 기억) */
+(function(){
+  const box = $('ftimer'); if (!box) return;
+  const dial = $('ftDial'), wedge = $('ftWedge'), tEl = $('ftTime'), play = $('ftPlay'), KEY = 'myDash.timer';
+  const tk = dial.querySelector('.ft-ticks'), baseTitle = document.title;
+  for (let i = 0; i < 60; i++){ const a = i * 6 * Math.PI / 180, big = i % 5 === 0, r1 = big ? 20.5 : 22.5;
+    tk.insertAdjacentHTML('beforeend', `<line x1="${30 + Math.sin(a) * r1}" y1="${30 - Math.cos(a) * r1}" x2="${30 + Math.sin(a) * 24.5}" y2="${30 - Math.cos(a) * 24.5}" stroke-width="${big ? 1.4 : .6}"/>`); }
+  let st = { set:1500, left:1500, end:0 };                      // 초 단위. end가 있으면 진행 중
+  try{ Object.assign(st, JSON.parse(localStorage.getItem(KEY)) || {}); }catch(e){}
+  const keep = () => { try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} };
+  const remain = () => st.end ? Math.max(0, (st.end - Date.now()) / 1000) : st.left;
+  function draw(){
+    const r = remain(), m = Math.min(3600, r) / 3600;
+    if (m <= 0) wedge.setAttribute('d', '');
+    else if (m >= .9999) wedge.setAttribute('d', 'M30 7 A23 23 0 1 1 29.99 7 Z');
+    else { const a = m * 2 * Math.PI, x = 30 + Math.sin(a) * 23, y = 30 - Math.cos(a) * 23;   // 12시에서 시계방향으로 남은 만큼
+      wedge.setAttribute('d', `M30 30 L30 7 A23 23 0 ${m > .5 ? 1 : 0} 1 ${x.toFixed(2)} ${y.toFixed(2)} Z`); }
+    const s = Math.ceil(r); tEl.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    box.classList.toggle('run', !!st.end); play.textContent = st.end ? '❚❚' : '▶'; play.title = st.end ? '잠깐 멈춤' : '시작'; play.setAttribute('aria-label', play.title);
+    dial.setAttribute('aria-valuenow', Math.round(r / 60));
+    const tip = `집중 타이머 ${tEl.textContent} ${st.end ? '(진행 중)' : ''}\n· 누르기: ${st.end ? '잠깐 멈춤' : '시작'}\n· 끌어서 돌리기: 시간 정하기 (최대 60분)\n· 두 번 누르기: 처음으로`;
+    if (dial._tip !== tip){ dial._tip = tip; let t = dial.querySelector('title'); if (!t){ t = document.createElementNS('http://www.w3.org/2000/svg', 'title'); dial.prepend(t); } t.textContent = tip; }
+    document.title = st.end ? `⏱ ${tEl.textContent} · ${baseTitle}` : baseTitle;   // 탭 제목에도 남은 시간
+  }
+  function beep(){
+    try{ const C = new (window.AudioContext || window.webkitAudioContext)();
+      [0, .45, .9].forEach(t => { const o = C.createOscillator(), g = C.createGain(); o.type = 'sine'; o.frequency.value = 880;
+        g.gain.setValueAtTime(0, C.currentTime + t); g.gain.linearRampToValueAtTime(.35, C.currentTime + t + .02); g.gain.exponentialRampToValueAtTime(.001, C.currentTime + t + .38);
+        o.connect(g).connect(C.destination); o.start(C.currentTime + t); o.stop(C.currentTime + t + .4); });
+      setTimeout(() => C.close(), 2000); }catch(e){}
+  }
+  function finish(){ st.end = 0; st.left = 0; keep(); draw(); box.classList.remove('done'); void box.offsetWidth; box.classList.add('done'); beep(); }
+  function setMin(sec){ st.set = st.left = Math.max(0, Math.min(3600, Math.round(sec))); if (st.end) st.end = Date.now() + st.left * 1000; keep(); draw(); }
+  play.onclick = () => {
+    if (st.end){ st.left = remain(); st.end = 0; }
+    else { if (st.left <= 0) st.left = st.set || 1500; st.end = Date.now() + st.left * 1000; box.classList.remove('done'); }
+    keep(); draw();
+  };
+  $('ftReset').onclick = () => { st.end = 0; st.left = st.set || 1500; box.classList.remove('done'); keep(); draw(); };
+  box.querySelectorAll('.ft-quick button').forEach(b => b.onclick = () => { st.end = 0; box.classList.remove('done'); setMin(+b.dataset.m * 60); });
+  // 원판 돌리기: 12시 기준 각도 → 분 (1분 단위). 진행 중에 돌리면 그 시간부터 다시 흘러가요
+  const ang = e => { const r = dial.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+    let a = Math.atan2(x, -y) * 180 / Math.PI; if (a < 0) a += 360; return a; };
+  // 원판 한 번 누르기 = 시작/멈춤 · 끌어서 돌리기 = 시간 정하기 · 두 번 누르기 = 처음으로
+  let drag = false, moved = false, lastA = 0, sx = 0, sy = 0, clickT = 0;
+  dial.addEventListener('pointerdown', e => { drag = true; moved = false; sx = e.clientX; sy = e.clientY; dial.setPointerCapture(e.pointerId); lastA = ang(e); });
+  dial.addEventListener('pointermove', e => { if (!drag) return;
+    if (!moved && Math.hypot(e.clientX - sx, e.clientY - sy) < 4) return;
+    if (!moved){ moved = true; box.classList.remove('done'); }
+    let a = ang(e);
+    if (lastA > 300 && a < 60) a = 360; else if (lastA < 60 && a > 300) a = 0;    // 12시를 넘어가면 0 또는 60분에서 멈춤
+    lastA = a; setMin(Math.round(a / 6) * 60); });
+  dial.addEventListener('pointerup', () => { if (!drag) return; drag = false; if (moved) return;
+    const now = Date.now();
+    if (now - clickT < 350){ clearTimeout(dial._t); clickT = 0; $('ftReset').click(); return; }   // 두 번 누르면 처음으로
+    clickT = now; dial._t = setTimeout(() => play.click(), 260); });
+  dial.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); play.click(); } });
+  dial.addEventListener('keydown', e => { if (e.key === 'ArrowUp' || e.key === 'ArrowRight') setMin((Math.floor(remain() / 60) + 1) * 60); if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') setMin((Math.ceil(remain() / 60) - 1) * 60); });
+  setInterval(() => { if (st.end && remain() <= 0) finish(); else if (st.end) draw(); }, 250);
+  if (st.end && remain() <= 0){ st.end = 0; st.left = 0; keep(); }
+  draw();
+})();
 SO.eng = mkSort($('engines'), { draggable:'.eng', filter:'.del', preventOnFilter:false, onEnd(){ S.engineOrder = [...$('engines').querySelectorAll('.eng')].map(c => c.dataset.id); save(); } });
 SO.cats = mkSort($('cats'), { draggable:'.cat', handle:'h3', filter:'.ib', preventOnFilter:false, onEnd(){
   const old = S.cats; S.cats = [...$('cats').querySelectorAll('.cat')].map(c => old[+c.dataset.ci]); save(); renderCats(); } });
