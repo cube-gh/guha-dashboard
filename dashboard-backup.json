@@ -147,6 +147,10 @@
         {
           "name": "설문해자 검색",
           "url": "https://szsw.bnu.edu.cn/#/"
+        },
+        {
+          "name": "동양철학",
+          "url": "https://m.cafe.daum.net/kidong2004"
         }
       ]
     },
@@ -405,6 +409,12 @@
         {
           "name": "필사를 위한 시선",
           "url": "https://cube-gh.github.io/sisup/",
+          "bold": true
+        },
+        {
+          "name": "살아 있는 역사교실",
+          "url": "https://cube-gh.github.io/his",
+          "color": "pink",
           "bold": true
         },
         {
@@ -747,7 +757,7 @@
     "scholar",
     "riss"
   ],
-  "rev": 1797577396125,
+  "rev": 1798777748856,
   "engineEdits": {
     "google": {
       "name": "구글",
